@@ -171,14 +171,27 @@ export function arrange(script, clips, { least = 0.3, whole = 0.8 } = {}) {
   takes.forEach((t, k) => {
     if (!kept.includes(k) && t.fit < 0.4 && t.cover < 0.3) Object.assign(t, { line: -1, cover: 0, fit: 0 });
   });
-  // A long stretch after the kept take that was not used may be a better try, read badly: either read as
-  // this line, or placed nowhere before the next line begins. Which take is kept does not change.
+  // When to say "check this". None of it changes which take is kept.
+  // Later: a long stretch after the kept take was not used. It may be a better try, read badly: either read as this
+  // line, or placed nowhere before the next line begins.
+  // Fuller: an earlier take is longer and says more, so the kept one may have been given up near its end.
+  // Twin: another line of the script says almost the same, and one misread word is enough to swap them.
+  // Two lines: a line that got no take seems to be in this one, signed without a pause between them.
   const long = (t, than) => t.end - t.start > 0.6 * (than.end - than.start);
   kept.forEach((k, i) => {
     if (k < 0) return;
     const after = takes.slice(k + 1), stop = after.findIndex((t) => t.line >= 0 && t.line !== i);
     const near = stop < 0 ? after : after.slice(0, stop);
-    takes[k].doubt = [...near.filter((t) => t.line < 0), ...after.filter((t) => t.line === i)].some((t) => long(t, takes[k]));
+    const later = [...near.filter((t) => t.line < 0), ...after.filter((t) => t.line === i)].some((t) => long(t, takes[k]));
+    const length = (t) => t.end - t.start;
+    const fuller = takes.slice(0, k).some((t) => t.line === i && t.cover > takes[k].cover + 0.16 && length(t) > length(takes[k]) * 1.05);
+    const mine = new Set(words(script[i]));
+    const twin = script.some((other, j) => {
+      const its = new Set(words(other)), both = [...mine].filter((w) => its.has(w)).length;
+      return j !== i && both < Math.max(mine.size, its.size) && (2 * both) / (mine.size + its.size) >= 0.6;
+    });
+    const two = script.some((other, j) => kept[j] < 0 && compare(other, takes[k].text, weigh).cover >= 0.7);
+    takes[k].doubt = later ? "later take" : fuller ? "fuller take" : two ? "two lines" : twin ? "twin line" : null;
   });
   return { takes, kept };
 }

@@ -8,6 +8,9 @@ const MARKS = {
   unfinished: ["unfinished", "Looks unfinished"],
   unsure: ["unsure", "Check this cut"],
   "later take": ["unsure", "Check this take: you signed again after it"],
+  "fuller take": ["unsure", "Check this take: an earlier one is longer"],
+  "two lines": ["unsure", "Check this take: it may hold another line too"],
+  "twin line": ["unsure", "Check this take: another line is almost the same"],
   "caption not checked": ["unchecked", "Caption not checked"],
 };
 

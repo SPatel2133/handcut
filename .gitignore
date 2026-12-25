@@ -6,3 +6,5 @@ node_modules/
 !sample/footage.mp4
 *.part
 !sample/*/footage.mp4
+*/small.mp4
+proof/second/*/small.mp4
