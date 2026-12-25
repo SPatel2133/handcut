@@ -28,7 +28,7 @@ method works on clean footage, not that it works for every signer. Nobody deaf h
 
 ---
 
-# Result: passed. Dec 25, 2026, scored with the frozen version (commit 4e35b3d)
+# Result: passed. Dec 25, 2026, scored with the frozen version (commit 9214a19)
 
 | Bar, set before | Needed | Got |
 |---|---|---|
