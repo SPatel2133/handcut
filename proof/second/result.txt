@@ -1,0 +1,53 @@
+a line 2 WRONG "This year our total operating budget is eighteen thousand four hundred dollars."
+   kept take 3 ("Our operating expenses for this year came to $18,055 in total."), wanted take 12 ("Altogether, the club has eighteen thousand four hundred dollars to spend this year."). NOT MARKED
+a line 3: right, but marked "twin line"
+a line 4: right, but marked "later take"
+a line 5 WRONG "Our spring raffle on April twelfth raised two thousand one hundred dollars."
+   kept take 7 ("In April, our spring raffle brought in $2,100."), wanted take 16 ("Our April twelfth spring fundraiser earned two thousand one hundred dollars for the club."). Marked: later take
+a line 6 WRONG "Building rent and electricity take up almost half of our yearly income."
+   kept take 0 ("nothing"), wanted take 9 ("Nearly fifty percent of all money coming in each season pays for our lease and power bills."). Marked: no take
+a line 7: right, but marked "twin line"
+a line 8: right, but marked "later take"
+a (v2-subject-3): 7 of 10
+b line 1: right, but marked "unsure"
+b line 2 WRONG "Our planet spins all the way around each day."
+   kept take 0 ("nothing"), wanted take 3 ("Earth completes a full rotation in twenty four hours."). Marked: no take
+b line 3: right, but marked "twin line"
+b line 6: right, but marked "later take"
+b line 7 WRONG "Galileo used a simple telescope in sixteen ten to spot moons near Jupiter."
+   kept take 11 ("In 1610, Galileo used a basic telescope to look at the Moon up close."), wanted take 10 ("Back in sixteen ten, Galileo looked through an early telescope and saw moons orbiting Jupiter."). NOT MARKED
+b line 8: right, but marked "later take"
+b line 9 WRONG "Nights on Mars freeze much harder than winter here."
+   kept take 0 ("nothing"), wanted take 13 ("After dark, the red planet turns way more frigid than our snowy season."). Marked: no take
+b (default-male): 7 of 10
+c line 2 WRONG "The unlocked model launched on March fourth for eight hundred ninety nine dollars."
+   kept take 3 ("You can buy an unlocked phone starting March 9th for $889."), wanted take 15 ("Released on March fourth, the unlocked edition costs eight hundred ninety nine dollars."). NOT MARKED
+c line 3 WRONG "The bright display stays clear outdoors even in direct sunlight."
+   kept take 5 ("The screen is clear and easy to read, even outside in bright sunlight."), wanted take 4 ("You can easily read the bright screen outside even under strong sun."). NOT MARKED
+c line 4 WRONG "Even when I stream video and navigate all afternoon, the battery easily lasts eighteen hours without needing a charger."
+   kept take 6 ("Even when I watch videos."), wanted take 7 ("With heavy video streaming and GPS maps all afternoon, one full battery charge still runs eighteen hours straight."). Marked: later take
+c line 5 WRONG "Charging from empty takes very little time with the included cable."
+   kept take 0 ("nothing"), wanted take 8 ("Powering up a dead device finishes super fast using the cord from the box."). Marked: no take
+c line 6 WRONG "The fifty megapixel camera takes sharp photos in dim restaurants."
+   kept take 9 ("Low-light photos in dark cafes come out really crisp with the 50-megapixel sensor."), wanted take 18 ("Even inside dimly lit restaurants, the fifty megapixel lens captures clear detailed pictures."). Marked: later take
+c line 8 WRONG "Unfortunately, the speakers sound tinny whenever you raise the volume high."
+   kept take 13 ("Sadly, you start to hear a tinny sound when you raise the volume."), wanted take 12 ("One downside is that audio from the speakers turns tinny once you crank up the volume."). Marked: later take
+c line 9 WRONG "Its smooth glass back slips out of wet hands."
+   kept take 0 ("nothing"), wanted take 14 ("That polished rear panel slides right away when your fingers are damp."). Marked: no take
+c line 10: right, but marked "later take"
+c (v2-subject-3): 3 of 10
+d line 2: right, but marked "later take"
+d line 3: right, but marked "twin line"
+d line 5 WRONG "Please wear flat shoes because the ceremony sits on damp grass."
+   kept take 7 ("Please wear your shoes, because our wedding seating is outdoors."), wanted take 6 ("Wear flat shoes since our outdoor ceremony takes place on wet lawn."). Marked: later take
+d line 6 WRONG "Evening temperatures drop quickly near the lake, so bring a warm jacket."
+   kept take 0 ("nothing"), wanted take 8 ("Once sunset hits beside the water, the air turns chilly and you will want a sweater or coat."). Marked: no take
+d line 7: right, but marked "twin line"
+d line 8: right, but marked "later take"
+d line 9 WRONG "Instead of boxed gifts, the couple prefers handwritten notes."
+   kept take 0 ("nothing"), wanted take 13 ("Skip buying wrapped presents and simply write them a personal card."). Marked: no take
+d line 10 WRONG "Call Aunt Carla at five five five zero one nine two if lost."
+   kept take 0 ("nothing"), wanted take 15 ("If you take a wrong turn, dial Aunt Carla at five five five zero one nine two."). Marked: no take
+d (default-female): 6 of 10
+second test: right take 23 of 40 (58%), of 17 wrong 13 marked or empty, 13 right ones marked for nothing
+rivals: shared words 19, pauses only 9
