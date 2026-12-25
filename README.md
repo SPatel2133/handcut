@@ -44,7 +44,7 @@ the pass marks first, and ran it once.
 | The last complete take is kept | 85% of lines | **52 of 52** |
 | The same, with the footage read a second time | | 51 of 52 |
 | The same, if you only look at pauses | | 29 of 52 |
-| The same, by eye from still pictures, on three of the five | | 28 of 30 |
+| The same, [by eye](proof/by-eye/HOW.md) from still pictures, on three of the five | | 28 of 30 |
 | Cuts that fall while the hands are down | 90% | **101 of 101** |
 
 **Readings vary.** The second time, one line got an earlier take, and Handcut marked that line as worth checking.
@@ -69,7 +69,7 @@ in [proof/PROOF.md](proof/PROOF.md).
 - **No deaf person has tried Handcut.** We could not reach anyone who signs before the deadline. This matters more than any number above.
 - **It has only read avatars.** They sign clearly and drop their hands between lines, and the avatar and the reader come from the same company. People
   will be read less well. In an earlier test of ours, with longer and freer sentences, only 14 of 60 readings were good enough to act on.
-- **Real hands rest less clearly.** In seven public videos of real signers, checked by eye on our own computer, we found only 66% of the rests. So
+- **Real hands rest less clearly.** In [seven public videos of real signers](proof/REAL-SIGNERS.md), checked by eye on our own computer, we found only 66% of the rests. So
   Handcut looks for the quietest moment near the reader's boundary, and marks the cuts it isn't sure of.
 - **People name captions first.** Those we found complain about captions and hand work. Nobody we found said that picking takes is their main problem.
 - **A cut can be clean and still wrong.** Facial expression, eye gaze and flow across a cut need a signer's eye. Handcut does the first pass, and you decide.

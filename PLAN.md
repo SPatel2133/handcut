@@ -19,7 +19,7 @@ video with captions in **your** words.
 
 ## What is proven (proof/PROOF.md)
 Matching takes to lines works on avatar footage although the reading has mistakes. On real people the hands rest less clearly: only 66% of rests
-were found (`../evidence/real-signers-rests.md`). So cuts must not depend on finding a rest: take the boundary from the reader's times, then
+were found (`proof/REAL-SIGNERS.md`). So cuts must not depend on finding a rest: take the boundary from the reader's times, then
 move it to the quietest moment within half a second.
 
 ## Shape

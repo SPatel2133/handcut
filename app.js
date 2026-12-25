@@ -84,7 +84,7 @@ const toLeftOut = h("a", { class: "to-left-out", href: "#left-out" });
 const intro = h("section", { class: "intro", "aria-label": "About Handcut" },
   h("div", {},
     h("h1", {}, "Edit signed video by its words."),
-    h("p", {}, "Film your script in one go, mistakes and all. Handcut finds each line you signed, keeps the last complete take and cuts the rest. Every take stays one click away.")),
+    h("p", {}, "Film your script in one go, mistakes and all. Handcut finds each line you signed, keeps the last complete take and cuts the rest.")),
   h("div", { class: "row-of" }, rawButton, cutButton));
 
 const player = createPlayer({
