@@ -32,7 +32,7 @@ clean ASL, and an hour to line up the captions.
 
 ## What you can do
 
-- **Film in one go.** False starts, repeats and "wait, my dog jumped up" are left out. Nothing is deleted: every left-out part is listed with
+- **Film in one go.** False starts, repeats and "wait, my dog jumped up" are meant to be left out. Nothing is deleted: every left-out part is listed with
   the reason, one click from coming back.
 - **Edit like a page.** Each line of the script is a row with its own clip. Move a row and the video follows. Pick another take. Sign one line
   again and it drops into place.
