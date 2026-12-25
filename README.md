@@ -1,11 +1,12 @@
 # Handcut
 
-**Edit signed video by its words.** Film your script in one go, mistakes and all. Handcut finds each line you signed, keeps the last complete
-take, marks what it isn't sure of, and leaves every other take one click away. Then it exports the video, captioned in your own words.
+**Edit signed video by its words.** Film your script in one go, mistakes and all. Handcut looks for each line in the footage, keeps
+what it takes for the last complete take, and leaves every other take one click away. You check, change what you like, and export the video, captioned in
+your own words.
 
 ![Handcut with a recipe signed in ASL: eight script lines, each with its clip, and a strip showing which parts of the footage were kept](media/handcut.png)
 
-**[Try it](https://spatel2133.github.io/handcut/)** in Chrome. Six sample recordings are built in. No account, no key. Or run it yourself. There is
+**[Try it](https://spatel2133.github.io/handcut/)** in Chrome. Eleven sample recordings are built in. No account, no key. Or run it yourself. There is
 nothing to install but Node 22:
 
 ```
@@ -44,7 +45,7 @@ clean ASL, and an hour to line up the captions.
 ## Does it work?
 
 On recordings of AI avatars, mostly. We tested it three times, each time on recordings the builder had not seen, with the pass marks set first and one try each.
-In every test, "right" means that the last complete take of a line was kept.
+In every test, "right" means that the last complete take of a line was kept. The scores are from the day each test was new.
 
 | Test | Right take kept | Needed | Counting shared words | Pauses only |
 |---|---|---|---|---|
@@ -52,22 +53,27 @@ In every test, "right" means that the last complete take of a line was kept.
 | 2. Hard: written by another AI to trip it up | **23 of 40, failed** | 34 | 19 | 9 |
 | 3. Hard again: new recordings, after a rewrite | **43 of 50** | 43 | 28 | 11 |
 
+The matching from before the rewrite gets 28 of 50 on the third test. Today's matching gets 51 of 52 on the first and 39 of 40 on the second, but those
+two were used to improve it, so only the third says how good it is.
+
 **The first test was too easy, and the second showed it.** Handcut compared words. But nobody signs a script word for word, and ASL isn't English: "Building
 rent and electricity take up almost half of our yearly income" was signed as "Nearly fifty percent of all money coming in each season pays for our lease and
 power bills". So we rewrote the matching. It now compares meaning, reads numbers in any form and follows the order of the script.
+That has a price: when we shuffled the lines of the scripts, the right takes fell from 99% to 85%.
 
 **The third test passed on takes and failed on warnings.** Handcut should mark the lines it may have got wrong. It marked 3 of the 7 wrong ones (we had asked
-for 5), and 11 of the 43 right ones (we had allowed 10). So look through the takes yourself. They are all there, one click away.
+for 5), and 11 of the 43 right ones (we had allowed 10). So look through the takes yourself. They are all there, one click away, and about one line in seven needs it.
 
 In the first test, 101 of 101 cuts fell while the hands were down. Going through the footage by eye is the honest rival, and it works:
 [an AI session](proof/by-eye/HOW.md) got 28 of 30 lines right that way, in almost the time the footage takes to play, without making a cut or a
-caption. Handcut takes that work away: while we filmed the demo, 1 minute 48 of new footage was cut and captioned 73 seconds after it was dropped in, most of
-that waiting for the reading. It doesn't claim to see more than a person who signs.
+caption. Handcut does the first pass: in [three runs](proof/speed.json), 1 minute 48 of new footage was cut and captioned about 70 seconds after it was dropped in,
+most of that waiting for the reading. It doesn't claim to see more than a person who signs.
 
 The reading can be badly wrong and still do its job. "Hand in your story on Friday before the lunch bell" was read as "Thank you for your story about your cousin
 before he was deaf", and that is still closer to its own line than to any other. **The AI finds footage. It never speaks for the signer.**
 
-Check it yourself: `npm run proof` scores all of it again in seconds and needs only Node. The recordings of all three tests but the second are samples in the page, raw
+Check it yourself: `npm run proof` scores the recordings of all three tests with today's code, in a second, and needs only Node. (The first test's cuts:
+`npm run proof:cuts`, which needs ffmpeg. The scores of the day are in the files below.) The recordings of all three tests but the second are samples in the page, raw
 footage and mistakes included. The rules, results and misses: [first](proof/PROOF.md), [second](proof/second/TEST.md), [third](proof/third/TEST.md). A session whose
 only job was to break the matching wrote [STRESS.md](proof/stress/STRESS.md).
 
@@ -81,7 +87,7 @@ only job was to break the matching wrote [STRESS.md](proof/stress/STRESS.md).
 - **Real hands rest less clearly.** In [seven public videos of real signers](proof/REAL-SIGNERS.md) (six in ASL, one in Dutch Sign Language), an AI session marked
   32 rests by eye, and only 21 of them were found. (It was shown still pictures. The videos
   were not sent to Sign-Speak.) So
-  Handcut looks for the quietest moment near the reader's boundary, and marks the cuts it isn't sure of.
+  Handcut looks for the quietest moment near the reader's boundary, and marks cuts with no clearly quiet moment.
 - **People name captions first.** Those we found complain about captions and hand work. Nobody we found said that picking takes is their main problem.
 - **A cut can be clean and still wrong.** Facial expression, eye gaze and flow across a cut need a signer's eye. Handcut does the first pass, and you decide.
 - **It starts from written English.** Many people compose in ASL and never write a script. Without one Handcut is rougher, see above.

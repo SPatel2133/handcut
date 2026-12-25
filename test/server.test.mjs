@@ -177,7 +177,7 @@ for (const [name, at, answer, words, deletes] of [
       assert.match(job.error, words);
       assert.ok(!job.error.includes(KEY));
       if (deletes) await until(() => fake.names().includes("DELETE /files/:id"));
-      assert.deepEqual(app.kept(), []);
+      await until(() => app.kept().length === 0); // the note about the upload goes right after the answer to DELETE
     } finally {
       await done();
     }

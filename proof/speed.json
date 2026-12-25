@@ -1,0 +1,14 @@
+{
+ "what": "Seconds from dropping sample/test-4/footage.mp4 into the page until the finished page showed, on an Apple M5 laptop, measured while filming the demo",
+ "footage_seconds": 107.6,
+ "seconds": [
+  68.1,
+  73.3,
+  68.7
+ ],
+ "of_that_waiting_for_the_reading": [
+  53.8,
+  67.4,
+  62.8
+ ]
+}
