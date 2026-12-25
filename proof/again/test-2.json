@@ -1,0 +1,91 @@
+{
+ "text": "Good morning, class. This morning, I'll tell you about this week's homework. Your homework is to write. You need to write a short story about your family for homework. Your story needs a clear title and at least one page. Write about three members of your family and say what they do. Please use a pen. Use a pen, not a pencil, and write on the paper, please. Can someone close the door, please? Thank you for your story about your cousin before his death. You lose a point if you hand it in late. If it's late, you lose points. If you have a question, ask me. Ask me after class or send me an email if you have questions. I want your own words, so don't copy from the Internet. Pick three people in your family and write what each one does. Do your best, because I can't wait to read your story.",
+ "confidence": 0.9659260478214532,
+ "segments": [
+  {
+   "start": 0.667,
+   "end": 1.833,
+   "text": "Good morning, class."
+  },
+  {
+   "start": 4.1,
+   "end": 8.333,
+   "text": "This morning, I'll tell you about this week's homework."
+  },
+  {
+   "start": 11.767,
+   "end": 13.2,
+   "text": "Your homework is to write."
+  },
+  {
+   "start": 16.3,
+   "end": 20.267,
+   "text": "You need to write a short story about your family for homework."
+  },
+  {
+   "start": 23.9,
+   "end": 27.467,
+   "text": "Your story needs a clear title and at least one page."
+  },
+  {
+   "start": 31.067,
+   "end": 35.167,
+   "text": "Write about three members of your family and say what they do."
+  },
+  {
+   "start": 37.5,
+   "end": 39.467,
+   "text": "Please use a pen."
+  },
+  {
+   "start": 41.267,
+   "end": 46.033,
+   "text": "Use a pen, not a pencil, and write on the paper, please."
+  },
+  {
+   "start": 49.467,
+   "end": 52.367,
+   "text": "Can someone close the door, please?"
+  },
+  {
+   "start": 55.233,
+   "end": 59.333,
+   "text": "Thank you for your story about your cousin before his death."
+  },
+  {
+   "start": 61.567,
+   "end": 65.267,
+   "text": "You lose a point if you hand it in late."
+  },
+  {
+   "start": 68.033,
+   "end": 70.133,
+   "text": "If it's late, you lose points."
+  },
+  {
+   "start": 73.167,
+   "end": 74.6,
+   "text": "If you have a question, ask me."
+  },
+  {
+   "start": 77.667,
+   "end": 81.367,
+   "text": "Ask me after class or send me an email if you have questions."
+  },
+  {
+   "start": 86.433,
+   "end": 90,
+   "text": "I want your own words, so don't copy from the Internet."
+  },
+  {
+   "start": 94.167,
+   "end": 98.133,
+   "text": "Pick three people in your family and write what each one does."
+  },
+  {
+   "start": 102.367,
+   "end": 105.533,
+   "text": "Do your best, because I can't wait to read your story."
+  }
+ ]
+}

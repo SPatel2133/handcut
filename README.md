@@ -42,11 +42,14 @@ the pass marks first, and ran it once.
 | | Needed | Got |
 |---|---|---|
 | The last complete take is kept | 85% of lines | **52 of 52** |
+| The same, with the footage read a second time | | 51 of 52 |
 | The same, if you only look at pauses | | 29 of 52 |
 | The same, by eye from still pictures, on three of the five | | 28 of 30 |
 | Cuts that fall while the hands are down | 90% | **101 of 101** |
 
-The third row is the honest rival: going through the footage by eye works. It took another AI session 279 seconds for 321 seconds of footage, without making a
+**Readings vary.** The second time, one line got an earlier take, and Handcut marked that line as worth checking.
+
+The last row is the honest rival: going through the footage by eye works. It took another AI session 279 seconds for 321 seconds of footage, without making a
 single cut or caption. Handcut takes that work away. It doesn't claim to see more than a person who signs.
 
 **Don't read too much into 52 of 52.** The footage is clean. Simply counting shared words gets 57 of 60 lines on it (these five recordings and
@@ -58,7 +61,7 @@ The reading was often wrong here too. "Hand in your story on Friday before the l
 before he was deaf". That is still closer to its own line than to any other, and Handcut needs no more. **The AI finds footage. It never
 speaks for the signer.**
 
-Check it yourself, it takes seconds: `npm run proof`. The recordings are also in the page, raw footage included. The rules, the result and its limits are
+Check it yourself, it takes seconds: `npm run proof`, and `npm run proof:again` for the second reading. The recordings are also in the page, raw footage included. The rules, the result and its limits are
 in [proof/PROOF.md](proof/PROOF.md).
 
 ## What we don't know, and what it gets wrong

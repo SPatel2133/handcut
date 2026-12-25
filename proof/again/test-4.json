@@ -1,0 +1,96 @@
+{
+ "text": "Hello, today I'll teach you how to use the washing machine. First, put your clothes in. Start by putting your whites, darks, and colors in separate piles. Look in every pocket, since even one pen can ruin the whole wash. Open the door and put it in. Open the door and put the clothes in, but don't pack them in too tightly. Pour a little soap into the tiny dispenser at the top. Thanks. Maybe I need to start again with this part. Too much soap makes too many bubbles, so don't use too much. Don't use too much soap because it makes too many bubbles. Turn the dial to 40. For normal clothing, set it to 40 degrees. Close the door and press the start button. It takes about an hour, so go and relax. Put the soap in the small compartment at the top. When it finishes, take out the wet clothes and head upstairs. When does it stop taking?",
+ "confidence": 0.9640762175711394,
+ "segments": [
+  {
+   "start": 0.633,
+   "end": 4.467,
+   "text": "Hello, today I'll teach you how to use the washing machine."
+  },
+  {
+   "start": 8.767,
+   "end": 11.133,
+   "text": "First, put your clothes in."
+  },
+  {
+   "start": 12.567,
+   "end": 16.8,
+   "text": "Start by putting your whites, darks, and colors in separate piles."
+  },
+  {
+   "start": 19.633,
+   "end": 24.133,
+   "text": "Look in every pocket, since even one pen can ruin the whole wash."
+  },
+  {
+   "start": 27.233,
+   "end": 29.333,
+   "text": "Open the door and put it in."
+  },
+  {
+   "start": 31.8,
+   "end": 36.167,
+   "text": "Open the door and put the clothes in, but don't pack them in too tightly."
+  },
+  {
+   "start": 40.167,
+   "end": 43.333,
+   "text": "Pour a little soap into the tiny dispenser at the top."
+  },
+  {
+   "start": 46.433,
+   "end": 47.067,
+   "text": "Thanks."
+  },
+  {
+   "start": 47.367,
+   "end": 49.467,
+   "text": "Maybe I need to start again with this part."
+  },
+  {
+   "start": 53.867,
+   "end": 58.633,
+   "text": "Too much soap makes too many bubbles, so don't use too much."
+  },
+  {
+   "start": 61.367,
+   "end": 65.733,
+   "text": "Don't use too much soap because it makes too many bubbles."
+  },
+  {
+   "start": 69,
+   "end": 70.833,
+   "text": "Turn the dial to 40."
+  },
+  {
+   "start": 73.267,
+   "end": 77.367,
+   "text": "For normal clothing, set it to 40 degrees."
+  },
+  {
+   "start": 79.3,
+   "end": 81.933,
+   "text": "Close the door and press the start button."
+  },
+  {
+   "start": 84.333,
+   "end": 87.633,
+   "text": "It takes about an hour, so go and relax."
+  },
+  {
+   "start": 90.567,
+   "end": 93.467,
+   "text": "Put the soap in the small compartment at the top."
+  },
+  {
+   "start": 97.767,
+   "end": 102,
+   "text": "When it finishes, take out the wet clothes and head upstairs."
+  },
+  {
+   "start": 105.867,
+   "end": 107.433,
+   "text": "When does it stop taking?"
+  }
+ ]
+}

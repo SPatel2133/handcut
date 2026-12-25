@@ -55,3 +55,9 @@ closest thing to its own line of the script. "We all went to the concert" was th
   picked the right take for 28 of 30 lines, in 279 seconds for 321 seconds of footage. Pauses alone are a weak rival, and a person who signs
   would do well. What Handcut saves is the going through, the cutting and the captions.
 - 86 takes, all written by one AI session. Nobody deaf has tried it.
+
+## Read a second time
+While filming the demo, a fresh reading of recording 4 gave line 5 an earlier take. So all five were read again, from the small copies the page uses, and
+scored with the app's own code (`npm run proof:again`): **51 of 52**. The miss is line 7 of recording 2: "You lose a point if you hand it in late" was
+kept instead of the later "If you turn it in late, you'll lose points". The app marked it: "you signed again after it". One right line was marked for nothing.
+This was not planned before the test, so it has no pass mark.

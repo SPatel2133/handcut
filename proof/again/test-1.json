@@ -1,0 +1,106 @@
+{
+ "text": "Hello, everyone! Welcome back to my channel. I've finally moved to Chicago. The movers came on Monday. On Monday, the movers arrived, but the truck was really late. My new apartment is small, but there's a big window. On Tuesday, I went. On Tuesday, I walked to the store and bought groceries for the week. The store is close to my apartment, so I can walk there. Sorry, my dog was barking. Okay, he's quiet now. I don't know many people here, so I feel a little lonely. I know a few people here, so sometimes I feel alone. On Wednesday, I met him. On Wednesday, I met my neighbor, Maria, and she was very nice. She took me to the best coffee shop in town. My new apartment is small, but it has a big window. Every week I'll come back to that coffee shop. Thanks for watching, see you in the next video. See you in the next video.",
+ "confidence": 0.8759107953843979,
+ "segments": [
+  {
+   "start": 0.633,
+   "end": 1.667,
+   "text": "Hello, everyone!"
+  },
+  {
+   "start": 1.833,
+   "end": 3.133,
+   "text": "Welcome back to my channel."
+  },
+  {
+   "start": 3.3,
+   "end": 5.133,
+   "text": "I've finally moved to Chicago."
+  },
+  {
+   "start": 8.767,
+   "end": 10.467,
+   "text": "The movers came on Monday."
+  },
+  {
+   "start": 13.167,
+   "end": 17,
+   "text": "On Monday, the movers arrived, but the truck was really late."
+  },
+  {
+   "start": 20.167,
+   "end": 23.6,
+   "text": "My new apartment is small, but there's a big window."
+  },
+  {
+   "start": 27.567,
+   "end": 29,
+   "text": "On Tuesday, I went."
+  },
+  {
+   "start": 32.167,
+   "end": 36,
+   "text": "On Tuesday, I walked to the store and bought groceries for the week."
+  },
+  {
+   "start": 40.367,
+   "end": 43.533,
+   "text": "The store is close to my apartment, so I can walk there."
+  },
+  {
+   "start": 47.667,
+   "end": 49.9,
+   "text": "Sorry, my dog was barking."
+  },
+  {
+   "start": 50.067,
+   "end": 50.433,
+   "text": "Okay, he's quiet now."
+  },
+  {
+   "start": 54.033,
+   "end": 57.733,
+   "text": "I don't know many people here, so I feel a little lonely."
+  },
+  {
+   "start": 61.467,
+   "end": 64.9,
+   "text": "I know a few people here, so sometimes I feel alone."
+  },
+  {
+   "start": 68.233,
+   "end": 69.667,
+   "text": "On Wednesday, I met him."
+  },
+  {
+   "start": 71.967,
+   "end": 76.067,
+   "text": "On Wednesday, I met my neighbor, Maria, and she was very nice."
+  },
+  {
+   "start": 79.533,
+   "end": 82.3,
+   "text": "She took me to the best coffee shop in town."
+  },
+  {
+   "start": 86.367,
+   "end": 89.933,
+   "text": "My new apartment is small, but it has a big window."
+  },
+  {
+   "start": 94,
+   "end": 97.033,
+   "text": "Every week I'll come back to that coffee shop."
+  },
+  {
+   "start": 100.1,
+   "end": 103.133,
+   "text": "Thanks for watching, see you in the next video."
+  },
+  {
+   "start": 106.167,
+   "end": 107.333,
+   "text": "See you in the next video."
+  }
+ ]
+}

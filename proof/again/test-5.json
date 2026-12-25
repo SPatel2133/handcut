@@ -1,0 +1,96 @@
+{
+ "text": "Last summer we all went to the concert and we took our dog, Biscuit. This is the first time I have ever seen the sea. At first, she was At first, the waves frightened her. He ran into the water and started swimming. Then a big wave knocked him down. A huge wave hit him, and he came out wet and angry. Sorry, my dog is barking. Sorry, one second. I laughed so hard my mother dropped her sweet. A seagull swooped down and took the sandwich. After the seagull, we filled up the whole beach. She didn't catch it. He couldn't catch her, but he felt very proud. My mother can make a sandwich because we laugh so much. That night, he slept in the car all the way home. Our family never had a better trip. He is the best traveler in our family.",
+ "confidence": 0.9537480000341496,
+ "segments": [
+  {
+   "start": 0.667,
+   "end": 5.967,
+   "text": "Last summer we all went to the concert and we took our dog, Biscuit."
+  },
+  {
+   "start": 9.267,
+   "end": 11.633,
+   "text": "This is the first time I have ever seen the sea."
+  },
+  {
+   "start": 13.467,
+   "end": 14.9,
+   "text": "At first, she was"
+  },
+  {
+   "start": 17.133,
+   "end": 19.367,
+   "text": "At first, the waves frightened her."
+  },
+  {
+   "start": 21.567,
+   "end": 24.867,
+   "text": "He ran into the water and started swimming."
+  },
+  {
+   "start": 28.5,
+   "end": 31.267,
+   "text": "Then a big wave knocked him down."
+  },
+  {
+   "start": 32.9,
+   "end": 37.4,
+   "text": "A huge wave hit him, and he came out wet and angry."
+  },
+  {
+   "start": 42.933,
+   "end": 44.767,
+   "text": "Sorry, my dog is barking."
+  },
+  {
+   "start": 44.933,
+   "end": 45.833,
+   "text": "Sorry, one second."
+  },
+  {
+   "start": 49.167,
+   "end": 52.2,
+   "text": "I laughed so hard my mother dropped her sweet."
+  },
+  {
+   "start": 55.667,
+   "end": 59.367,
+   "text": "A seagull swooped down and took the sandwich."
+  },
+  {
+   "start": 60.867,
+   "end": 64.833,
+   "text": "After the seagull, we filled up the whole beach."
+  },
+  {
+   "start": 66.9,
+   "end": 68.2,
+   "text": "She didn't catch it."
+  },
+  {
+   "start": 70.667,
+   "end": 73.967,
+   "text": "He couldn't catch her, but he felt very proud."
+  },
+  {
+   "start": 77.133,
+   "end": 80.567,
+   "text": "My mother can make a sandwich because we laugh so much."
+  },
+  {
+   "start": 84.233,
+   "end": 87.667,
+   "text": "That night, he slept in the car all the way home."
+  },
+  {
+   "start": 91.067,
+   "end": 93.7,
+   "text": "Our family never had a better trip."
+  },
+  {
+   "start": 96.133,
+   "end": 98.233,
+   "text": "He is the best traveler in our family."
+  }
+ ]
+}
