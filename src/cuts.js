@@ -35,7 +35,8 @@ export function findClips({ motion, fps = FPS, seconds, segments = [] }) {
   const m = motion.map((v) => (Number.isFinite(v) ? v : 0));
   const s = smooth(m), sorted = [...s].sort((a, b) => a - b);
   const low = sorted[Math.floor(sorted.length * 0.1)] ?? 0, high = sorted[Math.floor(sorted.length * 0.9)] ?? 0;
-  const still = m.length ? rests(m, { fps }) : [];
+  // The last picture can reach a little past the end of the footage. No cut may.
+  const still = m.length ? rests(m, { fps }).map((r) => r.map((t) => Math.min(t, seconds))) : [];
   // A rest ends on its first moving frame, so the frame before counts too.
   const quietAt = (t) => {
     const i = Math.round(t * fps);
@@ -81,7 +82,7 @@ export function findClips({ motion, fps = FPS, seconds, segments = [] }) {
   const runs = [];
   let from = -1, r = 0;
   for (let i = 0; i <= s.length; i++) {
-    const t = i / fps;
+    const t = Math.min(i / fps, seconds);
     while (r < still.length && still[r][1] <= t) r++;
     const moving = i < s.length && t < seconds && s[i] > level && !(r < still.length && still[r][0] <= t);
     if (moving && from < 0) from = t;

@@ -124,3 +124,10 @@ test("thirty minutes take well under a second", () => {
   assert.equal(clips.length, 300);
   assert.ok(performance.now() - from < 1000);
 });
+
+test("footage that is still moving at its end is not cut past its end", () => {
+  // 301 pictures at 60 a second, as a phone films when somebody reaches out to stop it.
+  const seconds = 301 / 60, clips = findClips({ motion: Array(151).fill(5), fps: 30, seconds, segments: [{ start: 0.2, end: 5, text: "Hello." }] });
+  assert.equal(clips.length, 1);
+  assert.ok(clips[0].end <= seconds, `${clips[0].end} is past ${seconds}`);
+});
