@@ -37,6 +37,8 @@ clean ASL, and an hour to line up the captions.
   again and it drops into place.
 - **Captions are yours.** They come from your script, timed by the same step that finds the clips, and sit below the picture so they never cover
   the hands. The machine's reading is shown apart, in grey, as a guess. It never becomes a caption unless you accept it.
+- **No script?** Then the lines come from what was read, with repeats folded together, and wait for you to correct them. This is rougher: on four
+  recordings it found 9, 12, 12 and 13 lines where there were 9, 11, 12 and 12 (side remarks counted as lines).
 - **Export** an MP4, SRT or VTT. Cutting happens on your own computer, exact to one frame.
 
 ## Does it work?
@@ -55,7 +57,8 @@ the pass marks first, and ran it once.
 **Readings vary.** The second time, one line got an earlier take, and Handcut marked that line as worth checking.
 
 Going through the footage by eye is the honest rival, and it works. It took another AI session almost as long as the footage itself, without making a
-single cut or caption. Handcut takes that work away. It doesn't claim to see more than a person who signs.
+single cut or caption. Handcut takes that work away: while we filmed the demo, 1 minute 48 of new footage
+was cut and captioned 73 seconds after it was dropped in, most of that waiting for the reading. It doesn't claim to see more than a person who signs.
 
 **Don't read too much into 52 of 52.** The footage is clean. Simply counting shared words gets 57 of 60 lines on it (these five recordings and
 the one it was built with), where Handcut gets 60. A session whose only job was to break the matching added reading mistakes on purpose: with
@@ -66,19 +69,21 @@ The reading was often wrong here too. "Hand in your story on Friday before the l
 before he was deaf". That is still closer to its own line than to any other, and Handcut needs no more. **The AI finds footage. It never
 speaks for the signer.**
 
-Check it yourself, it takes seconds: `npm run proof`, and `npm run proof:again` for the second reading. The recordings are also in the page, raw footage included. The rules, the result and its limits are
+Check it yourself, it takes seconds: `npm run proof` (needs [ffmpeg](https://ffmpeg.org)), and `npm run proof:again` for the second reading (needs nothing). The recordings are also in the page, raw footage included. The rules, the result and its limits are
 in [proof/PROOF.md](proof/PROOF.md).
 
 ## Limits: what we don't know, and what it gets wrong
 
 - **No deaf person has tried Handcut yet.** This matters more than any number above.
 - **It has only read avatars.** They sign clearly and drop their hands between lines, and the avatar and the reader come from the same company. People
-  will be read less well. In an earlier test of ours, with longer and freer sentences, only 14 of 60 readings were good enough to act on.
+  will be read less well. In an earlier test of ours, with longer and freer sentences, only
+  [14 of 60 readings](proof/LONG-SENTENCES.md) were good enough to act on.
 - **Real hands rest less clearly.** In [seven public videos of real signers](proof/REAL-SIGNERS.md) (six in ASL, one in Dutch Sign Language), an AI session marked
   32 rests by eye, and only 21 of them were found. Those videos never left our computer. So
   Handcut looks for the quietest moment near the reader's boundary, and marks the cuts it isn't sure of.
 - **People name captions first.** Those we found complain about captions and hand work. Nobody we found said that picking takes is their main problem.
 - **A cut can be clean and still wrong.** Facial expression, eye gaze and flow across a cut need a signer's eye. Handcut does the first pass, and you decide.
+- **It starts from written English.** Many people compose in ASL and never write a script. Without one Handcut is rougher, see above.
 - ASL and English only, as long as the reader is.
 
 ## Use your own footage
