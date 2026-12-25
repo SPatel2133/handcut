@@ -6,7 +6,7 @@ your own words.
 
 ![Handcut with a recipe signed in ASL: eight script lines, each with its clip, and a strip showing which parts of the footage were kept](media/handcut.png)
 
-**[Try it](https://spatel2133.github.io/handcut/)** in Chrome. Eleven sample recordings are built in. No account, no key. Or run it yourself. There is
+**[Try it](https://spatel2133.github.io/handcut/)** in Chrome, or **[watch the film](https://youtu.be/CY3lUjW5-qU)** (2:20, no sound, captioned). Eleven sample recordings are built in. No account, no key. Or run it yourself. There is
 nothing to install but Node 22:
 
 ```
