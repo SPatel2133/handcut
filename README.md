@@ -59,7 +59,7 @@ two were used to improve it, so only the third says how good it is.
 **The first test was too easy, and the second showed it.** Handcut compared words. But nobody signs a script word for word, and ASL isn't English: "Building
 rent and electricity take up almost half of our yearly income" was signed as "Nearly fifty percent of all money coming in each season pays for our lease and
 power bills". So we rewrote the matching. It now compares meaning, reads numbers in any form and follows the order of the script.
-That has a price: when we shuffled the lines of the scripts, the right takes fell from 99% to 85%.
+That has a price: when we shuffle the lines of the scripts, it gets 85% right, where the old matching got nearly all.
 
 **The third test passed on takes and failed on warnings.** Handcut should mark the lines it may have got wrong. It marked 3 of the 7 wrong ones (we had asked
 for 5), and 11 of the 43 right ones (we had allowed 10). So look through the takes yourself. They are all there, one click away, and about one line in seven needs it.

@@ -13,7 +13,7 @@ export function takesPanel({ urlOf, takes, chosen, on, lineId, number }) {
     view.show(urlOf(take.sourceId), take.start, take.end);
     return h("li", { class: used ? "take used" : "take" },
       view.el,
-      h("p", { class: "take-name" }, h("strong", {}, `Take ${i + 1}`), ` ${seconds(take)}${take.complete ? "" : ", unfinished"}`),
+      h("p", { class: "take-name" }, h("strong", {}, `Take ${i + 1}`), ` ${seconds(take)}${take.complete ? "" : ", maybe unfinished"}`),
       take.read ? h("p", { class: "guess" }, h("span", {}, "Machine’s guess: "), `“${take.read}”`) : null,
       h("button", { type: "button", class: used ? "chosen" : "plain", "aria-pressed": String(used), "aria-label": `${used ? "In your video" : "Use this take"}: take ${i + 1} of line ${number}`, onclick: () => on.choose(lineId, take.id) }, used ? "In your video" : "Use this take"));
   }));

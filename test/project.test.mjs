@@ -130,3 +130,14 @@ test("one spell of typing is one step to undo", () => {
   assert.equal(history.undo().lines[0].text, first.lines[0].text);
   assert.equal(history.canUndo(), false);
 });
+
+test("when a person has chosen a take, there are no more doubts about it", () => {
+  const texts = ["Mix it all in the big bowl with both of your hands.", "Mix it in a bowl."];
+  const clips = texts.map((text, i) => ({ start: i * 6, end: i * 6 + (i ? 1.5 : 4), text, sure: true }));
+  const p = P.createProject({ name: "x", script: ["Mix everything in a big bowl with your hands."], sourceId: "a", seconds: 12, clips });
+  const other = p.takes.find((t) => t.id !== p.lines[0].takeId);
+  assert.equal(other.complete, false);
+  const q = P.chooseTake(p, p.lines[0].id, other.id);
+  assert.deepEqual(P.problems(q), []);
+  assert.deepEqual(P.load(P.save(q)), q);
+});

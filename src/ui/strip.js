@@ -2,7 +2,7 @@
 import { h, clock, calm } from "./dom.js";
 
 export const WHY = {
-  unfinished: "Unfinished",
+  unfinished: "Maybe unfinished",
   "earlier take": "Earlier take",
   "not in the script": "Not in the script",
   "line removed": "Line removed",

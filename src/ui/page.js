@@ -5,7 +5,7 @@ import { takesPanel, trimPanel } from "./panels.js";
 
 const MARKS = {
   "no take": ["noTake", "No take yet"],
-  unfinished: ["unfinished", "Looks unfinished"],
+  unfinished: ["unfinished", "Maybe unfinished"],
   unsure: ["unsure", "Check this cut"],
   "later take": ["unsure", "Check this take: you signed again after it"],
   "short take": ["unfinished", "Check this take: it is short for its line"],

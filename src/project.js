@@ -62,6 +62,7 @@ export const chooseTake = (p, lineId, takeId) => change(p, (n) => {
   take.lineId = lineId;
   delete take.removed;
   line.takeId = takeId;
+  line.chosen = true; // by a person, so no more doubts about it
 });
 
 export const moveLine = (p, lineId, toIndex) => change(p, (n) => {
@@ -82,7 +83,7 @@ export const addLine = (p, toIndex, text) => change(p, (n) => {
 export const putBack = (p, takeId, toIndex) => change(p, (n) => {
   const take = find(n.takes, takeId, "take");
   if (n.lines.some((l) => l.takeId === takeId)) fail("That take is already in the video");
-  const line = { id: newId(n, "l"), text: take.read, takeId, accepted: false };
+  const line = { id: newId(n, "l"), text: take.read, takeId, accepted: false, chosen: true };
   n.lines.splice(place(n.lines, toIndex), 0, line);
   take.lineId = line.id;
   delete take.removed;
@@ -141,7 +142,7 @@ export const toClips = (p) => chosen(p).map(({ line, take }) => ({ sourceId: tak
 export function problems(p) {
   return p.lines.flatMap((line) => {
     const take = line.takeId && find(p.takes, line.takeId, "take");
-    const kinds = take ? [!take.complete && "unfinished", !take.sure && "unsure", take.doubt] : ["no take"];
+    const kinds = take ? [!line.chosen && !take.complete && "unfinished", !take.sure && "unsure", !line.chosen && take.doubt] : ["no take"];
     if (!line.accepted) kinds.push("caption not checked");
     return kinds.filter(Boolean).map((kind) => ({ lineId: line.id, kind }));
   });
