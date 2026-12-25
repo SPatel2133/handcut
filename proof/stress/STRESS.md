@@ -1,6 +1,7 @@
 # Stress test of the matching, Dec 25, 2026
 
 `node proof/stress/run.mjs` prints all the tables, about 40 s, no API. `SRC=folder` runs them on another copy of `src/`.
+The tables are from that session. Small changes since then move single values by a few points; the script prints today's.
 Six recordings (`dev`, `test-1` to `test-5`, 60 lines), 20 fixed seeds per level, the app's own path (`findClips`, `createProject`, `problems`).
 
 ## In short

@@ -167,6 +167,10 @@ export function arrange(script, clips, { least = 0.3, whole = 0.8 } = {}) {
     const mine = takes.filter((t) => t.line === i), fullest = Math.max(0, ...mine.map((t) => t.cover));
     return takes.indexOf(mine.filter((t) => t.cover >= fullest * whole).at(-1));
   });
+  // Side talk that only brushes a line ("Sorry, I forgot to wait") is not a try at it.
+  takes.forEach((t, k) => {
+    if (!kept.includes(k) && t.fit < 0.4 && t.cover < 0.3) Object.assign(t, { line: -1, cover: 0, fit: 0 });
+  });
   // A long stretch after the kept take that was not used may be a better try, read badly: either read as
   // this line, or placed nowhere before the next line begins. Which take is kept does not change.
   const long = (t, than) => t.end - t.start > 0.6 * (than.end - than.start);

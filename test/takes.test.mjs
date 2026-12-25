@@ -32,3 +32,12 @@ test("nothing to guess from", () => {
   assert.deepEqual(guessScript(clips("", "  ", "...")), []);
   assert.deepEqual(arrange([], clips("hello")).kept, []);
 });
+
+test("side talk that shares a word with a line is not called a try at that line", () => {
+  const script = ["Cover the bowl with a towel and wait two hours.", "Bake the bread for forty minutes."];
+  const clips = ["Cover the bowl.", "Sorry, I forgot to wait.", "Cover the bowl with a towel and wait two hours.", "Bake the bread for 40 minutes."]
+    .map((text, i) => ({ start: i * 3, end: i * 3 + 2, text, sure: true }));
+  const { takes, kept } = arrange(script, clips);
+  assert.deepEqual(takes.map((t) => t.line), [0, -1, 0, 1]);
+  assert.deepEqual(kept, [2, 3]);
+});
