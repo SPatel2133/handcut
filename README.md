@@ -5,8 +5,12 @@ take, marks what it isn't sure of, and leaves every other take one click away. T
 
 ![Handcut with a recipe signed in ASL: eight script lines, each with its clip, and a strip showing which parts of the footage were kept](media/handcut.png)
 
-**[Try it](https://spatel2133.github.io/handcut/)** in Chrome. Six sample recordings are built in. No account, no key. Or run it yourself, with nothing to
-install but Node 22: `npm start`.
+**[Try it](https://spatel2133.github.io/handcut/)** in Chrome. Six sample recordings are built in. No account, no key. Or run it yourself. There is
+nothing to install but Node 22:
+
+```
+npm start
+```
 
 ## Why
 
