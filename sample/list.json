@@ -1,0 +1,38 @@
+[
+ {
+  "name": "My grandmother's bread",
+  "path": "sample",
+  "lines": 8,
+  "takes": 13
+ },
+ {
+  "name": "Moving to Chicago",
+  "path": "sample/test-1",
+  "lines": 10,
+  "takes": 17
+ },
+ {
+  "name": "This week's homework",
+  "path": "sample/test-2",
+  "lines": 10,
+  "takes": 17
+ },
+ {
+  "name": "Family day",
+  "path": "sample/test-3",
+  "lines": 11,
+  "takes": 18
+ },
+ {
+  "name": "The washing machine",
+  "path": "sample/test-4",
+  "lines": 10,
+  "takes": 17
+ },
+ {
+  "name": "The dog and the sea",
+  "path": "sample/test-5",
+  "lines": 11,
+  "takes": 17
+ }
+]

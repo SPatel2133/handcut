@@ -5,5 +5,9 @@
   "type": "module",
   "description": "Edit signed video like a page of text",
   "license": "MIT",
-  "scripts": { "start": "node server.mjs", "test": "node --test test/" }
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/",
+    "proof": "node proof/score.mjs proof/test-1 proof/test-2 proof/test-3 proof/test-4 proof/test-5"
+  }
 }

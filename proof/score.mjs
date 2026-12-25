@@ -1,6 +1,6 @@
 // Scores the editor against the known right answer. node proof/score.mjs FOLDER...   (--show lists every take)
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { basename, join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { FPS, SIDE, change, rests } from "../src/motion.js";
 import { arrange, stretches } from "../src/takes.js";
@@ -8,6 +8,12 @@ import { arrange, stretches } from "../src/takes.js";
 const show = process.argv.includes("--show"), noisy = process.argv.includes("--noisy");
 const folders = process.argv.slice(2).filter((x) => !x.startsWith("--"));
 const size = SIDE * SIDE;
+
+// The original recordings are up to 501 MB. Without them, the small copies that the page shows are used.
+function footage(folder) {
+  const original = join(folder, "footage.mp4"), name = basename(folder);
+  return existsSync(original) ? original : join(folder, "../../sample", name === "dev" ? "" : name, "footage.mp4");
+}
 
 function pictures(video) {
   // --noisy: a grainy, slightly swaying webcam. Only the finding of rests sees it; the reading is the same.
@@ -23,7 +29,7 @@ const cleanPictures = (video) => {
 const total = { lines: 0, right: 0, plain: 0, extra: 0, cuts: 0, safe: 0, rawSafe: 0, takes: 0, found: 0 };
 for (const folder of folders) {
   const shoot = JSON.parse(readFileSync(join(folder, "shoot.json"))), read = JSON.parse(readFileSync(join(folder, "read.json")));
-  const frames = pictures(join(folder, "footage.mp4")), clean = noisy ? cleanPictures(join(folder, "footage.mp4")) : frames;
+  const frames = pictures(footage(folder)), clean = noisy ? cleanPictures(footage(folder)) : frames;
   const motion = frames.map((f, i) => (i ? change(frames[i - 1], f) : 0));
 
   // The truth, worked out in another way than the tool does it: how far each picture is from the avatar's

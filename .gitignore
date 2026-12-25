@@ -5,3 +5,4 @@ node_modules/
 *.mp4
 !sample/footage.mp4
 *.part
+!sample/*/footage.mp4
