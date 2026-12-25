@@ -50,7 +50,7 @@ the pass marks first, and ran it once.
 
 **Readings vary.** The second time, one line got an earlier take, and Handcut marked that line as worth checking.
 
-The last row is the honest rival: going through the footage by eye works. It took another AI session almost as long as the footage itself, without making a
+Going through the footage by eye is the honest rival, and it works. It took another AI session almost as long as the footage itself, without making a
 single cut or caption. Handcut takes that work away. It doesn't claim to see more than a person who signs.
 
 **Don't read too much into 52 of 52.** The footage is clean. Simply counting shared words gets 57 of 60 lines on it (these five recordings and
