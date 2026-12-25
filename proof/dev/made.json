@@ -1,0 +1,151 @@
+{
+ "id": "slggen_f530aef5b16c4d8eb8e4694c5090e8dd",
+ "asked": [
+  {
+   "start": 0.5,
+   "end": 3.65,
+   "text": "Hi everyone, today I will show you"
+  },
+  {
+   "start": 5.25,
+   "end": 11.55,
+   "text": "Hello everybody, today I want to show you how to make my grandmother's bread."
+  },
+  {
+   "start": 12.95,
+   "end": 16.1,
+   "text": "You need flour, salt, water and yeast."
+  },
+  {
+   "start": 17.3,
+   "end": 23.15,
+   "text": "Put it all in a big bowl and mix it with your hands."
+  },
+  {
+   "start": 24.65,
+   "end": 28.7,
+   "text": "In a large bowl, mix everything with your hands."
+  },
+  {
+   "start": 30,
+   "end": 31.5,
+   "text": "Cover the bowl"
+  },
+  {
+   "start": 33.3,
+   "end": 35.1,
+   "text": "Sorry, wait, I forgot."
+  },
+  {
+   "start": 37.1,
+   "end": 42.05,
+   "text": "Put a towel over the bowl and wait for two hours."
+  },
+  {
+   "start": 43.45,
+   "end": 47.95,
+   "text": "Next, turn on the oven. It must be very hot."
+  },
+  {
+   "start": 49.15,
+   "end": 51.85,
+   "text": "Bake the bread for forty minutes."
+  },
+  {
+   "start": 53.15,
+   "end": 54.65,
+   "text": "My family eats"
+  },
+  {
+   "start": 56.15,
+   "end": 60.65,
+   "text": "My family likes to eat it with honey and butter."
+  },
+  {
+   "start": 62.05,
+   "end": 65.65,
+   "text": "What bread does your family make? Tell me."
+  }
+ ],
+ "given": [
+  {
+   "end": 3.65,
+   "id": "seg_b93c434a2b644cc0affe8fe0616e6fd2",
+   "start": 0.5,
+   "text": "Hi everyone, today I will show you"
+  },
+  {
+   "end": 11.55,
+   "id": "seg_4466697eceda4508b3ea6d083ba03b29",
+   "start": 5.25,
+   "text": "Hello everybody, today I want to show you how to make my grandmother's bread."
+  },
+  {
+   "end": 16.1,
+   "id": "seg_433fac0e63da4f50b6ddf51aee48723b",
+   "start": 12.95,
+   "text": "You need flour, salt, water and yeast."
+  },
+  {
+   "end": 23.15,
+   "id": "seg_7f4ed7cc665b43f8828f5cecc2b98b16",
+   "start": 17.3,
+   "text": "Put it all in a big bowl and mix it with your hands."
+  },
+  {
+   "end": 28.7,
+   "id": "seg_49161fa1f55f4e2ab18a8d8f61467791",
+   "start": 24.65,
+   "text": "In a large bowl, mix everything with your hands."
+  },
+  {
+   "end": 31.5,
+   "id": "seg_3b5caa280ae2416485af03e9395670a9",
+   "start": 30,
+   "text": "Cover the bowl"
+  },
+  {
+   "end": 35.1,
+   "id": "seg_a3938c8aadd04a929ec392daba9501d9",
+   "start": 33.3,
+   "text": "Sorry, wait, I forgot."
+  },
+  {
+   "end": 42.05,
+   "id": "seg_1209a14c509f417887475863d41c0adf",
+   "start": 37.1,
+   "text": "Put a towel over the bowl and wait for two hours."
+  },
+  {
+   "end": 47.95,
+   "id": "seg_6b076570ce844acf8e42aa96c7217439",
+   "start": 43.45,
+   "text": "Next, turn on the oven. It must be very hot."
+  },
+  {
+   "end": 51.85,
+   "id": "seg_e118509ee3584631b514e59393c4b759",
+   "start": 49.15,
+   "text": "Bake the bread for forty minutes."
+  },
+  {
+   "end": 54.65,
+   "id": "seg_98b9c726d6194c5cbe0b5b39efc438cb",
+   "start": 53.15,
+   "text": "My family eats"
+  },
+  {
+   "end": 60.65,
+   "id": "seg_ed99f9ffe78847fd97a136a98871a6a0",
+   "start": 56.15,
+   "text": "My family likes to eat it with honey and butter."
+  },
+  {
+   "end": 65.65,
+   "id": "seg_2f4ba4df00a14953beb91483e8423302",
+   "start": 62.05,
+   "text": "What bread does your family make? Tell me."
+  }
+ ],
+ "seconds": 68.075
+}

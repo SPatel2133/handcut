@@ -1,0 +1,35 @@
+{
+ "avatar": "v2-subject-1",
+ "seconds_per_word": 0.5,
+ "script": [
+  "Good morning class, today I will explain your homework for this week.",
+  "Your homework is to write a short story about your family.",
+  "The story must have at least one page and a clear title.",
+  "Write about three people in your family, and say what they do.",
+  "Please use a pen, not a pencil, and write on clean paper.",
+  "Hand in your story on Friday before the lunch bell.",
+  "If you hand it in late, you lose five points.",
+  "If you have a question, ask me after class or send an email.",
+  "Do not copy from the internet, because I want to hear your own words.",
+  "I cannot wait to read your stories, so do your best."
+ ],
+ "takes": [
+  {"line": 1, "whole": false, "signed": "Good morning class, today", "rest": 1.5},
+  {"line": 1, "whole": true, "signed": "Hi class, this morning I will tell you about this week's homework.", "rest": 1.3},
+  {"line": 2, "whole": false, "signed": "Your homework is to write", "rest": 1.8},
+  {"line": 2, "whole": true, "signed": "You need to write a short story about your family for homework.", "rest": 1.2},
+  {"line": 3, "whole": true, "signed": "Your story needs a clear title and at least one page.", "rest": 1.4},
+  {"line": 4, "whole": true, "signed": "Write about three family members, and tell what they do.", "rest": 1.1},
+  {"line": 5, "whole": false, "signed": "Please use a pen", "rest": 1.6},
+  {"line": 5, "whole": true, "signed": "Use a pen and not a pencil, and write on clean paper, please.", "rest": 1.3},
+  {"line": 0, "whole": false, "signed": "Um, can someone close the door? Thanks.", "rest": 2.0},
+  {"line": 6, "whole": true, "signed": "Hand in your story on Friday before the lunch bell.", "rest": 1.0},
+  {"line": 7, "whole": true, "signed": "You lose five points if you hand it in late.", "rest": 1.2},
+  {"line": 7, "whole": true, "signed": "If it is late, you lose five points.", "rest": 0.9},
+  {"line": 8, "whole": false, "signed": "If you have a question", "rest": 1.7},
+  {"line": 8, "whole": true, "signed": "Ask me after class or send me an email if you have a question.", "rest": 1.4},
+  {"line": 9, "whole": true, "signed": "I want your own words, so do not copy from the internet.", "rest": 1.3},
+  {"line": 4, "whole": true, "signed": "Pick three people in your family and write what each one does.", "rest": 1.9},
+  {"line": 10, "whole": true, "signed": "Do your best, because I cannot wait to read your stories.", "rest": 1.1}
+ ]
+}

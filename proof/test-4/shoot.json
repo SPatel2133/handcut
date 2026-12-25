@@ -1,0 +1,35 @@
+{
+ "avatar": "v2-subject-2",
+ "seconds_per_word": 0.5,
+ "script": [
+  "Today I will show you how to use a washing machine.",
+  "First, sort your clothes into whites, darks and colours.",
+  "Check every pocket, because a pen can ruin the whole wash.",
+  "Open the door and put the clothes in, but do not push too hard.",
+  "Pour the soap into the small drawer at the top.",
+  "Do not use too much soap, because it makes too many bubbles.",
+  "Turn the dial to forty degrees for normal clothes.",
+  "Press the green button and close the door.",
+  "The wash takes about one hour, so go and relax.",
+  "When it stops, take the wet clothes out and hang them up."
+ ],
+ "takes": [
+  {"line": 1, "whole": true, "signed": "Hi, today I'm going to teach you how to use a washing machine.", "rest": 1.4},
+  {"line": 2, "whole": false, "signed": "First, sort your clothes", "rest": 1.6},
+  {"line": 2, "whole": true, "signed": "To start, put your whites, darks and colours in separate piles.", "rest": 1.3},
+  {"line": 3, "whole": true, "signed": "Look in every pocket, since one pen can ruin the entire wash.", "rest": 1.2},
+  {"line": 4, "whole": false, "signed": "Open the door and put", "rest": 1.8},
+  {"line": 4, "whole": true, "signed": "Open the door, put the clothes in, but don't push them too hard.", "rest": 1.5},
+  {"line": 5, "whole": true, "signed": "Pour the soap into the little drawer at the top.", "rest": 1.0},
+  {"line": 0, "whole": false, "signed": "Oops, wait, I need to start again with this part.", "rest": 2.1},
+  {"line": 6, "whole": true, "signed": "Too much soap makes too many bubbles, so don't use too much.", "rest": 1.1},
+  {"line": 6, "whole": true, "signed": "Do not use too much soap, because it makes too many bubbles.", "rest": 1.3},
+  {"line": 7, "whole": false, "signed": "Turn the dial to forty", "rest": 1.6},
+  {"line": 7, "whole": true, "signed": "For normal clothes, turn the dial to forty degrees.", "rest": 1.2},
+  {"line": 8, "whole": true, "signed": "Close the door and press the green button.", "rest": 0.8},
+  {"line": 9, "whole": true, "signed": "It takes about an hour, so go and relax.", "rest": 1.4},
+  {"line": 5, "whole": true, "signed": "Put the soap in the small drawer at the top.", "rest": 1.9},
+  {"line": 10, "whole": true, "signed": "When it is done, take out the wet clothes and hang them up.", "rest": 1.2},
+  {"line": 10, "whole": false, "signed": "When it stops, take", "rest": 0.6}
+ ]
+}

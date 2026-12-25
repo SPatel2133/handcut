@@ -1,0 +1,36 @@
+{
+ "avatar": "default-male",
+ "seconds_per_word": 0.5,
+ "script": [
+  "Last summer my family took a trip to the beach with our dog, Biscuit.",
+  "Biscuit had never seen the sea before.",
+  "He was scared of the waves at first.",
+  "On Sunday he ran into the water and started to swim.",
+  "Then a big wave knocked him over, and he came out wet and angry.",
+  "We laughed so much that my mother dropped her sandwich.",
+  "A seagull flew down and stole the sandwich.",
+  "Biscuit chased the seagull all the way down the beach.",
+  "He did not catch it, but he was very proud.",
+  "That night he slept in the car all the way home.",
+  "It was the best trip our family ever had."
+ ],
+ "takes": [
+  {"line": 1, "whole": true, "signed": "Last summer we all went to the beach, and we took our dog Biscuit.", "rest": 1.4},
+  {"line": 2, "whole": true, "signed": "Biscuit had never seen the sea.", "rest": 1.0},
+  {"line": 3, "whole": false, "signed": "At first he was", "rest": 1.5},
+  {"line": 3, "whole": true, "signed": "At first the waves scared him.", "rest": 1.2},
+  {"line": 4, "whole": true, "signed": "On Sunday he ran into the water and began to swim.", "rest": 1.1},
+  {"line": 5, "whole": false, "signed": "Then a big wave knocked", "rest": 1.7},
+  {"line": 5, "whole": true, "signed": "A big wave hit him and knocked him over, and he came out wet and angry.", "rest": 1.5},
+  {"line": 0, "whole": false, "signed": "Wait, my dog is barking. Sorry, one second.", "rest": 2.0},
+  {"line": 6, "whole": true, "signed": "We laughed so hard that my mum dropped her sandwich.", "rest": 1.2},
+  {"line": 7, "whole": true, "signed": "A seagull came down and took the sandwich.", "rest": 0.9},
+  {"line": 8, "whole": true, "signed": "Biscuit ran after the seagull along the whole beach.", "rest": 1.3},
+  {"line": 9, "whole": false, "signed": "He did not catch", "rest": 1.6},
+  {"line": 9, "whole": true, "signed": "He could not catch it, but he felt very proud.", "rest": 1.1},
+  {"line": 6, "whole": true, "signed": "My mother dropped her sandwich because we laughed so much.", "rest": 1.8},
+  {"line": 10, "whole": true, "signed": "That night he slept in the car all the way home.", "rest": 1.0},
+  {"line": 11, "whole": true, "signed": "Our family never had a better trip.", "rest": 1.3},
+  {"line": 11, "whole": true, "signed": "It was the best trip our family has ever had.", "rest": 0.8}
+ ]
+}

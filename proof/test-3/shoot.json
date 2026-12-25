@@ -1,0 +1,37 @@
+{
+ "avatar": "default-female",
+ "seconds_per_word": 0.5,
+ "script": [
+  "Hello neighbours, the Riverside Community Centre has big news for you.",
+  "On Saturday, the twelfth of May, we are holding a family fun day.",
+  "The fun day starts at ten in the morning and ends at four.",
+  "There will be games, music and free food for all children.",
+  "Adults can join the cooking class with our chef, Tony.",
+  "Entry is free, but you must sign up at the front desk.",
+  "We only have room for eighty people, so please sign up early.",
+  "If you can help, we need ten volunteers to set up the hall.",
+  "Volunteers should come at eight and ask for Linda.",
+  "Call the centre on 555 0142 if you have any questions.",
+  "We hope to see all of you on Saturday!"
+ ],
+ "takes": [
+  {"line": 1, "whole": true, "signed": "Hi neighbours, the Riverside Community Centre has some big news.", "rest": 1.3},
+  {"line": 2, "whole": false, "signed": "On Saturday, the twelfth of May", "rest": 1.8},
+  {"line": 2, "whole": true, "signed": "We are having a family fun day on Saturday, May the twelfth.", "rest": 1.4},
+  {"line": 3, "whole": false, "signed": "The fun day starts at ten", "rest": 1.5},
+  {"line": 3, "whole": true, "signed": "It begins at ten in the morning and finishes at four.", "rest": 1.1},
+  {"line": 4, "whole": false, "signed": "There will be games", "rest": 1.6},
+  {"line": 4, "whole": true, "signed": "All children get games, music and free food.", "rest": 1.2},
+  {"line": 5, "whole": true, "signed": "Our chef Tony will teach a cooking class for adults.", "rest": 1.3},
+  {"line": 0, "whole": false, "signed": "Sorry, hold on, the microphone is too loud.", "rest": 2.2},
+  {"line": 6, "whole": true, "signed": "It costs nothing, but you have to sign up at the front desk.", "rest": 1.0},
+  {"line": 7, "whole": true, "signed": "Please sign up early, because there is only room for eighty people.", "rest": 1.4},
+  {"line": 8, "whole": false, "signed": "If you can help, we", "rest": 1.7},
+  {"line": 8, "whole": true, "signed": "We need ten volunteers to help set up the hall, if you can.", "rest": 1.2},
+  {"line": 9, "whole": true, "signed": "Volunteers should come at eight and ask for Linda.", "rest": 0.9},
+  {"line": 10, "whole": true, "signed": "Call the centre on 555 0142 if you have a question.", "rest": 1.5},
+  {"line": 6, "whole": true, "signed": "You do not pay, but you must sign up at the front desk first.", "rest": 1.9},
+  {"line": 11, "whole": true, "signed": "We hope to see you all on Saturday!", "rest": 1.1},
+  {"line": 11, "whole": true, "signed": "See you all on Saturday, we hope!", "rest": 0.7}
+ ]
+}
