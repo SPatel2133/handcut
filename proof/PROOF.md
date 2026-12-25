@@ -38,7 +38,7 @@ method works on clean footage, not that it works for every signer. Nobody deaf h
 | 4. Lines that end up with an unfinished take or side talk | 5 at most | **0** |
 
 Without a bar: cutting at the reader's own times instead would put only 38 of 103 cuts where the hands are down. With grain and sway added to the
-picture: 52 of 52 lines, 99 of 99 cuts.
+picture: 52 of 52 lines, 99 of 99 cuts. (With the small copies in this repository instead of the original footage: 50 of 52 and 97 of 97.)
 
 **The reading was often wrong, and it did not matter.** "Thank you for your story about your cousin before he was deaf" was still the
 closest thing to its own line of the script. "We all went to the concert" was the coast. A phone number and several names came out wrong.

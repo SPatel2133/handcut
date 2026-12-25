@@ -10,8 +10,8 @@ install but Node 22: `npm start`.
 
 ## Why
 
-People who talk can cut a video by deleting words from its transcript. Descript, Premiere and CapCut find their retakes and silences for
-them. All of it listens for a voice. Signed footage has none, so people who sign do this by hand.
+People who talk can cut a video by deleting words from its transcript. Descript, Premiere and CapCut do that, and cut the pauses too. All
+of it listens for a voice. Signed footage has none, so people who sign do this by hand.
 
 > "Auto-captions work well for spoken language, so hearing people have it easier, but for us Deafies, it's a time-consuming, manual process."
 > [A deaf creator on r/deaf](https://www.reddit.com/r/deaf/comments/1j5c23q/deaf_content_creators_easier_way_to_add_closed/)
@@ -20,14 +20,14 @@ them. All of it listens for a voice. Signed footage has none, so people who sign
 
 > "Sign language, in my opinion, is the most unforgiving language to edit." [Toj Mora, Deaf film editor](https://cinemontage.org/now-hear-this-how-toj-mora-and-other-deaf-editors-are-giving-hollywood-a-new-lens/)
 
-A deaf-led research team [counted it](https://arxiv.org/html/2505.01030v1) for one 15-minute video: 2.5 person-hours to film clean ASL, and an hour
-to line up the captions.
+A team of mostly deaf and hard of hearing researchers [estimated it](https://arxiv.org/html/2505.01030v1) for one 15-minute video: 2.5 person-hours to film
+clean ASL, and an hour to line up the captions.
 
 **Couldn't they just type?** They do. The script is typed. Typing doesn't cut footage.
 
 ## What you can do
 
-- **Film in one go.** False starts, repeats and "wait, my dog is barking" are left out. Nothing is deleted: every left-out part is listed with
+- **Film in one go.** False starts, repeats and "wait, my dog jumped up" are left out. Nothing is deleted: every left-out part is listed with
   the reason, one click from coming back.
 - **Edit like a page.** Each line of the script is a row with its own clip. Move a row and the video follows. Pick another take. Sign one line
   again and it drops into place.
@@ -67,10 +67,11 @@ in [proof/PROOF.md](proof/PROOF.md).
 
 ## Limits: what we don't know, and what it gets wrong
 
-- **No deaf person has tried Handcut.** We could not reach anyone who signs before the deadline. This matters more than any number above.
+- **No deaf person has tried Handcut yet.** This matters more than any number above.
 - **It has only read avatars.** They sign clearly and drop their hands between lines, and the avatar and the reader come from the same company. People
   will be read less well. In an earlier test of ours, with longer and freer sentences, only 14 of 60 readings were good enough to act on.
-- **Real hands rest less clearly.** In [seven public videos of real signers](proof/REAL-SIGNERS.md), checked by eye on our own computer, we found only 21 of the 32 rests. So
+- **Real hands rest less clearly.** In [seven public videos of real signers](proof/REAL-SIGNERS.md) (six in ASL, one in Dutch Sign Language), an AI session marked
+  32 rests by eye, and only 21 of them were found. Those videos never left our computer. So
   Handcut looks for the quietest moment near the reader's boundary, and marks the cuts it isn't sure of.
 - **People name captions first.** Those we found complain about captions and hand work. Nobody we found said that picking takes is their main problem.
 - **A cut can be clean and still wrong.** Facial expression, eye gaze and flow across a cut need a signer's eye. Handcut does the first pass, and you decide.
