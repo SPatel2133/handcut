@@ -5,7 +5,8 @@ take, marks what it isn't sure of, and leaves every other take one click away. T
 
 ![Handcut with a recipe signed in ASL: eight script lines, each with its clip, and a strip showing which parts of the footage were kept](media/handcut.png)
 
-**[Try it](https://spatel2133.github.io/handcut/)** in Chrome. Six sample recordings are built in. No account, no key.
+**[Try it](https://spatel2133.github.io/handcut/)** in Chrome. Six sample recordings are built in. No account, no key. Or run it yourself, with nothing to
+install but Node 22: `npm start`.
 
 ## Why
 
@@ -41,20 +42,20 @@ the pass marks first, and ran it once.
 
 | | Needed | Got |
 |---|---|---|
-| The last complete take is kept | 85% of lines | **52 of 52** |
+| The last complete take is kept | 44 of 52 lines | **52 of 52** |
 | The same, with the footage read a second time | | 51 of 52 |
 | The same, if you only look at pauses | | 29 of 52 |
 | The same, [by eye](proof/by-eye/HOW.md) from still pictures, on three of the five | | 28 of 30 |
-| Cuts that fall while the hands are down | 90% | **101 of 101** |
+| Cuts that fall while the hands are down | 91 of 101 | **101 of 101** |
 
 **Readings vary.** The second time, one line got an earlier take, and Handcut marked that line as worth checking.
 
-The last row is the honest rival: going through the footage by eye works. It took another AI session 279 seconds for 321 seconds of footage, without making a
+The last row is the honest rival: going through the footage by eye works. It took another AI session almost as long as the footage itself, without making a
 single cut or caption. Handcut takes that work away. It doesn't claim to see more than a person who signs.
 
 **Don't read too much into 52 of 52.** The footage is clean. Simply counting shared words gets 57 of 60 lines on it (these five recordings and
-the one it was built with), where Handcut gets 60. A session whose only job was to break the matching added reading mistakes on purpose: Handcut falls under
-85% when about 45% of the words are read wrong. It then marks about three quarters of its wrong picks as worth checking. Before that
+the one it was built with), where Handcut gets 60. A session whose only job was to break the matching added reading mistakes on purpose: with
+about 46% of the words read wrong, Handcut still gets 81% of the lines, and it goes down from there. It then marks about three quarters of its wrong picks as worth checking. Before that
 session it marked almost none. All of it is in [proof/stress/STRESS.md](proof/stress/STRESS.md).
 
 The reading was often wrong here too. "Hand in your story on Friday before the lunch bell" was read as "Thank you for your story about your cousin
@@ -64,12 +65,12 @@ speaks for the signer.**
 Check it yourself, it takes seconds: `npm run proof`, and `npm run proof:again` for the second reading. The recordings are also in the page, raw footage included. The rules, the result and its limits are
 in [proof/PROOF.md](proof/PROOF.md).
 
-## What we don't know, and what it gets wrong
+## Limits: what we don't know, and what it gets wrong
 
 - **No deaf person has tried Handcut.** We could not reach anyone who signs before the deadline. This matters more than any number above.
 - **It has only read avatars.** They sign clearly and drop their hands between lines, and the avatar and the reader come from the same company. People
   will be read less well. In an earlier test of ours, with longer and freer sentences, only 14 of 60 readings were good enough to act on.
-- **Real hands rest less clearly.** In [seven public videos of real signers](proof/REAL-SIGNERS.md), checked by eye on our own computer, we found only 66% of the rests. So
+- **Real hands rest less clearly.** In [seven public videos of real signers](proof/REAL-SIGNERS.md), checked by eye on our own computer, we found only 21 of the 32 rests. So
   Handcut looks for the quietest moment near the reader's boundary, and marks the cuts it isn't sure of.
 - **People name captions first.** Those we found complain about captions and hand work. Nobody we found said that picking takes is their main problem.
 - **A cut can be clean and still wrong.** Facial expression, eye gaze and flow across a cut need a signer's eye. Handcut does the first pass, and you decide.
