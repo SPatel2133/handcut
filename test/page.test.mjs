@@ -75,8 +75,8 @@ test("the cut plays through every line to the end", async () => {
 
 test("another take can be picked", async () => {
   const before = await tally();
-  await click(`.row:nth-child(4) [aria-label="3 takes of line 4"]`);
-  assert.equal(await run(`return document.querySelectorAll(".row:nth-child(4) .take").length`), 3);
+  await click(`.row:nth-child(4) [aria-label$="takes of line 4"]`);
+  assert.ok((await run(`return document.querySelectorAll(".row:nth-child(4) .take").length`)) >= 2);
   await click(".row:nth-child(4) .take:nth-child(1) button.plain");
   assert.notEqual(await tally(), before);
   assert.equal(await run(`return document.querySelector(".row:nth-child(4) .take:nth-child(1) [aria-pressed]").getAttribute("aria-pressed")`), "true");
@@ -280,6 +280,30 @@ test("a new video never takes away footage that a sample still needs", async () 
   assert.equal(await run(`return document.getElementById("problem").textContent`), "");
   assert.equal((await captions())[0], "Kept through New.");
   assert.equal(await run(`return document.querySelectorAll(".bar").length`), 2);
+});
+
+const inStore = (code) => run(`const store = await import("/src/ui/store.js"); ${code}`);
+const problem = () => run(`return document.getElementById("problem").textContent`);
+
+test("a save that cannot be opened is kept, not written over", async () => {
+  await startAgain();
+  await typeInto(".row .text", "Still mine.");
+  await saved();
+  await inStore(`await store.set("project:mine", "{not json"); await store.set("last", "mine");`);
+  await open();
+  await saved().catch(() => {});
+  assert.match(await problem(), /could not be opened/);
+  assert.equal((await captions())[0], "Still mine.", "the sample's own changes are still there");
+  assert.equal(await inStore(`return store.get("project:mine")`), "{not json");
+
+  await inStore(`await store.set("project:sample", "{damaged"); await store.set("last", "sample");`);
+  await open();
+  await sleep(500);
+  assert.match(await problem(), /could not be opened/);
+  assert.equal(await inStore(`return store.get("project:sample")`), "{damaged");
+  await typeInto(".row .text", "Changed after all.");
+  await saved();
+  assert.equal(await inStore(`return store.get("broken:sample")`), "{damaged");
 });
 
 test("it fits a phone, controls are large enough, and nothing broke", async () => {

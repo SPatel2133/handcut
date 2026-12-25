@@ -51,6 +51,14 @@ async function saved(slot) {
   return project;
 }
 
+// A save that could not be opened: { slot, text }. It is set aside before anything is written over it.
+let unread = null;
+async function setAside(where) {
+  if (unread?.slot !== where || !unread.text) return;
+  await store.set(`broken:${where}`, unread.text);
+  unread = null;
+}
+
 let writing = Promise.resolve();
 const stored = new Set();
 function keep() {
@@ -58,6 +66,7 @@ function keep() {
   const where = slot;
   $("saved").textContent = "Saving";
   writing = writing.then(async () => {
+    await setAside(where);
     for (const source of project.sources) {
       if (stored.has(source.id)) continue;
       await store.set(`footage:${source.id}`, footage.get(source.id));
@@ -203,23 +212,35 @@ async function open(next, fresh) {
   player.pause();
   await writing;
   let project = fresh ?? null;
+  let trouble = "";
+  unread = null;
   $("problem").textContent = "";
   if (!project) {
     try {
       project = await saved(next);
     } catch (e) {
-      $("problem").textContent = `Your saved video could not be opened. ${e.message}`;
+      trouble = `Your saved video could not be opened. It is still stored in this browser. ${e.message}`;
+      unread = { slot: next, text: await store.get(`project:${next}`) };
+      // Your own video has no stand-in: the first sample opens, as it was saved.
+      if (next === "mine") {
+        await open(samples[0].slot);
+        $("problem").textContent = `${trouble} This is a sample.`;
+        return;
+      }
     }
   }
-  const first = !project;
   const sample = samples.find((s) => s.slot === next);
+  const first = !project && !trouble;
   if (!project) project = await sampleProject(sample ?? samples[0]);
-  slot = !sample && first && !fresh ? samples[0].slot : next;
+  // "mine" with nothing saved shows the first sample, which keeps its own place.
+  slot = next === "mine" && first && !fresh ? samples[0].slot : next;
   history = createHistory(project);
   render();
+  $("problem").textContent = trouble;
   document.documentElement.dataset.ready = "1";
   if (first) strip.intro();
-  keep();
+  // Nothing is written over a save that could not be read, until something is changed.
+  if (!trouble) keep();
   const address = new URL(location.href);
   if (slot === "sample" || slot === "mine") address.searchParams.delete("sample");
   else address.searchParams.set("sample", slot);
@@ -232,10 +253,12 @@ async function replaceMine(project) {
   await writing;
   // Only the old video's own footage goes: a sample may hold a take that was signed again.
   let old = [];
+  const text = await store.get("project:mine").catch(() => null);
   try {
-    old = load(await store.get("project:mine")).sources;
+    if (text) old = load(text).sources;
   } catch {
-    // Nothing saved, or nothing readable: then nothing is removed.
+    // Unreadable: its footage is left alone and the text is set aside.
+    await store.set("broken:mine", text);
   }
   for (const key of ["project:mine", "mine-name"]) await store.remove(key);
   for (const { id } of old) {
