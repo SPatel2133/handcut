@@ -99,6 +99,16 @@ test("sends a small, upright, silent copy with the same times", async (t) => {
   }
 });
 
+test("a sharp 720p video is made small before it is sent", async (t) => {
+  const sharp = join(work, "sharp.mp4");
+  ff("-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=30:duration=6,noise=alls=20:allf=t", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-b:v", "6M", "-maxrate", "6M", "-bufsize", "3M", sharp);
+  await page.give("sharp", sharp);
+  await page.run(`await R.readSigning(sharp);`);
+  const size = readFileSync(sharp).length, sent = page.fake.upload.length;
+  t.diagnostic(`${size} bytes became ${sent}`);
+  assert.ok(sent < 6 * 2.5e6 / 8 * 1.3, `${sent} bytes sent of ${size}`);
+});
+
 test("cancelling a reading stops the job on the server", async () => {
   page.fake.status = "in_progress";
   page.fake.calls.length = 0;

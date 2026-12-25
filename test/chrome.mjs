@@ -38,6 +38,9 @@ export async function browser(flags = []) {
   const close = async () => {
     socket?.close();
     chrome?.kill();
+    // Chrome's updater and crash reporter outlive it for minutes holding these, and Node would wait for them.
+    chrome?.stdout.destroy();
+    chrome?.stderr.destroy();
     app.kill();
     await Promise.all([chrome && ended(chrome), ended(app)]);
     fake.close();

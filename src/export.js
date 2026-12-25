@@ -11,10 +11,12 @@ const stamp = (s, comma) => {
 // Cues timed against the new, joined video. A clip without a caption only moves the clock on.
 function cues(clips) {
   let t = 0;
-  return clips.flatMap((c) => { const from = t; t += c.end - c.start; return c.caption?.trim() ? [{ from, to: t, text: c.caption.trim() }] : []; });
+  // A blank line would end a cue early.
+  return clips.flatMap((c) => { const from = t; t += c.end - c.start; return c.caption?.trim() ? [{ from, to: t, text: c.caption.trim().replace(/\s*[\r\n]\s*/g, "\n") }] : []; });
 }
+const escapeVTT = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 export const toSRT = (clips) => cues(clips).map((c, i) => `${i + 1}\n${stamp(c.from, true)} --> ${stamp(c.to, true)}\n${c.text}\n`).join("\n");
-export const toVTT = (clips) => "WEBVTT\n\n" + cues(clips).map((c) => `${stamp(c.from)} --> ${stamp(c.to)}\n${c.text}\n`).join("\n");
+export const toVTT = (clips) => "WEBVTT\n\n" + cues(clips).map((c) => `${stamp(c.from)} --> ${stamp(c.to)}\n${escapeVTT(c.text)}\n`).join("\n");
 
 // Wraps text to at most two lines; shrinks the type first, then cuts with an ellipsis.
 function layout(ctx, text, width, size) {
@@ -59,6 +61,19 @@ function drawCaption(ctx, text, w, h, barTop, mode) {
   lines.forEach((l, i) => ctx.fillText(l, w / 2, top + padY + lh * (i + 0.5)));
 }
 
+// Whose signing this is, in the top corner where hands rarely are.
+function drawLabel(ctx, text, w) {
+  const size = Math.max(12, Math.round(w * 0.028)), pad = size * 0.45;
+  ctx.font = `600 ${size}px system-ui, sans-serif`;
+  ctx.fillStyle = "rgba(0,0,0,0.72)";
+  ctx.beginPath(); ctx.roundRect(pad, pad, ctx.measureText(text).width + pad * 2, size + pad * 2, pad); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText(text, pad * 2, pad * 2 + size / 2);
+}
+
+// The built-in samples are signed by an avatar, and a shared file has to say so.
+const sampleLabel = (sourceId) => (sourceId?.startsWith("sample") ? "Signer is an AI avatar" : "");
+
 // The caption bar under the picture is as tall as two lines of type, and fixed so every frame has the same size.
 const barHeight = (w) => even(w * 0.05 * 1.25 * 2 + w * 0.05 * 0.7 + w * 0.02);
 
@@ -86,9 +101,11 @@ async function open(file) {
 
 /**
  * `files` is one File, or a Map of sourceId to File. The picture takes the size and frame rate of the first;
- * other shapes get black bars. onSoundDropped(message) is called when a source has sound the result won't have.
+ * other shapes get black bars. `label(sourceId)`, or `label` on a clip, gives words to show in the corner in every
+ * caption style; by default clips from a source whose id starts with "sample" say that the signer is an AI avatar.
+ * onSoundDropped(message) is called when a source has sound the result won't have.
  */
-export async function exportVideo(files, clips, { captions = "burned", onProgress, onSoundDropped, signal } = {}) {
+export async function exportVideo(files, clips, { captions = "burned", onProgress, onSoundDropped, signal, label = sampleLabel } = {}) {
   if (!Array.isArray(clips) || clips.length === 0) throw new Error("There are no clips to export. Add at least one clip.");
   if (!["burned", "below", "none"].includes(captions)) throw new Error(`captions must be "burned", "below" or "none", not "${captions}".`);
   if (typeof VideoEncoder === "undefined") throw new Error("This browser can't export video: it has no WebCodecs VideoEncoder. Use a current Chrome, Edge or Safari.");
@@ -149,6 +166,7 @@ export async function exportVideo(files, clips, { captions = "burned", onProgres
 
     for (const { clip, source, frames } of parts) {
       const from = done;
+      const words = (clip.label ?? label(clip.sourceId))?.trim();
       // Half a frame in, so rounding in the times can't pick the frame before.
       const times = Array.from({ length: frames }, (_, i) => Math.max(source.first, clip.start + (i + 0.5) / fps));
       for await (const frame of source.pictures.canvasesAtTimestamps(times)) {
@@ -156,6 +174,7 @@ export async function exportVideo(files, clips, { captions = "burned", onProgres
         ctx.fillStyle = "#000"; ctx.fillRect(0, 0, width, height);
         if (frame) ctx.drawImage(frame.canvas, 0, 0);
         if (clip.caption?.trim() && captions !== "none") drawCaption(ctx, clip.caption.trim(), width, height, captions === "below" ? picH : picH * 0.92, captions);
+        if (words) drawLabel(ctx, words, width);
         await video.add(done / fps, 1 / fps);
         done++;
         onProgress?.(done / total);

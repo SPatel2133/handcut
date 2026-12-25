@@ -1,6 +1,6 @@
 // Serves the page to this computer only and reads signed video through Sign-Speak with your own key.
 import { createServer } from "node:http";
-import { createReadStream, createWriteStream, openAsBlob, readFileSync, rmSync } from "node:fs";
+import { createReadStream, createWriteStream, openAsBlob, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm, stat } from "node:fs/promises";
 import { createHash, randomUUID } from "node:crypto";
 import { homedir, tmpdir } from "node:os";
@@ -71,7 +71,68 @@ async function api(apiKey, method, path, { json, form, idempotency, timeout = 60
       await sleep(Math.min(Number(res.headers.get("retry-after")) * 1000 || POLL * attempt, 30_000));
       continue;
     }
-    throw res.ok ? new Refused(DOWN) : refusal(res.status, error);
+    throw res.ok ? new Refused(DOWN) : Object.assign(refusal(res.status, error), { code: res.status });
+  }
+}
+
+// ---- what is kept on disk
+// One folder per run: the videos on their way, and a list of the copies this server has at Sign-Speak,
+// so that a run that was killed can still be cleaned up by the next one.
+
+const PREFIX = "handcut-server-", LEDGER = "uploads.json", OWNER = "pid";
+const temp = await mkdtemp(join(tmpdir(), PREFIX));
+writeFileSync(join(temp, OWNER), String(process.pid));
+const uploaded = new Set();
+
+function note(folder, ids) {
+  writeFileSync(join(folder, `${LEDGER}.new`), JSON.stringify([...ids]), { mode: 0o600 });
+  renameSync(join(folder, `${LEDGER}.new`), join(folder, LEDGER));
+}
+
+// Keeps the folder only while a copy at Sign-Speak still has to be deleted, and never keeps a video.
+function tidy(folder, ids) {
+  if (!ids.size) return rmSync(folder, { recursive: true, force: true });
+  for (const name of readdirSync(folder)) if (name !== LEDGER && name !== OWNER) rmSync(join(folder, name), { force: true });
+}
+
+async function remove(apiKey, folder, ids, id) {
+  try {
+    await api(apiKey, "DELETE", `/files/${id}`);
+  } catch (e) {
+    if (e.code !== 404) return console.error(`Could not delete the uploaded copy ${id} at Sign-Speak. Handcut will try again when it next starts.`);
+  }
+  ids.delete(id);
+  note(folder, ids);
+}
+
+function alive(pid) {
+  try {
+    return process.kill(pid, 0);
+  } catch (e) {
+    return e.code === "EPERM";
+  }
+}
+
+async function cleanUpEarlierRuns() {
+  for (const name of readdirSync(tmpdir())) {
+    const folder = join(tmpdir(), name);
+    if (!name.startsWith(PREFIX) || folder === temp) continue;
+    try {
+      if (process.getuid && statSync(folder).uid !== process.getuid()) continue;
+      const pid = Number(readFileSync(join(folder, OWNER), "utf8"));
+      if (pid > 0 && alive(pid)) continue;
+      let ids = [];
+      try { ids = JSON.parse(readFileSync(join(folder, LEDGER), "utf8")); } catch {}
+      ids = new Set(ids.filter((id) => /^[\w-]+$/.test(id)));
+      tidy(folder, ids);
+      const apiKey = key();
+      if (!ids.size || !apiKey) continue;
+      console.log("Deleting copies an earlier run left at Sign-Speak.");
+      for (const id of [...ids]) await remove(apiKey, folder, ids, id);
+      tidy(folder, ids);
+    } catch {
+      // Another server is cleaning it, or it is not a folder of ours.
+    }
   }
 }
 
@@ -94,6 +155,8 @@ async function read(job, apiKey, path) {
     // Never cut off half way: without the answer the copy at Sign-Speak couldn't be deleted.
     let file = await api(apiKey, "POST", "/files", { form, timeout: JOB_LIMIT });
     fileId = file.id;
+    uploaded.add(fileId);
+    note(temp, uploaded);
     await rm(path, { force: true });
     while (!job.cancelled && file.status === "processing") {
       await goOn();
@@ -118,6 +181,8 @@ async function read(job, apiKey, path) {
     job.segments = (translation.segments ?? []).map(({ start, end, text }) => ({ start, end, text }));
     job.status = "done";
   } catch (error) {
+    // Before the page hears of the failure, so "failed" also means the video is gone from here.
+    await rm(path, { force: true }).catch(() => {});
     job.status = "failed";
     job.error = (error instanceof Refused ? error.message : "Reading the video failed on this computer.").replaceAll(apiKey, "…");
     console.error(`Reading ${job.id} failed: ${job.error}`);
@@ -126,13 +191,13 @@ async function read(job, apiKey, path) {
     if (translation && ["queued", "in_progress", "processing"].includes(translation.status)) {
       await api(apiKey, "POST", `/sign/translations/${translation.id}/cancel`, { idempotency: randomUUID() }).catch(() => {});
     }
-    if (fileId) await api(apiKey, "DELETE", `/files/${fileId}`).catch(() => console.error(`Could not delete the uploaded copy ${fileId} at Sign-Speak. Delete it in the dashboard.`));
+    if (fileId) await remove(apiKey, temp, uploaded, fileId);
   }
 }
 
 // ---- HTTP
 
-const temp = await mkdtemp(join(tmpdir(), "handcut-"));
+let arriving = 0;
 
 function send(res, status, body) {
   res.writeHead(status, { "Content-Type": "application/json", "Cache-Control": "no-store" });
@@ -143,10 +208,13 @@ async function upload(req, res) {
   const apiKey = key();
   const tooBig = () => new Refused(`This video is too large to send: the limit is ${Math.round(LIMIT / 1048576)} MB.`, 413);
   const path = join(temp, randomUUID());
+  let counted = false;
   try {
     if (!apiKey) throw new Refused(NO_KEY, 503);
-    if (running().length >= AT_ONCE) throw new Refused("Several videos are still being read. Wait for one to finish.", 429);
+    if (running().length + arriving >= AT_ONCE) throw new Refused("Several videos are still being read. Wait for one to finish.", 429);
     if (Number(req.headers["content-length"]) > LIMIT) throw tooBig();
+    arriving++;
+    counted = true;
     let size = 0;
     const count = new Transform({ transform(chunk, _, done) { done((size += chunk.length) > LIMIT ? tooBig() : null, chunk); } });
     // Not the request itself in the pipeline: that would close the connection before the reason is sent.
@@ -159,6 +227,8 @@ async function upload(req, res) {
     req.resume();
     if (!res.destroyed) send(res, error.status ?? 500, { error: error.status ? error.message : "The video could not be received." });
     return;
+  } finally {
+    if (counted) arriving--;
   }
   // The page gave up while the video arrived: nothing to read.
   if (res.destroyed) return rm(path, { force: true });
@@ -226,19 +296,24 @@ const server = createServer((req, res) => {
 });
 
 // Stopping the server still deletes what was uploaded.
-let stopping = false;
-async function stop() {
-  if (stopping) process.exit(1);
-  stopping = true;
+let stopping = 0;
+async function stop(signal) {
+  if (stopping) {
+    // One Ctrl+C can arrive twice (npm passes it on too), so only a later press means "now".
+    if (signal === "SIGINT" && Date.now() - stopping > 1000) process.exit(1);
+    return;
+  }
+  stopping = Date.now();
   server.close();
   if (unfinished.size) console.log("Deleting uploaded copies at Sign-Speak. Press Ctrl+C again to quit at once.");
   for (const job of jobs.values()) job.cancelled = true;
   await Promise.all(unfinished);
-  rmSync(temp, { recursive: true, force: true });
+  tidy(temp, uploaded);
   process.exit(0);
 }
-process.on("SIGINT", stop);
-process.on("SIGTERM", stop);
+// SIGHUP is the terminal being closed. Writing to it then fails, which must not end the cleaning up.
+for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(signal, stop);
+for (const out of [process.stdout, process.stderr]) out.on("error", () => {});
 server.on("error", (e) => {
   console.error(e.code === "EADDRINUSE" ? `Port ${PORT} is in use. Set PORT to another number.` : e.message);
   rmSync(temp, { recursive: true, force: true });
@@ -247,4 +322,5 @@ server.on("error", (e) => {
 server.listen(PORT, "127.0.0.1", () => {
   console.log(`Handcut: http://127.0.0.1:${server.address().port}/`);
   if (!key()) console.log("No Sign-Speak key: the sample works, reading your own video doesn't.");
+  cleanUpEarlierRuns().catch(() => {});
 });

@@ -1,9 +1,9 @@
 // Runs server.mjs against a small stand-in for Sign-Speak on this computer. No real calls.
-import { test } from "node:test";
+import { afterEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createServer, request } from "node:http";
-import { mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,6 +11,10 @@ import { fileURLToPath } from "node:url";
 const SERVER = fileURLToPath(new URL("../server.mjs", import.meta.url));
 const KEY = "sk-test-SECRET-123";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// A test that fails half way must still end its servers, or the run would never finish.
+const started = [];
+afterEach(() => { for (const end of started.splice(0)) end(); });
 
 /** `answer(call, n)` may return { status, body, wait } to replace the usual answer. */
 async function fakeSignSpeak(answer = () => null) {
@@ -35,12 +39,13 @@ async function fakeSignSpeak(answer = () => null) {
     res.end(JSON.stringify(body));
   }).listen(0, "127.0.0.1");
   await new Promise((r) => server.on("listening", r));
+  started.push(() => { server.closeAllConnections(); server.close(); });
   return { base: `http://127.0.0.1:${server.address().port}/v1`, calls, names: () => calls.map((c) => c.call), close: () => { server.closeAllConnections(); server.close(); } };
 }
 
-async function handcut(env) {
-  const home = mkdtempSync(join(tmpdir(), "handcut-test-"));
+async function handcut(env, home = mkdtempSync(join(tmpdir(), "handcut-test-"))) {
   const child = spawn(process.execPath, [SERVER], { env: { PATH: process.env.PATH, HOME: home, TMPDIR: home, PORT: "0", ...env } });
+  started.push(() => child.kill("SIGKILL"));
   let log = "";
   const port = await new Promise((ok, fail) => {
     const look = (d) => { log += d; const m = /127\.0\.0\.1:(\d+)/.exec(log); if (m) ok(Number(m[1])); };
@@ -77,7 +82,7 @@ async function handcut(env) {
     }
   };
   // Videos still on disk.
-  const kept = () => readdirSync(home).flatMap((d) => readdirSync(join(home, d)));
+  const kept = () => readdirSync(home).flatMap((d) => readdirSync(join(home, d))).filter((n) => !/^(pid|uploads\.json)$/.test(n));
   const stop = async (signal = "SIGTERM") => {
     child.kill(signal);
     await exited;
@@ -86,7 +91,7 @@ async function handcut(env) {
     rmSync(home, { recursive: true, force: true });
     assert.deepEqual(left, [], "temporary files are left behind");
   };
-  return { port, ask, read, kept, stop, log: () => log };
+  return { port, ask, read, kept, stop, child, exited, home, log: () => log };
 }
 
 async function both(answer, env = {}) {
@@ -262,6 +267,95 @@ test("refuses a video that is too large or empty", async () => {
     assert.equal(fake.calls.length, 0);
     assert.equal((await app.read(Buffer.alloc(5000))).status, "done");
   } finally {
+    await done();
+  }
+});
+
+const reading = (call) => (call === "GET /sign/translations/:id" ? { body: { id: "slrtx_1", status: "queued" } } : null);
+async function uploadAndWait(fake, app) {
+  await app.ask("/api/read", { method: "POST", body: "v" });
+  await until(() => fake.names().includes("GET /sign/translations/:id"));
+}
+
+test("closing the terminal deletes the copy first", async () => {
+  const { fake, app } = await both(reading);
+  await uploadAndWait(fake, app);
+  // As when a terminal closes: nothing can be written to it any more, and the signal can come twice.
+  app.child.stdout.destroy();
+  app.child.stderr.destroy();
+  app.child.kill("SIGHUP");
+  await app.stop("SIGHUP");
+  assert.ok(fake.names().includes("DELETE /files/:id"));
+  fake.close();
+});
+
+test("Ctrl+C passed on twice still deletes the copy", async () => {
+  const { fake, app } = await both((call) => (call === "DELETE /files/:id" ? { wait: 300, body: { deleted: true } } : reading(call)));
+  await uploadAndWait(fake, app);
+  app.child.kill("SIGINT");
+  await sleep(50);
+  await app.stop("SIGINT");
+  assert.ok(fake.names().includes("DELETE /files/:id"));
+  fake.close();
+});
+
+test("the next start deletes what a killed run left, and nothing else", async () => {
+  const { fake, app } = await both(reading);
+  await uploadAndWait(fake, app);
+  app.child.kill("SIGKILL");
+  await app.exited;
+  const [left] = readdirSync(app.home);
+  assert.deepEqual(JSON.parse(readFileSync(join(app.home, left, "uploads.json"))), ["file_1"]);
+  writeFileSync(join(app.home, left, "half-a-video"), "v");
+  // A folder of a server that is still running, and one that is not Handcut's to touch.
+  for (const [name, pid] of [["handcut-server-busy", process.pid], ["handcut-other", 999999]]) {
+    mkdirSync(join(app.home, name));
+    writeFileSync(join(app.home, name, "pid"), String(pid));
+    writeFileSync(join(app.home, name, "uploads.json"), '["file_of_another"]');
+  }
+  const next = await handcut({ SIGN_SPEAK_API_BASE: fake.base, SIGN_SPEAK_API_KEY: KEY }, app.home);
+  await until(() => !existsSync(join(app.home, left)));
+  assert.deepEqual(fake.calls.filter((c) => c.call.startsWith("DELETE")).map((c) => c.call), ["DELETE /files/:id"]);
+  for (const name of ["handcut-server-busy", "handcut-other"]) {
+    assert.ok(existsSync(join(app.home, name, "uploads.json")), name);
+    rmSync(join(app.home, name), { recursive: true });
+  }
+  await next.stop();
+  fake.close();
+});
+
+test("a copy that could not be deleted is tried again next time", async () => {
+  let down = true;
+  const { fake, app } = await both((call) => (down && call === "DELETE /files/:id" ? wrong(500, "internal_error") : null));
+  assert.equal((await app.read()).status, "done");
+  await until(() => app.log().includes("try again"));
+  app.child.kill("SIGTERM");
+  await app.exited;
+  assert.equal(readdirSync(app.home).length, 1, "the list is kept");
+  down = false;
+  const next = await handcut({ SIGN_SPEAK_API_BASE: fake.base, SIGN_SPEAK_API_KEY: KEY }, app.home);
+  await until(() => readdirSync(app.home).length === 1 && fake.calls.at(-1).call === "DELETE /files/:id");
+  await next.stop();
+  fake.close();
+});
+
+test("videos still arriving count towards the limit", async () => {
+  const { fake, app, done } = await both();
+  const open = Array.from({ length: 4 }, () => {
+    const req = request({ host: "127.0.0.1", port: app.port, path: "/api/read", method: "POST", headers: { origin: `http://127.0.0.1:${app.port}` } });
+    req.on("error", () => {});
+    req.write("half");
+    return req;
+  });
+  try {
+    await until(() => app.kept().length === 4);
+    const res = await app.ask("/api/read", { method: "POST", body: "v" });
+    assert.equal(res.status, 429, res.text);
+    for (const req of open) req.destroy();
+    await until(() => app.kept().length === 0);
+    assert.equal((await app.read()).status, "done");
+  } finally {
+    for (const req of open) req.destroy();
     await done();
   }
 });

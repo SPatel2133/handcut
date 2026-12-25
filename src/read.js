@@ -1,5 +1,5 @@
 // Measures the movement in a video on this computer, and sends a small silent copy to the server to be read.
-import { Input, Output, BlobSource, BufferTarget, Mp4OutputFormat, Conversion, VideoSampleSink, ALL_FORMATS, QUALITY_HIGH } from "./vendor/mediabunny.mjs";
+import { Input, Output, BlobSource, BufferTarget, Mp4OutputFormat, Conversion, VideoSampleSink, ALL_FORMATS } from "./vendor/mediabunny.mjs";
 import { SIDE, FPS, change } from "./motion.js";
 
 async function open(file) {
@@ -49,19 +49,23 @@ export async function measure(file, { onProgress, signal } = {}) {
   }
 }
 
-// At most 720 high, upright, no sound. Times stay those of the original.
-// A video that is already like that is copied as it is, which takes no time and loses nothing.
+const SMALL = 2.5e6, LIMIT = 500 * 1024 * 1024; // bits a second, and the most the server takes
+
+// At most 720 high and 2.5 Mbit a second, upright, no sound. Times stay those of the original.
+// A video that is already that small is copied without its sound, which takes no time and loses nothing.
 async function smallCopy(file, onProgress, signal) {
   const { input, track } = await open(file);
   try {
     const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target: new BufferTarget() });
-    const height = await track.getDisplayHeight();
-    const ready = height <= 720 && (await track.getCodec()) === "avc" && (await track.getRotation()) === 0 && (await track.computePacketStats(100)).averageBitrate < 8e6;
+    const height = await track.getDisplayHeight(), seconds = await track.computeDuration();
+    // Lower for a very long video, so that the copy still fits.
+    const bitrate = Math.min(SMALL, Math.floor((LIMIT * 8 * 0.9) / seconds));
+    const ready = height <= 720 && (await track.getCodec()) === "avc" && (await track.getRotation()) === 0 && (file.size * 8) / seconds <= bitrate;
     const conversion = await Conversion.init({
       input, output,
       trim: { start: 0 },
       tracks: "primary",
-      video: ready ? {} : { codec: "avc", bitrate: QUALITY_HIGH, allowRotationMetadata: false, ...(height > 720 && { height: 720 }) },
+      video: ready ? {} : { codec: "avc", bitrate, forceTranscode: true, allowRotationMetadata: false, ...(height > 720 && { height: 720 }) },
       audio: { discard: true },
       showWarnings: false,
     });

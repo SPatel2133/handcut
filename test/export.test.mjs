@@ -1,5 +1,5 @@
 // Runs src/export.js in headless Chrome on real files, then checks the saved MP4s with ffprobe and ffmpeg.
-// Usage: node test/export.test.mjs   (needs Chrome, ffmpeg and ffprobe; makes its own inputs from footage.mp4 and ffmpeg)
+// Usage: node test/export.test.mjs   (needs Chrome, ffmpeg and ffprobe; uses the sample footage and makes the rest with ffmpeg)
 import { spawn, execFileSync } from "node:child_process";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, createWriteStream } from "node:fs";
@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 const project = fileURLToPath(new URL("..", import.meta.url));
 const work = process.env.EXPORT_TEST_DIR ?? join(tmpdir(), "export-test");
 const CHROME = [process.env.CHROME, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find((p) => p && existsSync(p));
-const footage = process.env.FOOTAGE ?? join(project, "proof/dev/footage.mp4");
+const footage = process.env.FOOTAGE ?? join(project, "sample/footage.mp4");
 mkdirSync(work, { recursive: true });
 
 // ---- inputs: the footage as given, a phone-like clip (portrait, AAC audio) and a landscape clip turned by rotation metadata
@@ -52,7 +52,8 @@ const base = `http://localhost:${server.address().port}`;
 const profile = mkdtempSync(join(tmpdir(), "export-chrome-"));
 const chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--mute-audio", "about:blank"]);
 let socket;
-const stop = async () => { socket?.close(); server.close(); const gone = new Promise((r) => chrome.on("exit", r)); chrome.kill(); await gone; rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); };
+// Chrome's updater and crash reporter outlive it for minutes holding its output, and Node would wait for them.
+const stop = async () => { socket?.close(); server.close(); const gone = new Promise((r) => chrome.on("exit", r)); chrome.kill(); chrome.stdout.destroy(); chrome.stderr.destroy(); await gone; rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); };
 try {
   let log = "";
   const debug = await new Promise((ok, fail) => { chrome.stderr.on("data", (d) => { log += d; const m = /ws:\/\/([\d.]+:\d+)\//.exec(log); if (m) ok(m[1]); }); setTimeout(() => fail(new Error("Chrome did not start")), 20000).unref(); });
@@ -155,6 +156,22 @@ try {
   assert.deepEqual([ri.width, ri.height], [720, 1280], "rotation applied");
   results.rotated = { size: `${ri.width}x${ri.height}`, duration: durationOk(join(work, "rotated-out.mp4"), rc, "rotated"), frames: checkFrames(rotated, join(work, "rotated-out.mp4"), rc, "rotated") };
 
+  // A sample says its signer is an avatar, in every caption style. Compared with the same export without a sourceId.
+  const labelled = await run(`const file = await load("land"), made = {};
+    const clip = { start: 1, end: 1.5, caption: "Hello" };
+    const jobs = { plain: [clip, {}], own: [{ ...clip, sourceId: "mine-1" }, {}], quiet: [{ ...clip, sourceId: "sample", label: "" }, {}],
+      asked: [{ ...clip, sourceId: "mine-1" }, { label: (id) => "Signer: " + id }], perClip: [{ ...clip, label: "An avatar" }, {}] };
+    for (const style of ["none", "burned", "below"]) jobs[style] = [{ ...clip, sourceId: "sample-2" }, { captions: style }];
+    for (const [name, [c, options]] of Object.entries(jobs)) {
+      await save(await X.exportVideo(file, [c], { captions: "none", ...options }), "label-" + name + ".mp4");
+    }
+    return Object.keys(jobs);`);
+  const corner = (name) => execFileSync("ffmpeg", ["-v", "error", "-i", join(work, `label-${name}.mp4`), "-frames:v", "1", "-vf", "crop=420:72:0:0,format=gray", "-f", "rawvideo", "-"]);
+  const changed = Object.fromEntries(labelled.map((name) => [name, diff(corner(name), corner("plain"))]));
+  for (const name of ["none", "burned", "below", "asked", "perClip"]) assert.ok(changed[name] > 8, `${name} has no label: ${changed[name]}`);
+  for (const name of ["own", "quiet"]) assert.ok(changed[name] < 2, `${name} should have no label: ${changed[name]}`);
+  grab("label-below.mp4", 0.2, "look-label.png");
+
   // Before the errors: the browser remembers that a size could not be encoded.
   // Several recordings of different shapes, rates and sounds, joined into the first one's picture.
   const joined = [{ sourceId: "b", start: 2, end: 4, caption: "Tall" }, { sourceId: "a", start: 1, end: 2, caption: "Wide" }, { sourceId: "c", start: 1, end: 3, caption: "Small" }, { sourceId: "b", start: 6, end: 7, caption: "" }];
@@ -233,6 +250,10 @@ try {
   assert.equal(srt, "1\n00:00:00,000 --> 00:00:02,500\nOne\n\n2\n00:00:03,500 --> 00:00:04,750\nTwo\n");
   const vtt = await run(`return X.toVTT([{start:5,end:7.5,caption:"One"}])`);
   assert.equal(vtt, "WEBVTT\n\n00:00:00.000 --> 00:00:02.500\nOne\n");
+
+  const odd = [{ start: 0, end: 1, caption: "  a < b & c --> d \r\n \n\n second line " }];
+  assert.equal(await run(`return X.toSRT(${JSON.stringify(odd)})`), "1\n00:00:00,000 --> 00:00:01,000\na < b & c --> d\nsecond line\n");
+  assert.equal(await run(`return X.toVTT(${JSON.stringify(odd)})`), "WEBVTT\n\n00:00:00.000 --> 00:00:01.000\na &lt; b &amp; c --&gt; d\nsecond line\n");
 
   console.log(JSON.stringify({ results, errors, look: join(work, "look-*.png") }, null, 1));
   console.log("export.test: all checks passed");
