@@ -5,16 +5,17 @@ import { WHY } from "./strip.js";
 
 const seconds = (take) => `${(take.end - take.start).toFixed(1)} s`;
 
-export function takesPanel({ urlOf, takes, chosen, on, lineId }) {
+export function takesPanel({ urlOf, takes, chosen, on, lineId, number }) {
   return h("ul", { class: "takes" }, takes.map((take, i) => {
     const used = take.id === chosen;
-    const view = clipView({ label: `Take ${i + 1}`, auto: true, onpick: () => on.choose(lineId, take.id) });
+    // Looking at a take must not change the video: only the button below does.
+    const view = clipView({ label: `Watch take ${i + 1} of line ${number}`, auto: true, onpick: () => view.play() });
     view.show(urlOf(take.sourceId), take.start, take.end);
     return h("li", { class: used ? "take used" : "take" },
       view.el,
       h("p", { class: "take-name" }, h("strong", {}, `Take ${i + 1}`), ` ${seconds(take)}${take.complete ? "" : ", unfinished"}`),
       take.read ? h("p", { class: "guess" }, h("span", {}, "Machine’s guess: "), `“${take.read}”`) : null,
-      h("button", { type: "button", class: used ? "chosen" : "plain", "aria-pressed": String(used), onclick: () => on.choose(lineId, take.id) }, used ? "In your video" : "Use this take"));
+      h("button", { type: "button", class: used ? "chosen" : "plain", "aria-pressed": String(used), "aria-label": `${used ? "In your video" : "Use this take"}: take ${i + 1} of line ${number}`, onclick: () => on.choose(lineId, take.id) }, used ? "In your video" : "Use this take"));
   }));
 }
 
@@ -86,6 +87,7 @@ export function createLeftOut({ urlOf, on }) {
           cards.set(take.id, { el: card, view, reason, back });
         }
         const card = cards.get(take.id);
+        card.view.el.setAttribute("aria-label", `Play the left-out part at ${clock(take.start)}`);
         card.view.show(urlOf(take.sourceId), take.start, take.end);
         card.reason.textContent = WHY[why] ?? why;
         card.back.setAttribute("aria-label", `Put back the part at ${clock(take.start)}`);

@@ -22,4 +22,9 @@ async function run(mode, use) {
 export const get = (key) => run("readonly", (s) => s.get(key));
 export const set = (key, value) => run("readwrite", (s) => s.put(value, key));
 export const remove = (key) => run("readwrite", (s) => s.delete(key));
+/** All of it or none of it: with no room, what was there before stays. */
+export const swap = (puts, drops) => run("readwrite", (s) => {
+  for (const [key, value] of puts) s.put(value, key);
+  for (const key of drops) s.delete(key);
+});
 export const wipe = () => run("readwrite", (s) => s.clear());

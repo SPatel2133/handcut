@@ -21,6 +21,7 @@ export function createPage({ urlOf, on }) {
   const rows = new Map();
   let project;
   let open = null; // { lineId, what: "takes" | "trim" }
+  let spells = 0;
 
   function toggle(lineId, what) {
     open = open?.lineId === lineId && open.what === what ? null : { lineId, what };
@@ -37,7 +38,7 @@ export function createPage({ urlOf, on }) {
     const mirror = h("span", {});
     const say = h("div", { class: "say" }, h("p", { class: "mirror", "aria-hidden": "true" }, mirror), text);
     const note = h("p", { class: "guess" });
-    const accept = h("button", { type: "button", class: "quiet accept", onclick: () => on.text(lineId, text.value) }, "Use as caption");
+    const accept = h("button", { type: "button", class: "quiet accept", onclick: () => { on.text(lineId, text.value, { said: "Caption saved" }); text.focus(); } }, "Use as caption");
     const takes = h("button", { type: "button", class: "quiet", onclick: () => toggle(lineId, "takes") });
     const trim = h("button", { type: "button", class: "quiet", onclick: () => toggle(lineId, "trim") }, "Trim");
     const again = h("button", { type: "button", class: "quiet", onclick: () => on.signAgain(lineId) }, "Sign again");
@@ -50,11 +51,30 @@ export function createPage({ urlOf, on }) {
       h("div", { class: "body" }, say, note, accept, marks, h("div", { class: "foot-line" }, takes, h("div", { class: "actions" }, trim, again, remove))),
       panel);
 
-    text.addEventListener("input", () => (mirror.textContent = text.value || "\u200b"));
-    text.addEventListener("change", () => on.text(lineId, text.value));
+    // Typing is kept after a short pause, and each spell of typing is one step to undo.
+    let before = "";
+    let tag = "";
+    let waiting = 0;
+    const commit = (said) => {
+      clearTimeout(waiting);
+      on.text(lineId, text.value, { tag, said });
+    };
+    text.addEventListener("focus", () => { before = text.value; tag = `typing ${lineId} ${++spells}`; });
+    text.addEventListener("input", () => {
+      mirror.textContent = text.value || "\u200b";
+      clearTimeout(waiting);
+      waiting = setTimeout(commit, 600);
+    });
+    text.addEventListener("change", () => commit("Caption saved"));
     text.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); text.blur(); }
-      if (e.key === "Escape") { text.value = project.lines.find((l) => l.id === lineId).text; mirror.textContent = text.value; text.blur(); }
+      if (e.key === "Escape") {
+        clearTimeout(waiting);
+        const changed = project.lines.find((l) => l.id === lineId).text !== before.trim();
+        text.value = mirror.textContent = before;
+        if (changed) commit();
+        text.blur();
+      }
     });
     el.addEventListener("keydown", (e) => {
       const by = { ArrowUp: -1, ArrowDown: 1 }[e.key];
@@ -64,6 +84,8 @@ export function createPage({ urlOf, on }) {
       const to = from + by;
       if (to < 0 || to >= project.lines.length) return;
       const focused = document.activeElement;
+      // Moving a row takes the field with it, so what was typed is kept first.
+      if (focused === text && text.value !== before) commit();
       on.move(lineId, to);
       focused.focus();
       focused.closest(".row").scrollIntoView({ block: "nearest" });
@@ -119,6 +141,9 @@ export function createPage({ urlOf, on }) {
     row.grip.setAttribute("aria-label", `Move line ${n}. Press up or down, or drag.`);
     row.view.el.hidden = !take;
     row.empty.hidden = Boolean(take);
+    row.empty.setAttribute("aria-label", `Sign this line, line ${n}`);
+    row.accept.setAttribute("aria-label", `Use as caption for line ${n}`);
+    row.trim.setAttribute("aria-label", `Trim line ${n}`);
     if (take) {
       row.view.el.setAttribute("aria-label", `Play line ${n}`);
       row.view.show(urlOf(take.sourceId), take.start, take.end);
@@ -138,7 +163,10 @@ export function createPage({ urlOf, on }) {
     row.accept.hidden = line.accepted || !line.text;
     const read = take?.read;
     row.note.hidden = !read;
-    row.note.replaceChildren(h("span", {}, line.accepted ? "Machine’s guess: " : "Machine’s guess, not a caption yet: "), line.accepted ? `“${read}”` : "");
+    // Unchecked words are already in the field above, so they are not repeated here.
+    row.note.textContent = line.accepted ? `Machine’s guess: “${read}”`
+      : line.text === read ? "The words above are the machine’s guess. They are not a caption yet."
+      : `Machine’s guess, not a caption yet: “${read}”`;
     row.takes.hidden = mine.length < 2;
     row.takes.textContent = count(mine.length, "take");
     row.takes.setAttribute("aria-label", `${count(mine.length, "take")} of line ${n}`);
@@ -154,12 +182,12 @@ export function createPage({ urlOf, on }) {
     const what = open?.lineId === line.id ? open.what : null;
     row.takes.setAttribute("aria-expanded", String(what === "takes"));
     row.trim.setAttribute("aria-expanded", String(what === "trim"));
-    const key = !what || !take ? "" : what === "takes" ? `takes:${line.takeId}:${mine.map((t) => `${t.id},${t.start},${t.end}`)}` : `trim:${take.id}`;
+    const key = !what || !take ? "" : what === "takes" ? `takes:${n}:${line.takeId}:${mine.map((t) => `${t.id},${t.start},${t.end}`)}` : `trim:${take.id}`;
     if (key !== row.panelKey) {
       const hadFocus = row.panel.contains(document.activeElement);
       row.panelKey = key;
       row.trimmer = what === "trim" && key ? trimPanel({ urlOf, take, project, on, done: () => { toggle(line.id, "trim"); row.trim.focus(); } }) : null;
-      row.panel.replaceChildren(...(!key ? [] : [row.trimmer?.el ?? takesPanel({ urlOf, takes: mine, chosen: line.takeId, on, lineId: line.id })]));
+      row.panel.replaceChildren(...(!key ? [] : [row.trimmer?.el ?? takesPanel({ urlOf, takes: mine, chosen: line.takeId, on, lineId: line.id, number: n })]));
       if (hadFocus) row.panel.querySelector("[aria-pressed=true]")?.focus();
     } else if (row.trimmer && take) row.trimmer.update(take);
   }

@@ -246,6 +246,7 @@ const typeInto = async (selector, text) => {
 };
 const saved = () => wait(`document.getElementById("saved").textContent === "Saved in this browser"`);
 const startAgain = async () => {
+  await run(`delete document.documentElement.dataset.ready`);
   await click("#reset");
   await click("dialog .primary");
   await wait(`document.documentElement.dataset.ready === "1" && !document.querySelector("dialog") && document.querySelectorAll(".row").length === 8`);
@@ -321,10 +322,44 @@ test("a second tab cannot undo the first one's work", async () => {
   assert.equal((await captions())[0], "Changed in the first tab.");
 });
 
+test("words typed are kept when the row moves or the page reloads", async () => {
+  await startAgain();
+  await run(`const t = document.querySelectorAll(".row .text")[1]; t.focus(); t.select();`);
+  await page.send("Input.insertText", { text: "Typed, then moved." });
+  await press("ArrowUp", 38, 1);
+  assert.equal((await captions())[0], "Typed, then moved.");
+  await run(`const t = document.querySelectorAll(".row .text")[2]; t.focus(); t.select();`);
+  await page.send("Input.insertText", { text: "Typed, then left." });
+  await sleep(900);
+  await saved();
+  await open();
+  assert.equal((await captions())[2], "Typed, then left.");
+});
+
+test("watching a take does not change the video", async () => {
+  await startAgain();
+  const before = await tally();
+  await click(`.row:nth-child(1) [aria-label$="takes of line 1"]`);
+  await click(`.row:nth-child(1) [aria-label="Watch take 1 of line 1"]`);
+  assert.equal(await tally(), before);
+  assert.equal(await run(`return document.getElementById("undo").disabled`), true);
+});
+
+test("on a laptop the picture, its caption and Play are on the first screen", async () => {
+  for (const [width, height] of [[1440, 900], [1280, 720]]) {
+    await page.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+    await open();
+    const low = await run(`return [".screen", ".caption", ".controls .play"].map((q) => document.querySelector(q).getBoundingClientRect().bottom)`);
+    assert.ok(low.every((bottom) => bottom <= height), `${width}x${height}: ${low}`);
+  }
+});
+
 test("it fits a phone, controls are large enough, and nothing broke", async () => {
-  await page.send("Emulation.setDeviceMetricsOverride", { width: 360, height: 740, deviceScaleFactor: 1, mobile: true });
-  await sleep(500);
-  assert.equal(await run(`return document.documentElement.scrollWidth`), 360);
+  for (const width of [360, 320]) {
+    await page.send("Emulation.setDeviceMetricsOverride", { width, height: 740, deviceScaleFactor: 1, mobile: true });
+    await sleep(400);
+    assert.equal(await run(`return document.documentElement.scrollWidth`), width);
+  }
   const small = await run(`return [...document.querySelectorAll("button, select, a.to-left-out")].filter((e) => e.offsetParent && (e.offsetHeight < 44 || e.offsetWidth < 44)).map((e) => e.outerHTML.slice(0, 80))`);
   assert.deepEqual(small, []);
   assert.deepEqual(await run(`return failures`), []);

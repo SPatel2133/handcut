@@ -28,6 +28,17 @@ const offline = () => [
   h("p", { class: "soft" }, "Run both in the Handcut folder, then open the address it prints."),
 ];
 
+// Footage that was filmed or added here may have no other copy.
+// The list is read from storage, so it fills in after the window is already open.
+function footageDownloads(listing) {
+  const box = h("div", { class: "text-files", hidden: true }, h("p", {}, "Footage kept in this browser"));
+  listing.then((own) => {
+    box.hidden = !own.length;
+    box.append(...own.map(({ file, name }) => h("button", { type: "button", class: "plain", onclick: () => download(file, name) }, own.length > 1 ? `Download ${name}` : "Download the footage")));
+  });
+  return box;
+}
+
 // Measure on this computer, have Sign-Speak read it, then cut.
 async function process(file, stage, signal) {
   stage(0, "Looking at the pictures, on this computer", 0);
@@ -37,7 +48,7 @@ async function process(file, stage, signal) {
   stage(4, "Finding the takes", null);
   const clips = findClips({ motion: seen.motion, fps: seen.fps, seconds: seen.seconds, segments });
   if (!clips.length) throw new Error("No signing was found in this video.");
-  return { seconds: seen.seconds, clips };
+  return { seconds: seen.seconds, clips, silent: !segments.length };
 }
 
 // Choose or film a video, then wait while it is read. `done` gets the file and what was found in it.
@@ -48,13 +59,15 @@ function footageForm(body, onCleanup, { extra = [], done }) {
 
   const error = h("p", { class: "error", role: "alert" });
   const input = h("input", { type: "file", accept: "video/*", id: "footage-file", class: "visually-hidden", onchange: () => input.files[0] && run(input.files[0]) });
+  const rescue = h("div", { class: "row-of" });
   const drop = h("label", { class: "drop", for: "footage-file" }, h("strong", {}, "Drop a video here"), h("span", {}, "or choose a file"));
   drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
   drop.addEventListener("dragleave", () => drop.classList.remove("over"));
   drop.addEventListener("drop", (e) => {
     e.preventDefault();
     drop.classList.remove("over");
-    if (e.dataTransfer.files[0]) run(e.dataTransfer.files[0]);
+    if (e.dataTransfer.files.length > 1) error.textContent = "Drop one video at a time.";
+    else if (e.dataTransfer.files[0]) run(e.dataTransfer.files[0]);
   });
 
   const video = h("video", { class: "camera", muted: true, playsinline: true });
@@ -83,7 +96,7 @@ function footageForm(body, onCleanup, { extra = [], done }) {
         counting.textContent = "Saving the recording";
         const file = await recording.stop();
         camera.close();
-        run(file);
+        run(file, true);
       }
     } catch (e) {
       if (!control.signal.aborted) { error.textContent = e.message; shoot.disabled = false; recording = null; }
@@ -97,10 +110,14 @@ function footageForm(body, onCleanup, { extra = [], done }) {
   const label = h("p", { class: "stage", role: "status" });
   const step = h("p", { class: "soft" });
   const waiting = h("div", { class: "waiting", hidden: true }, step, label, progress, h("p", { class: "soft" }, "Close this window to stop."));
-  body.replaceChildren(choose, waiting, error);
+  body.replaceChildren(choose, waiting, error, rescue);
 
-  async function run(file) {
+  async function run(file, filmed = false) {
     error.textContent = "";
+    rescue.replaceChildren();
+    // Leaving now would lose the reading, and what it cost.
+    const stay = (e) => { e.preventDefault(); e.returnValue = ""; };
+    addEventListener("beforeunload", stay);
     choose.hidden = true;
     waiting.hidden = false;
     try {
@@ -114,6 +131,8 @@ function footageForm(body, onCleanup, { extra = [], done }) {
     } catch (e) {
       if (control.signal.aborted) return;
       error.textContent = e.message;
+      // A recording exists nowhere else yet.
+      if (filmed) rescue.replaceChildren(h("button", { type: "button", class: "plain", onclick: () => download(file, file.name) }, "Download the recording"));
       choose.hidden = false;
       waiting.hidden = true;
       filming.hidden = true;
@@ -123,6 +142,8 @@ function footageForm(body, onCleanup, { extra = [], done }) {
       shoot.disabled = false;
       shoot.textContent = "Start recording";
       counting.textContent = "";
+    } finally {
+      removeEventListener("beforeunload", stay);
     }
   }
 }
@@ -138,12 +159,12 @@ function sampleList({ samples, own, current, pick }, close) {
 export function samplesDialog(choice) {
   dialog("Open a sample", (body, close) => {
     body.replaceChildren(
-      h("p", { class: "soft" }, "Each sample is one recording, signed by an AI avatar with mistakes on purpose."),
+      h("p", { class: "soft" }, "Each sample is one recording, signed by an AI avatar with mistakes on purpose. Sign-Speak read them beforehand."),
       sampleList(choice, close));
   });
 }
 
-export function newDialog({ start, choice }) {
+export function newDialog({ start, choice, own }) {
   dialog("New video", async (body, close, onCleanup) => {
     const open = () => [h("h3", {}, "Or open a sample"), sampleList(choice, close)];
     if (!(await canRead())) return body.replaceChildren(...offline(), ...open());
@@ -152,7 +173,8 @@ export function newDialog({ start, choice }) {
       extra: [
         h("label", { class: "field", for: "new-script" }, h("strong", {}, "Your script"), h("span", { class: "soft" }, "Optional. Without it, the reader’s guess makes the lines.")),
         script,
-        h("p", { class: "soft" }, "The new video replaces the one saved in this browser."),
+        h("p", { class: "soft" }, "The new video replaces your last one in this browser."),
+        footageDownloads(own),
       ],
       done: async (file, found) => {
         const lines = script.value.split("\n").map((l) => l.trim()).filter(Boolean);
@@ -174,11 +196,12 @@ export function signAgainDialog({ text, number, add }) {
   });
 }
 
-export function exportDialog({ project, footage }) {
+export function exportDialog({ project, footage, own }) {
   dialog("Export", (body, close, onCleanup) => {
     const clips = toClips(project);
     const name = project.name.replace(/[\\/:*?"<>|]+/g, " ").trim() || "video";
     const unchecked = clips.filter((c) => !c.caption).length;
+    const missing = project.lines.length - clips.length;
     const control = new AbortController();
     onCleanup(() => control.abort(new DOMException("Stopped", "AbortError")));
 
@@ -192,7 +215,7 @@ export function exportDialog({ project, footage }) {
     const text = (kind, write, type) => h("button", { type: "button", class: "plain", disabled: !clips.length, onclick: () => download(new Blob([write(clips)], { type }), `${name}.${kind}`) }, `Download ${kind.toUpperCase()}`);
     const choices = h("fieldset", {}, h("legend", {}, "Captions in the MP4"),
       option("below", "Below the picture", "Hands stay clear.", true),
-      option("burned", "Over the picture", "Over the lower part.", false),
+      option("burned", "Over the picture", "Can cover hands.", false),
       option("none", "No captions", "Picture only.", false));
 
     make.addEventListener("click", async () => {
@@ -215,19 +238,22 @@ export function exportDialog({ project, footage }) {
 
     body.replaceChildren(
       h("p", { class: "lead" }, `${count(clips.length, "line")}, ${clock(lengths(project).cut)}`),
+      missing ? h("p", { class: "warn" }, `${count(missing, "line has", "lines have")} no take. ${missing === 1 ? "It is" : "They are"} not in the video.`) : "",
       unchecked ? h("p", { class: "warn" }, `${count(unchecked, "line has", "lines have")} no checked caption. ${unchecked === 1 ? "It" : "They"} will have none.`) : "",
       choices,
       make, progress, status,
-      h("div", { class: "text-files" }, h("p", {}, "Captions as a text file"), text("srt", toSRT, "application/x-subrip"), text("vtt", toVTT, "text/vtt")));
+      h("div", { class: "text-files" }, h("p", {}, "Captions as a text file"), text("srt", toSRT, "application/x-subrip"), text("vtt", toVTT, "text/vtt")),
+      footageDownloads(own));
   });
 }
 
-export function resetDialog({ reset }) {
+export function resetDialog({ reset, own }) {
   dialog("Go back to the sample?", (body, close) => {
     body.replaceChildren(
-      h("p", {}, "This removes the video and changes saved in this browser. Files you exported stay."),
+      h("p", {}, "This removes everything Handcut saved in this browser: your own video, and your changes to every sample. Files you exported stay."),
+      footageDownloads(own),
       h("div", { class: "row-of" },
         h("button", { type: "button", class: "primary", onclick: async () => { close(); await reset(); } }, "Reset to the sample"),
-        h("button", { type: "button", class: "plain", onclick: close }, "Keep my video")));
+        h("button", { type: "button", class: "plain", onclick: close }, "Cancel")));
   });
 }

@@ -151,18 +151,26 @@ export function problems(p) {
 export function createHistory(first) {
   const past = [], future = [];
   let now = first;
+  let last; // the tag of the latest action
   return {
     now: () => now,
-    do(action) {
+    /** Actions in a row that share a tag (one spell of typing) are undone together. */
+    do(action, tag) {
       const next = action(now);
-      if (next !== now) past.push(now), (future.length = 0), (now = next);
+      if (next === now) return now;
+      if (!tag || tag !== last || !past.length) past.push(now);
+      last = tag;
+      future.length = 0;
+      now = next;
       return now;
     },
     undo() {
+      last = undefined;
       if (past.length) future.push(now), (now = past.pop());
       return now;
     },
     redo() {
+      last = undefined;
       if (future.length) past.push(now), (now = future.pop());
       return now;
     },

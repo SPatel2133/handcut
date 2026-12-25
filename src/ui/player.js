@@ -24,18 +24,18 @@ export function createPlayer({ urlOf, onclip, ontime }) {
   const scrub = h("input", { type: "range", class: "scrub", min: "0", step: "0.01", value: "0", "aria-label": "Position in your video", oninput: () => seek(Number(scrub.value)) });
   const speed = h("select", { "aria-label": "Speed", onchange: () => { rate = Number(speed.value); videos.forEach((v) => (v.playbackRate = rate)); } },
     ...[0.5, 0.75, 1, 1.5].map((r) => h("option", { value: r, selected: r === 1 }, `${r}×`)));
-  const back = h("button", { type: "button", class: "quiet back", onclick: () => { raw = null; go(index, 0); } }, "Back to your video");
+  const back = h("button", { type: "button", class: "quiet back", onclick: () => { raw = null; go(index, 0); playButton.focus(); } }, "Back to your video");
   const screen = h("div", { class: "screen", onclick: () => toggle() }, ...videos, badge);
   const el = h("section", { class: "player", "aria-label": "Player" },
     screen,
     h("div", { class: "under" }, where, caption, back),
-    scrub,
     h("div", { class: "controls" },
       h("button", { type: "button", class: "square", "aria-label": "Previous line", onclick: () => step(-1) }, icon("prev")),
       playButton,
       h("button", { type: "button", class: "square", "aria-label": "Next line", onclick: () => step(1) }, icon("next")),
+      scrub,
       time,
-      h("label", { class: "speed" }, h("span", {}, "Speed"), speed)));
+      speed));
 
   const current = () => raw ?? clips[index];
   const lengthOf = (c) => c.end - c.start;
@@ -67,6 +67,8 @@ export function createPlayer({ urlOf, onclip, ontime }) {
     el.dataset.playing = String(playing);
     badge.hidden = !clip?.sourceId.startsWith("sample");
     back.hidden = !raw;
+    // The line number is for screen readers; on screen the marked row says it.
+    where.classList.toggle("visually-hidden", Boolean(clip) && !raw);
     if (!clip) {
       caption.textContent = "";
       where.textContent = "No lines in your video yet.";
@@ -182,6 +184,13 @@ export function createPlayer({ urlOf, onclip, ontime }) {
       const old = clips[index];
       clips = next;
       raw = null;
+      // With nothing left to show, no picture from before may stay up.
+      if (!clips.length) {
+        playing = false;
+        index = 0;
+        videos.forEach((v) => { v.pause(); v.removeAttribute("src"); v.load(); });
+        return describe();
+      }
       const found = clips.findIndex((c) => c.lineId === line);
       const i = found >= 0 ? found : Math.min(index, Math.max(clips.length - 1, 0));
       const same = found >= 0 && old && clips[i].start === old.start && clips[i].end === old.end && videos[front].getAttribute("src") === urlOf(clips[i].sourceId);

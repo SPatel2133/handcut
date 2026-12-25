@@ -121,3 +121,12 @@ test("empty footage", () => {
   const p = P.createProject({ name: "e", script: null, sourceId: "a", seconds: 0, clips: [] });
   assert.deepEqual([p.lines, P.toClips(p), P.leftOut(p), P.problems(p)], [[], [], [], []]);
 });
+
+test("one spell of typing is one step to undo", () => {
+  const first = make(), id = first.lines[0].id, history = P.createHistory(first);
+  const type = (text, tag) => history.do((p) => P.setText(p, id, text), tag);
+  type("H", "a"), type("He", "a"), type("Hey", "a"), type("Hey there", "b");
+  assert.equal(history.undo().lines[0].text, "Hey");
+  assert.equal(history.undo().lines[0].text, first.lines[0].text);
+  assert.equal(history.canUndo(), false);
+});

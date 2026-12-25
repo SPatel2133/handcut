@@ -38,7 +38,8 @@ async function sampleProject({ slot, path }) {
 }
 
 async function saved(slot) {
-  const text = await store.get(`project:${slot}`);
+  // Storage that is refused altogether holds nothing of ours: that is not a broken save.
+  const text = await store.get(`project:${slot}`).catch(() => null);
   if (!text) return null;
   const project = load(text);
   for (const source of project.sources) {
@@ -49,6 +50,12 @@ async function saved(slot) {
     stored.add(source.id);
   }
   return project;
+}
+
+// A narrow screen has no room for "Saved", but must always show that something was not.
+function showSaved(text, bad = false) {
+  $("saved").textContent = text;
+  $("saved").classList.toggle("bad", bad);
 }
 
 // A save that could not be opened: { slot, text }. It is set aside before anything is written over it.
@@ -74,7 +81,7 @@ const stored = new Set();
 function keep({ tell = true } = {}) {
   const project = now();
   const where = slot;
-  $("saved").textContent = "Saving";
+  showSaved("Saving");
   writing = writing.then(async () => {
     if (behind) return;
     await setAside(where);
@@ -87,8 +94,8 @@ function keep({ tell = true } = {}) {
     await store.set("last", where);
     if (where === "mine") await store.set("mine-name", project.name);
     if (tell) tabs.postMessage(where);
-    $("saved").textContent = "Saved in this browser";
-  }).catch(() => { $("saved").textContent = "Not saved: this browser refused to store it"; });
+    showSaved("Saved in this browser");
+  }).catch(() => showSaved("Not saved: this browser refused to store it", true));
   return writing;
 }
 
@@ -104,7 +111,7 @@ const cutButton = h("button", { type: "button", class: "plain cut-button", oncli
 const toLeftOut = h("a", { class: "to-left-out", href: "#left-out" });
 const intro = h("section", { class: "intro", "aria-label": "About Handcut" },
   h("div", {},
-    h("h1", {}, "Edit signed video by its words."),
+    h("div", { class: "claim" }, h("h1", {}, "Edit signed video by its words."), h("p", {}, "Sign-Speak read these samples beforehand.")),
     h("p", {}, "Film your script in one go, mistakes and all. Handcut finds each line you signed, keeps the last complete take and cuts the rest.")),
   h("div", { class: "row-of" }, rawButton, cutButton));
 
@@ -129,10 +136,10 @@ const numberOf = (lineId) => now().lines.findIndex((l) => l.id === lineId) + 1;
 
 const on = {
   play: (lineId) => player.playLine(lineId),
-  text(lineId, text) {
+  text(lineId, text, { tag, said } = {}) {
     const line = now().lines.find((l) => l.id === lineId);
-    if (line.accepted && line.text === text.trim()) return;
-    apply((p) => setText(p, lineId, text), "Caption saved");
+    if (!line || (line.accepted && line.text === text.trim())) return said && announce(said);
+    apply((p) => setText(p, lineId, text), said, tag);
   },
   choose(lineId, takeId) {
     if (now().lines.find((l) => l.id === lineId).takeId !== takeId) apply((p) => chooseTake(p, lineId, takeId), "Take changed");
@@ -187,8 +194,12 @@ function render() {
   // Same order as toClips: the lines that have a take.
   const ids = project.lines.filter((l) => l.takeId).map((l) => l.id);
   if (document.activeElement !== $("name")) $("name").value = project.name;
+  // A button that switches off would drop the keyboard's place, so its neighbour takes it.
+  const held = document.activeElement;
   $("undo").disabled = !history.canUndo();
   $("redo").disabled = !history.canRedo();
+  if (held === $("undo") && held.disabled) $("redo").focus();
+  if (held === $("redo") && held.disabled) $("undo").focus();
   page.update(project, problems(project));
   left.update(out);
   strip.update(project, out, lengths(project));
@@ -197,11 +208,11 @@ function render() {
   intro.hidden = !isSample(slot);
 }
 
-function apply(action, said) {
+function apply(action, said, tag) {
   if (behind) return fallBehind();
   $("problem").textContent = "";
   try {
-    history.do(action);
+    history.do(action, tag);
   } catch (e) {
     $("problem").textContent = e.message;
     return;
@@ -235,7 +246,7 @@ async function open(next, fresh) {
       project = await saved(next);
     } catch (e) {
       trouble = `Your saved video could not be opened. It is still stored in this browser. ${e.message}`;
-      unread = { slot: next, text: await store.get(`project:${next}`) };
+      unread = { slot: next, text: await store.get(`project:${next}`).catch(() => null) };
       // Your own video has no stand-in: the first sample opens, as it was saved.
       if (next === "mine") {
         await open(samples[0].slot);
@@ -258,7 +269,7 @@ async function open(next, fresh) {
   // just read is not written back either: that would count as a change in every other tab.
   if (first || fresh) keep({ tell: Boolean(fresh) });
   else if (!trouble) {
-    $("saved").textContent = "Saved in this browser";
+    showSaved("Saved in this browser");
     store.set("last", slot).catch(() => {});
   }
   const address = new URL(location.href);
@@ -268,26 +279,52 @@ async function open(next, fresh) {
   scrollTo(0, 0);
 }
 
-// A new video of your own takes the place of the last one.
+// A new video of your own takes the place of the last one, in one step: the old one is only let go
+// of together with the new one being stored.
 async function replaceMine(project) {
   await writing;
-  // Only the old video's own footage goes: a sample may hold a take that was signed again.
-  let old = [];
   const text = await store.get("project:mine").catch(() => null);
+  const puts = project.sources.map((s) => [`footage:${s.id}`, footage.get(s.id)]);
+  // Only the old video's own footage goes: a sample may hold a take that was signed again.
+  let gone = [];
   try {
-    if (text) old = load(text).sources;
+    if (text) gone = load(text).sources.map((s) => s.id).filter((id) => !id.startsWith("sample") && !project.sources.some((s) => s.id === id));
   } catch {
-    // Unreadable: its footage is left alone and the text is set aside.
-    await store.set("broken:mine", text);
+    puts.push(["broken:mine", text]);
   }
-  for (const key of ["project:mine", "mine-name"]) await store.remove(key);
-  for (const { id } of old) {
-    if (!id.startsWith("sample") && !project.sources.some((s) => s.id === id)) {
-      await store.remove(`footage:${id}`);
-      stored.delete(id);
-    }
+  puts.push(["project:mine", save(project)], ["mine-name", project.name], ["last", "mine"]);
+  try {
+    await store.swap(puts, gone.map((id) => `footage:${id}`));
+    project.sources.forEach((s) => stored.add(s.id));
+    gone.forEach((id) => stored.delete(id));
+  } catch {
+    if (text) throw new Error("This browser has no room to keep the new video, so your old one is still here.");
   }
   await open("mine", project);
+}
+
+// Filmed or added here, and held nowhere else that Handcut knows of.
+async function ownFootage() {
+  const found = new Map();
+  const projects = [now()];
+  for (const where of ["mine", ...samples.map((s) => s.slot)]) {
+    try {
+      const text = await store.get(`project:${where}`);
+      if (text) projects.push(load(text));
+    } catch {
+      // Unreadable or refused: nothing to offer from it.
+    }
+  }
+  for (const project of projects) {
+    for (const { id } of project.sources) {
+      if (id.startsWith("sample") || found.has(id)) continue;
+      const file = footage.get(id) ?? (await store.get(`footage:${id}`).catch(() => null));
+      if (!file) continue;
+      const ending = file.type.includes("webm") ? "webm" : file.type.includes("quicktime") ? "mov" : "mp4";
+      found.set(id, { file, name: file.name ?? `${project.name} ${found.size + 1}.${ending}` });
+    }
+  }
+  return [...found.values()];
 }
 
 async function choice() {
@@ -296,7 +333,7 @@ async function choice() {
 
 async function reset() {
   await writing;
-  await store.wipe();
+  await store.wipe().catch(() => {});
   tabs.postMessage("all");
   stored.clear();
   for (const url of urls.values()) URL.revokeObjectURL(url);
@@ -316,16 +353,18 @@ function wire() {
     player.pause();
     newDialog({
       choice: await choice(),
-      start: async ({ file, script, seconds, clips }) => {
+      own: ownFootage(),
+      start: async ({ file, script, seconds, clips, silent }) => {
         const id = `mine-${Date.now().toString(36)}`;
         const name = file.name.replace(/\.\w+$/, "");
         footage.set(id, file);
         await replaceMine(createProject({ name, script, sourceId: id, seconds, clips }));
+        if (silent) $("problem").textContent = "Sign-Speak read no words. Your footage is under Left out.";
       },
     });
   });
-  $("export").addEventListener("click", () => { player.pause(); exportDialog({ project: now(), footage }); });
-  $("reset").addEventListener("click", () => resetDialog({ reset }));
+  $("export").addEventListener("click", () => { player.pause(); exportDialog({ project: now(), footage, own: ownFootage() }); });
+  $("reset").addEventListener("click", () => resetDialog({ reset, own: ownFootage() }));
   $("name").addEventListener("change", () => {
     const name = $("name").value.trim();
     if (name && name !== now().name) apply((p) => ({ ...p, name }), "Name saved");
@@ -343,6 +382,8 @@ function wire() {
       player.toggle();
     }
   });
+  // Words typed just before the page closes are not lost.
+  addEventListener("pagehide", () => document.activeElement?.matches(".row .text") && document.activeElement.blur());
   // Footage dropped anywhere else must not replace the page.
   for (const type of ["dragover", "drop"]) addEventListener(type, (e) => e.preventDefault());
 }
