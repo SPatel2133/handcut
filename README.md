@@ -1,7 +1,7 @@
 # Handcut
 
-**Edit signed video by its words.** Film your script in one go, mistakes and all. Handcut reads the signing, finds each line, keeps the
-last good take, cuts the rest, and exports the video captioned in your own words.
+**Edit signed video by its words.** Film your script in one go, mistakes and all. Handcut finds each line you signed, keeps the last complete
+take, marks what it isn't sure of, and leaves every other take one click away. Then it exports the video, captioned in your own words.
 
 ![Handcut with a recipe signed in ASL: eight script lines, each with its clip, and a strip showing which parts of the footage were kept](media/handcut.png)
 
@@ -49,7 +49,12 @@ the pass marks first, and ran it once.
 The third row is the honest rival: going through the footage by eye works. It took another AI session 279 seconds for 321 seconds of footage, without making a
 single cut or caption. Handcut takes that work away. It doesn't claim to see more than a person who signs.
 
-The reading itself was often wrong. "Hand in your story on Friday before the lunch bell" was read as "Thank you for your story about your cousin
+**Don't read too much into 52 of 52.** The footage is clean. Simply counting shared words gets 57 of 60 lines on it (these five recordings and
+the one it was built with), where Handcut gets 60. A session whose only job was to break the matching added reading mistakes on purpose: Handcut falls under
+85% when about 45% of the words are read wrong. It then marks about three quarters of its wrong picks as worth checking. Before that
+session it marked almost none. All of it is in [proof/stress/STRESS.md](proof/stress/STRESS.md).
+
+The reading was often wrong here too. "Hand in your story on Friday before the lunch bell" was read as "Thank you for your story about your cousin
 before he was deaf". That is still closer to its own line than to any other, and Handcut needs no more. **The AI finds footage. It never
 speaks for the signer.**
 
@@ -86,7 +91,7 @@ stays in the server and never reaches the page.
 2. **Cut.** Each boundary moves to the moment nearby when the hands are quietest ([src/cuts.js](src/cuts.js)).
 3. **Match.** Each piece is compared with every script line. Rare words count more, and the share of a line that was signed tells a false start from a
    whole take ([src/takes.js](src/takes.js)).
-4. **Keep** the last complete take of each line. People stop when they are happy with it.
+4. **Keep** the last complete take of each line. People stop when they are happy with it. Whether a take is *good* is for the signer to judge.
 5. **Export** in the browser with WebCodecs ([src/export.js](src/export.js)).
 
 Plain JavaScript, no framework, no build step. The one library is [mediabunny](https://mediabunny.dev) (MPL-2.0), which reads and writes MP4.

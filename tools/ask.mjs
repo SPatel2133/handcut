@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { rests } from "../src/motion.js";
 import { browser } from "../test/chrome.mjs";
 
-const [, sample, line] = /^(test-\d+) line (\d+)$/.exec(process.argv[2] ?? "") ?? [];
+const [, sample, line] = /^(sample|test-\d+) line (\d+)$/.exec(process.argv[2] ?? "") ?? [];
 if (!sample) {
   console.error('Ask like this: node tools/ask.mjs "test-1 line 4"');
   process.exit(2);
@@ -13,7 +13,7 @@ if (!sample) {
 // The page says where in the footage its clip is. Which take that is gets counted here, by how often the hands
 // went up, so that a mistake in the page's own list of takes can't hide.
 function takeAt(start, end) {
-  const { motion, seconds } = JSON.parse(readFileSync(new URL(`../sample/${sample}/sample.json`, import.meta.url)));
+  const { motion, seconds } = JSON.parse(readFileSync(new URL(`../sample/${sample === "sample" ? "" : `${sample}/`}sample.json`, import.meta.url)));
   const ups = [];
   let from = 0;
   for (const [a, b] of [...rests(motion), [seconds, seconds]]) {
