@@ -1,0 +1,95 @@
+# Handcut
+
+**Edit signed video by its words.** Film your script in one go, mistakes and all. Handcut reads the signing, finds each line, keeps the
+last good take, cuts the rest, and exports the video captioned in your own words.
+
+![Handcut with a recipe signed in ASL: eight script lines, each with its clip, and a strip showing which parts of the footage were kept](media/handcut.png)
+
+**[Try it](https://spatel2133.github.io/handcut/)** in Chrome. Six sample recordings are built in. No account, no key.
+
+## Why
+
+People who talk can cut a video by deleting words from its transcript. Descript, Premiere and CapCut find their retakes and silences for
+them. All of it listens for a voice. Signed footage has none, so people who sign do this by hand.
+
+> "Auto-captions work well for spoken language, so hearing people have it easier, but for us Deafies, it's a time-consuming, manual process."
+> [A deaf creator on r/deaf](https://www.reddit.com/r/deaf/comments/1j5c23q/deaf_content_creators_easier_way_to_add_closed/)
+
+> "10 minute video takes an hour to caption." [Someone who does it for a living](https://www.reddit.com/r/deaf/comments/1ym5a5h/looking_for_a_deafhoh_video_editor_or_someone/)
+
+> "Sign language, in my opinion, is the most unforgiving language to edit." [Toj Mora, Deaf film editor](https://cinemontage.org/now-hear-this-how-toj-mora-and-other-deaf-editors-are-giving-hollywood-a-new-lens/)
+
+A deaf-led research team [counted it](https://arxiv.org/html/2505.01030v1) for one 15-minute video: 2.5 person-hours to film clean ASL, and an hour
+to line up the captions.
+
+**Couldn't they just type?** They do. The script is typed. Typing doesn't cut footage.
+
+## What you can do
+
+- **Film in one go.** False starts, repeats and "wait, my dog is barking" are left out. Nothing is deleted: every left-out part is listed with
+  the reason, one click from coming back.
+- **Edit like a page.** Each line of the script is a row with its own clip. Move a row and the video follows. Pick another take. Sign one line
+  again and it drops into place.
+- **Captions are yours.** They come from your script, timed by the same step that finds the clips, and sit below the picture so they never cover
+  the hands. The machine's reading is shown apart, in grey, as a guess. It never becomes a caption unless you accept it.
+- **Export** an MP4, SRT or VTT. Cutting happens on your own computer, exact to one frame.
+
+## Does it work?
+
+On recordings of an AI avatar, yes. We had one session write five messy recordings that the builder had not seen (52 lines, 86 takes), set
+the pass marks first, and ran it once.
+
+| | Needed | Got |
+|---|---|---|
+| The last complete take is kept | 85% of lines | **52 of 52** |
+| The same, if you only look at pauses | | 29 of 52 |
+| Cuts that fall while the hands are down | 90% | **101 of 101** |
+
+The reading itself was often wrong. "Hand in your story on Friday before the lunch bell" was read as "Thank you for your story about your cousin
+before he was deaf". That is still closer to its own line than to any other, and Handcut needs no more. **The AI finds footage. It never
+speaks for the signer.**
+
+Check it yourself, it takes seconds: `npm run proof`. The recordings are also in the page, raw footage included. The rules, the result and its limits are
+in [proof/PROOF.md](proof/PROOF.md).
+
+## What we don't know, and what it gets wrong
+
+- **No deaf person has tried Handcut.** We could not reach anyone who signs before the deadline. This matters more than any number above.
+- **It has only read avatars.** They sign clearly and drop their hands between lines, and the avatar and the reader come from the same company. People
+  will be read less well. In an earlier test of ours, with longer and freer sentences, only 14 of 60 readings were good enough to act on.
+- **Real hands rest less clearly.** In seven public videos of real signers, checked by eye on our own computer, we found only 66% of the rests. So
+  Handcut looks for the quietest moment near the reader's boundary, and marks the cuts it isn't sure of.
+- **People name captions first.** Those we found complain about captions and hand work. Nobody we found said that picking takes is their main problem.
+- **A cut can be clean and still wrong.** Facial expression, eye gaze and flow across a cut need a signer's eye. Handcut does the first pass, and you decide.
+- ASL and English only, as long as the reader is.
+
+## Use your own footage
+
+The public page only has the samples, because Sign-Speak must approve any public page that collects signing. On your own computer, with
+your own [Sign-Speak key](https://docs.sign-speak.com):
+
+```
+git clone https://github.com/SPatel2133/handcut && cd handcut
+SIGN_SPEAK_API_KEY=... npm start        # Node 22, nothing to install, then open http://127.0.0.1:4321
+```
+
+A small copy of the footage goes to Sign-Speak to be read and is deleted there afterwards. Everybody in the video has to agree to that. The key
+stays in the server and never reaches the page.
+
+## How it works
+
+1. **Read.** Sign-Speak's `iris.5.gaze` turns the footage into short pieces of English with times.
+2. **Cut.** Each boundary moves to the moment nearby when the hands are quietest ([src/cuts.js](src/cuts.js)).
+3. **Match.** Each piece is compared with every script line. Rare words count more, and the share of a line that was signed tells a false start from a
+   whole take ([src/takes.js](src/takes.js)).
+4. **Keep** the last complete take of each line. People stop when they are happy with it.
+5. **Export** in the browser with WebCodecs ([src/export.js](src/export.js)).
+
+Plain JavaScript, no framework, no build step. The one library is [mediabunny](https://mediabunny.dev) (MPL-2.0), which reads and writes MP4.
+
+`npm test` runs the tests. They need Chrome and ffmpeg.
+
+## Made for Sign-Speak's IRIS 5 Hackathon
+
+Everything here was made for it, from Dec 24, 2026. Sign-Speak also made the sample footage: `slg.3.md` signs the messy scripts. Written with AI coding
+agents (Claude), with Gemini as project manager. MIT licence.
