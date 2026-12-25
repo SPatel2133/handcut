@@ -80,6 +80,11 @@ function repeats(a, b) {
   return few.size > 0 && [...few].filter((w) => many.has(w)).length / few.size >= 0.5;
 }
 
+function glue(a, b) {
+  const ends = [a.ends?.[0] ?? a.sure !== false, b.ends?.[1] ?? b.sure !== false];
+  return { ...a, end: b.end, text: `${a.text} ${b.text}`.trim(), ends, sure: ends[0] && ends[1] };
+}
+
 // The reader sometimes splits one take in two. With no rest between them (`joins`), two pieces are one take
 // when together they say clearly more of a line than either does, and neither belongs to another line.
 function rejoin(script, clips, weigh, least) {
@@ -94,7 +99,7 @@ function rejoin(script, clips, weigh, least) {
         return !elsewhere && compare(line, text, weigh).cover >= Math.max(parts[0].cover, parts[1].cover) + 0.15;
       });
       if (whole) {
-        out[out.length - 1] = { ...last, end: clip.end, text, sure: last.sure !== false && clip.sure !== false };
+        out[out.length - 1] = glue(last, clip);
         continue;
       }
     }
@@ -139,20 +144,37 @@ export function guessScript(clips) {
 export function arrange(script, clips, { least = 0.3, whole = 0.8 } = {}) {
   const weigh = weights(script);
   let last = -1;
-  const takes = rejoin(script, clips, weigh, least).map((clip) => {
+  const place = (clip) => {
     const all = script.map((line, i) => ({ i, ...compare(line, clip.text, weigh) }));
     // A false start fits its line well but covers little of it, so fit counts more than cover.
     // Being near the line signed last settles close calls.
     const value = (x) => 0.65 * x.fit + 0.35 * x.cover + (x.i === last || x.i === last + 1 ? 0.08 : 0);
     all.sort((x, y) => value(y) - value(x));
     const best = all[0], line = best && value(best) >= least ? best.i : -1;
-    if (line >= 0) last = line;
-    return { ...clip, line, cover: line >= 0 ? best.cover : 0, fit: line >= 0 ? best.fit : 0, sure: best ? value(best) - (all[1] ? value(all[1]) : 0) : 0 };
-  });
+    return { ...clip, line, cover: line >= 0 ? best.cover : 0, fit: line >= 0 ? best.fit : 0 };
+  };
+  // Side talk that ran on without a rest is one part to put back, not two.
+  const takes = [];
+  for (const clip of rejoin(script, clips, weigh, least)) {
+    const t = place(clip), before = takes.at(-1);
+    const both = before && t.joins && Math.min(t.line, before.line) < 0 && place(glue(before, t));
+    if (both && both.line < 0) takes[takes.length - 1] = both;
+    else takes.push(t);
+    last = takes.findLast((x) => x.line >= 0)?.line ?? -1;
+  }
   // Of the takes that say about as much as the fullest one, the last is kept: people stop when they are happy.
   const kept = script.map((_, i) => {
     const mine = takes.filter((t) => t.line === i), fullest = Math.max(0, ...mine.map((t) => t.cover));
     return takes.indexOf(mine.filter((t) => t.cover >= fullest * whole).at(-1));
+  });
+  // A long stretch after the kept take that was not used may be a better try, read badly: either read as
+  // this line, or placed nowhere before the next line begins. Which take is kept does not change.
+  const long = (t, than) => t.end - t.start > 0.6 * (than.end - than.start);
+  kept.forEach((k, i) => {
+    if (k < 0) return;
+    const after = takes.slice(k + 1), stop = after.findIndex((t) => t.line >= 0 && t.line !== i);
+    const near = stop < 0 ? after : after.slice(0, stop);
+    takes[k].doubt = [...near.filter((t) => t.line < 0), ...after.filter((t) => t.line === i)].some((t) => long(t, takes[k]));
   });
   return { takes, kept };
 }

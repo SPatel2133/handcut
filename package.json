@@ -7,7 +7,10 @@
   "license": "MIT",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test test/",
+    "test": "node --test --test-concurrency=1 --test-timeout=240000 test/*.test.mjs",
     "proof": "node proof/score.mjs proof/test-1 proof/test-2 proof/test-3 proof/test-4 proof/test-5"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

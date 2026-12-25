@@ -7,6 +7,7 @@ const MARKS = {
   "no take": ["noTake", "No take yet"],
   unfinished: ["unfinished", "Looks unfinished"],
   unsure: ["unsure", "Check this cut"],
+  "later take": ["unsure", "Check this take: you signed again after it"],
   "caption not checked": ["unchecked", "Caption not checked"],
 };
 

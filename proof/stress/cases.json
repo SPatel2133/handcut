@@ -1,0 +1,64 @@
+{
+ "about": "Hand-written shoots. script = lines. takes = [line (0 = side talk), whole (1/0), reading, how]. how: 'join' = no pause before it; 'same' = no pause and the reader put it in the previous segment.",
+ "cases": [
+  {
+   "name": "near-identical lines",
+   "script": ["Add one cup of sugar.", "Add one cup of salt.", "Add one cup of milk.", "Add two cups of flour."],
+   "takes": [[1, 1, "Add one cup of sugar."], [2, 1, "Add one cup of sugar."], [3, 1, "Add one cup of milk."], [4, 0, "Add two cups"], [4, 1, "Add two cups of flour."]]
+  },
+  {
+   "name": "near-identical lines, all read well",
+   "script": ["Add one cup of sugar.", "Add one cup of salt.", "Add one cup of milk."],
+   "takes": [[1, 1, "Add one cup of sugar."], [2, 1, "Add one cup of salt."], [3, 1, "Add a cup of milk."], [1, 1, "Add one cup of sugar."]]
+  },
+  {
+   "name": "same line twice on purpose",
+   "script": ["Please subscribe to my channel.", "Today we are making soup.", "Chop the onions very small.", "Please subscribe to my channel."],
+   "takes": [[1, 1, "Please subscribe to my channel."], [2, 1, "Today we make soup."], [3, 1, "Chop the onions small."], [4, 1, "Please subscribe to my channel."]]
+  },
+  {
+   "name": "very short lines",
+   "script": ["Hello.", "Thank you.", "Let's begin.", "Watch this.", "Thank you so much.", "Goodbye."],
+   "takes": [[1, 1, "Hi."], [2, 1, "Thanks."], [3, 1, "Start now."], [4, 1, "Look at this."], [5, 1, "Thank you very much."], [6, 1, "Bye."]]
+  },
+  {
+   "name": "wording changed a lot",
+   "script": ["Please hand in your homework on Friday.", "Late work loses five points.", "Ask me if you have a question.", "Do not copy from the internet."],
+   "takes": [[1, 1, "Turn your assignment in before the weekend."], [2, 1, "If you are late I take some marks away."], [3, 1, "Come to me when you are confused."], [4, 1, "Write it yourself, no stealing online."]]
+  },
+  {
+   "name": "two lines with no pause",
+   "script": ["The shop opens at nine.", "Parking is behind the building.", "Bring your own bag.", "We close at six."],
+   "takes": [[1, 1, "The shop opens at 9."], [2, 1, "Parking is behind the building.", "join"], [3, 1, "Bring your own bag."], [4, 1, "We close at 6.", "join"]]
+  },
+  {
+   "name": "two lines with no pause, one segment",
+   "script": ["The shop opens at nine.", "Parking is behind the building.", "Bring your own bag.", "We close at six."],
+   "takes": [[1, 1, "The shop opens at 9."], [2, 1, "Parking is behind the building.", "same"], [3, 1, "Bring your own bag."], [4, 1, "We close at 6.", "same"]]
+  },
+  {
+   "name": "retakes out of order",
+   "script": ["My name is Alex.", "I live near the river.", "I have two small dogs.", "They love to run in the park."],
+   "takes": [[1, 1, "My name is Alex."], [2, 1, "I live near the river."], [3, 0, "I have two"], [3, 1, "I have 2 small dogs."], [4, 1, "They love running in the park."], [2, 1, "I live close to the river."], [1, 0, "My name"], [1, 1, "My name is Alex."], [3, 1, "I have two little dogs."]]
+  },
+  {
+   "name": "last try abandoned near the end",
+   "script": ["The meeting moved to Tuesday afternoon.", "Lunch will be served in the main hall.", "Bring your laptop and a charger."],
+   "takes": [[1, 1, "The meeting moved to Tuesday afternoon."], [2, 1, "Lunch will be served in the main hall."], [3, 1, "Bring your laptop and a charger."], [2, 0, "Lunch will be served in the main"]]
+  },
+  {
+   "name": "40 lines",
+   "script": [
+    "Welcome to the first day of the course.", "My name is Jordan and I teach biology.", "The classroom is on the second floor.", "We meet every Monday and Wednesday.", "Please bring a notebook to class.",
+    "You do not need to buy the textbook.", "I will share the slides online.", "There are three tests this term.", "The first test is in October.", "The second test is in November.",
+    "The final exam is in December.", "Each test is worth twenty percent.", "Lab work is worth thirty percent.", "Attendance counts for ten percent.", "Wear closed shoes in the lab.",
+    "Tie back long hair near the flame.", "Never taste anything in the lab.", "Wash your hands before you leave.", "Tell me if you break any glass.", "The first aid box is by the door.",
+    "Office hours are on Friday morning.", "Send me an email before you visit.", "I answer email within two days.", "Work in pairs for the lab reports.", "Each report is two pages long.",
+    "Submit reports through the website.", "Late reports lose five points per day.", "Copying another report means a zero.", "Ask questions at any time.", "No question is too small.",
+    "Next week we study cells.", "Read chapter one before then.", "Look at the pictures of the microscope.", "We will use the microscope together.", "Draw what you see in your notebook.",
+    "Label every part of the drawing.", "Clean the lens with soft paper.", "Return the microscope to the cupboard.", "That is everything for today.", "See you on Wednesday."
+   ],
+   "takes": "read every line once, in order, lightly misread; every fifth line has a false start"
+  }
+ ]
+}

@@ -26,7 +26,8 @@ function addClips(p, sourceId, clips, lines, texts) {
   const added = takes.map((t) => ({
     id: newId(p, "t"), sourceId, start: t.start, end: t.end, read: t.text, lineId: lines[t.line]?.id ?? null,
     complete: t.line < 0 || t.cover >= WHOLE * Math.max(...takes.filter((o) => o.line === t.line).map((o) => o.cover)),
-    sure: good.every((c) => c.sure !== false || c.end <= t.start || c.start >= t.end),
+    sure: t.sure !== false,
+    ...(t.doubt && { doubt: true }),
   }));
   p.takes.push(...added);
   return { added, takes, kept };
@@ -141,7 +142,7 @@ export const toClips = (p) => chosen(p).map(({ line, take }) => ({ sourceId: tak
 export function problems(p) {
   return p.lines.flatMap((line) => {
     const take = line.takeId && find(p.takes, line.takeId, "take");
-    const kinds = take ? [!take.complete && "unfinished", !take.sure && "unsure"] : ["no take"];
+    const kinds = take ? [!take.complete && "unfinished", !take.sure && "unsure", take.doubt && "later take"] : ["no take"];
     if (!line.accepted) kinds.push("caption not checked");
     return kinds.filter(Boolean).map((kind) => ({ lineId: line.id, kind }));
   });

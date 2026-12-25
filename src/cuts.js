@@ -39,7 +39,7 @@ export function findClips({ motion, fps = FPS, seconds, segments = [] }) {
   // A rest ends on its first moving frame, so the frame before counts too.
   const quietAt = (t) => {
     const i = Math.round(t * fps);
-    return t <= 0 || t >= seconds || Math.min(s[i] ?? Infinity, s[i - 1] ?? Infinity) < Math.max(0.05, high * 0.15);
+    return t <= 2 / fps || t >= seconds - 2 / fps || Math.min(s[i] ?? Infinity, s[i - 1] ?? Infinity) < Math.max(0.05, high * 0.15);
   };
   const distance = ([a, b], t) => Math.max(a - t, t - b, 0);
   const restNear = (lo, hi, t) => still.filter(([a, b]) => a <= hi && b >= lo).sort((x, y) => distance(x, t) - distance(y, t))[0];
@@ -111,6 +111,10 @@ export function findClips({ motion, fps = FPS, seconds, segments = [] }) {
   }
 
   const all = [...clips, ...extra].sort((a, b) => a.start - b.start);
-  for (const x of all) x.sure = quietAt(x.start) && quietAt(x.end);
+  // `ends` is kept for when two pieces turn out to be one take: the seam between them is then no cut.
+  for (const x of all) {
+    x.ends = [quietAt(x.start), quietAt(x.end)];
+    x.sure = x.ends[0] && x.ends[1];
+  }
   return all;
 }
