@@ -2,7 +2,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { browser } from "./chrome.mjs";
@@ -226,7 +226,7 @@ test("another sample opens from the address and from the list, without writing o
   await wait(`document.documentElement.dataset.ready === "1"`);
   assert.equal(await run(`return document.querySelectorAll(".row").length`), 10);
   await click("#samples");
-  await wait(`document.querySelectorAll("dialog .sample").length === 6`);
+  await wait(`document.querySelectorAll("dialog .sample").length === ${JSON.parse(readFileSync(new URL("../sample/list.json", import.meta.url))).length}`);
   await click("dialog .sample");
   await wait(`document.documentElement.dataset.ready === "1" && document.querySelectorAll(".row").length === 8`);
   assert.equal((await captions())[0], "My own words.");

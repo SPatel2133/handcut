@@ -34,5 +34,35 @@
   "path": "sample/test-5",
   "lines": 11,
   "takes": 17
+ },
+ {
+  "name": "A new kitten",
+  "path": "sample/third-a",
+  "lines": 10,
+  "takes": 17
+ },
+ {
+  "name": "The new bus route",
+  "path": "sample/third-b",
+  "lines": 10,
+  "takes": 16
+ },
+ {
+  "name": "Job interview tips",
+  "path": "sample/third-c",
+  "lines": 10,
+  "takes": 17
+ },
+ {
+  "name": "How my grandparents met",
+  "path": "sample/third-d",
+  "lines": 10,
+  "takes": 17
+ },
+ {
+  "name": "Packing for camping",
+  "path": "sample/third-e",
+  "lines": 10,
+  "takes": 17
  }
 ]

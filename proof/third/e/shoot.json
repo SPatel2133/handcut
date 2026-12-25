@@ -1,0 +1,34 @@
+{
+  "avatar": "default-male",
+  "script": [
+    "Here is how I pack for a two night camping trip.",
+    "Check the weather forecast a few days before you leave.",
+    "Set up your tent at home once to make sure nothing is missing.",
+    "Pack a warm layer for the evening.",
+    "Pack a dry layer for the morning.",
+    "A sleeping bag rated to minus five degrees will keep you comfortable even on a cold night.",
+    "Bring three liters of water per person each day.",
+    "Keep your flashlight somewhere you can reach it in the dark.",
+    "You can rent a stove for about fifteen dollars.",
+    "Before you head home, pick up all your trash and leave the campsite cleaner than you found it."
+  ],
+  "takes": [
+    {"line": 1, "whole": true, "signed": "I'm going to show you what I take when I camp for two nights.", "rest": 1.3},
+    {"line": 2, "whole": true, "signed": "Look at the forecast some days ahead of your trip.", "rest": 1.0},
+    {"line": 3, "whole": false, "signed": "Set up your", "rest": 0.7},
+    {"line": 3, "whole": true, "signed": "Practice putting up the tent in your yard first, so you know all the parts are there.", "rest": 1.6},
+    {"line": 4, "whole": true, "signed": "Take something warm to wear at night.", "rest": 1.2},
+    {"line": 5, "whole": true, "signed": "Also take dry clothes to put on when you wake up.", "rest": 1.1},
+    {"line": 0, "whole": false, "signed": "Hold on, a bug is on my sleeping bag. Okay, it left, no need to pack that one.", "rest": 2.0},
+    {"line": 6, "whole": true, "signed": "If your sleeping bag works down to minus five degrees, you will stay cozy even when the night is freezing.", "rest": 1.8},
+    {"line": 7, "whole": false, "signed": "For water, bring", "rest": 0.9},
+    {"line": 7, "whole": true, "signed": "Each person needs three liters of water every day, so carry that much.", "rest": 1.4},
+    {"line": 8, "whole": true, "signed": "Put your torch in a spot where you can grab it easily at night.", "rest": 1.5},
+    {"line": 9, "whole": true, "signed": "Renting a cooking stove costs around fifteen dollars.", "rest": 1.0},
+    {"line": 10, "whole": true, "signed": "When the trip is over, collect every piece of garbage, and make the place nicer than it was when you arrived.", "rest": 1.7},
+    {"line": 10, "whole": false, "signed": "Before you head home, pick up all your trash and leave the campsite cleaner than you", "rest": 1.2},
+    {"line": 2, "whole": true, "signed": "Will it rain or be windy? Find that out on your phone several days early.", "rest": 1.9},
+    {"line": 8, "whole": false, "signed": "Keep your flashlight somewhere you can reach it", "rest": 0.8},
+    {"line": 4, "whole": false, "signed": "Pack a warm layer for", "rest": 1.3}
+  ]
+}

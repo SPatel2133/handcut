@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { rests } from "../../src/motion.js";
 import { findClips } from "../../src/cuts.js";
 import { createProject, problems } from "../../src/project.js";
+import { meaning } from "../../test/table.mjs";
 
 const json = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url)));
 const total = { lines: 0, first: 0, second: 0, wrong: 0, flagged: 0, calm: 0 };
@@ -17,7 +18,7 @@ for (const n of [1, 2, 3, 4, 5]) {
   }
   if (ups.length !== takes.length) throw new Error(`test-${n}: hands went up ${ups.length} times for ${takes.length} takes`);
   const pick = (reading) => {
-    const p = createProject({ name: "x", script, sourceId: "a", seconds, clips: findClips({ motion, fps, seconds, segments: reading }) });
+    const p = createProject({ name: "x", script, sourceId: "a", seconds, clips: findClips({ motion, fps, seconds, segments: reading }), meaning });
     const marked = new Set(problems(p).map((x) => x.lineId));
     return p.lines.map((line) => {
       const t = p.takes.find((x) => x.id === line.takeId);

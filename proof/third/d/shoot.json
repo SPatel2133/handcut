@@ -1,0 +1,34 @@
+{
+  "avatar": "default-female",
+  "script": [
+    "This is the story of how my grandparents met.",
+    "It was the summer of 1962 in a small town near Lisbon.",
+    "My grandmother Rosa was selling bread at her father's bakery.",
+    "My grandfather Daniel came in every morning to buy one roll.",
+    "He was too shy to say anything to her for three whole months.",
+    "One rainy day he forgot his wallet, and she told him he could pay her back with a dance.",
+    "Her father did not like him at first.",
+    "Her mother did not trust him at first.",
+    "They got married on June 14, 1964.",
+    "They were together for fifty eight years and never stopped dancing in the kitchen."
+  ],
+  "takes": [
+    {"line": 1, "whole": false, "signed": "This is the", "rest": 0.7},
+    {"line": 1, "whole": true, "signed": "Today I want to tell you how my grandma and grandpa first met.", "rest": 1.5},
+    {"line": 2, "whole": true, "signed": "This happened in 1962, during summer, in a little village close to Lisbon.", "rest": 1.2},
+    {"line": 3, "whole": true, "signed": "Grandma Rosa worked at her dad's bakery, selling bread.", "rest": 1.0},
+    {"line": 4, "whole": true, "signed": "Each day Grandpa Daniel visited before noon and purchased a single bun.", "rest": 1.3},
+    {"line": 5, "whole": true, "signed": "For three months he was so nervous that he never spoke to her.", "rest": 1.8},
+    {"line": 6, "whole": false, "signed": "One day it rained", "rest": 0.9},
+    {"line": 6, "whole": true, "signed": "Then one day it was raining, he had no money with him, and she said a dance would cover what he owed.", "rest": 2.0},
+    {"line": 0, "whole": false, "signed": "Sorry, I almost cried there. Grandma still tells the bakery story better than me.", "rest": 1.7},
+    {"line": 7, "whole": true, "signed": "In the beginning her dad was not fond of him.", "rest": 1.1},
+    {"line": 8, "whole": true, "signed": "Her mom also had doubts about trusting him in the beginning.", "rest": 1.4},
+    {"line": 9, "whole": true, "signed": "Their wedding was on the fourteenth of June, 1964.", "rest": 1.6},
+    {"line": 10, "whole": false, "signed": "They were together", "rest": 0.8},
+    {"line": 10, "whole": true, "signed": "They shared fifty eight years of life, and they always kept dancing while cooking.", "rest": 1.9},
+    {"line": 4, "whole": true, "signed": "Without missing a morning, a young man named Daniel stopped by for one small piece of bread.", "rest": 1.5},
+    {"line": 9, "whole": false, "signed": "They got married on June", "rest": 1.0},
+    {"line": 5, "whole": false, "signed": "He was too shy to say anything to her for", "rest": 1.3}
+  ]
+}

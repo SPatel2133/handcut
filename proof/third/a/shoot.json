@@ -1,0 +1,34 @@
+{
+  "avatar": "default-male",
+  "script": [
+    "Bring your new kitten home in a quiet, closed carrier.",
+    "Set up one small room with a bed, bowl, and scratching post.",
+    "Book the first vaccine checkup with Dr. Hannah Park before May 14.",
+    "Keep electrical cords hidden so your playful pet cannot chew them.",
+    "A sturdy litter box and two bags of unscented clay cost about $28 at Pine Pet Shop.",
+    "Scoop the litter tray twice a day so your kitten actually uses it.",
+    "Feed an eight-week kitten four small meals spaced evenly across the day.",
+    "Wash the empty food dish with warm soapy water every evening.",
+    "Never give a young cat cow milk, grapes, onions, or leftover chocolate.",
+    "Spend at least fifteen minutes playing gently with a wand toy before bedtime so your kitten sleeps all night."
+  ],
+  "takes": [
+    {"line": 1, "whole": false, "signed": "Bring your kitten", "rest": 0.8},
+    {"line": 1, "whole": true, "signed": "Take your new kitten home inside a quiet, closed travel carrier.", "rest": 1.3},
+    {"line": 2, "whole": true, "signed": "Prepare a single small bedroom with a soft bed, a dish, and a scratch post.", "rest": 1.5},
+    {"line": 3, "whole": true, "signed": "Schedule the initial vaccination appointment with Dr. Hannah Park ahead of May fourteenth.", "rest": 1.1},
+    {"line": 3, "whole": false, "signed": "Set up the first vaccine visit with Dr. Hannah Park", "rest": 1.7},
+    {"line": 4, "whole": true, "signed": "Tuck away power cables out of sight before a curious young cat starts biting on wires.", "rest": 1.4},
+    {"line": 5, "whole": false, "signed": "A good litter box", "rest": 0.7},
+    {"line": 5, "whole": true, "signed": "You can get a strong litter tray plus a pair of plain clay bags for around twenty-eight dollars over at Pine Pet Shop.", "rest": 1.9},
+    {"line": 6, "whole": true, "signed": "Clean out the litter box two times each day so the little cat wants to use it.", "rest": 1.2},
+    {"line": 0, "whole": false, "signed": "Wait a second, did I already mention the food dish and Pine Pet Shop, or should I check the kitten list again?", "rest": 1.6},
+    {"line": 7, "whole": true, "signed": "Give a kitten around eight weeks old four tiny portions spread out from morning to night.", "rest": 1.0},
+    {"line": 8, "whole": true, "signed": "Scrub out the finished meal bowl each night using hot suds and a clean rinse.", "rest": 1.4},
+    {"line": 2, "whole": true, "signed": "Get one small room ready with a cozy bed, a food dish, and a scratcher.", "rest": 1.8},
+    {"line": 9, "whole": false, "signed": "Never feed a young cat", "rest": 0.9},
+    {"line": 9, "whole": true, "signed": "Keep dairy milk, grapes, onions, and any chocolate away from a baby cat.", "rest": 1.3},
+    {"line": 10, "whole": true, "signed": "Try playing softly with a wand toy for fifteen minutes or more right before bed so your new cat rests through the whole night.", "rest": 2.0},
+    {"line": 6, "whole": true, "signed": "Clear out the waste tray twice every day so your young cat stays comfortable using it.", "rest": 1.1}
+  ]
+}

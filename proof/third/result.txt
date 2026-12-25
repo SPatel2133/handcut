@@ -1,0 +1,32 @@
+a line 1: right, but marked "other words"
+a line 2 WRONG "Set up one small room with a bed, bowl, and scratching post."
+   kept take 3 ("Prepare a small bedroom with a soft bed, a desk, and a desk lamp."), wanted take 13 ("Get one small room ready with a cozy bed, a food dish, and a scratcher."). NOT MARKED
+a line 3: right, but marked "later take"
+a line 8 WRONG "Wash the empty food dish with warm soapy water every evening."
+   kept take 13 ("Start by getting a single-bed space ready, with a sleeping cushion, dishes, and a scarf."), wanted take 12 ("Scrub out the finished meal bowl each night using hot suds and a clean rinse."). Marked: other words
+a (default-male): 8 of 10
+b line 2: right, but marked "later take"
+b line 6 WRONG "The weekend bus leaves Cedar Park at nine fifteen every morning."
+   kept take 9 ("Did I mix up the morning time at Cleveland Park, or forget something?"), wanted take 8 ("On Saturdays and Sundays, the bus pulls out of Cedar Park at nine fifteen in the morning."). Marked: unsure
+b line 8 WRONG "We want one extra stop outside Brookside Clinic on Maple Street."
+   kept take 12 ("We hope to add one extra stop right in front of the Brookside Clinic."), wanted take 11 ("We are asking for an additional bus stop right outside Brookside Clinic along Maple Street."). NOT MARKED
+b (default-female): 8 of 10
+c line 8: right, but marked "later take"
+c (default-male): 10 of 10
+d line 1: right, but marked "later take"
+d line 4 WRONG "My grandfather Daniel came in every morning to buy one roll."
+   kept take 5 ("Every day, Daniel visits before noon and buys a single bun."), wanted take 15 ("Without missing a morning, a young man named Daniel stopped by for one small piece of bread."). NOT MARKED
+d line 5: right, but marked "later take"
+d line 9: right, but marked "later take"
+d line 10: right, but marked "later take"
+d (default-female): 9 of 10
+e line 2 WRONG "Check the weather forecast a few days before you leave."
+   kept take 2 ("Look into the future, some day ahead of your journey."), wanted take 15 ("Will it rain or be windy? Find that out on your phone several days early."). Marked: later take
+e line 4: right, but marked "later take"
+e line 8: right, but marked "later take"
+e line 9: right, but marked "later take"
+e line 10 WRONG "Before you head home, pick up all your trash and leave the campsite cleaner than you found it."
+   kept take 14 ("Before you go home, pick up all your trash and leave the campsite cleaner than you found it."), wanted take 13 ("When the trip is over, collect every piece of garbage, and make the place nicer than it was when you arrived."). NOT MARKED
+e (default-male): 8 of 10
+third test: right take 43 of 50 (86%), of 7 wrong 3 marked or empty, 11 right ones marked for nothing
+rivals: shared words 28, pauses only 11

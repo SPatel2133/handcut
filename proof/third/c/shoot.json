@@ -1,0 +1,34 @@
+{
+  "avatar": "default-male",
+  "script": [
+    "Here are three things that can help you get hired.",
+    "Research the company before you walk into the interview.",
+    "Arrive ten minutes early so you have time to calm down.",
+    "Bring two printed copies of your resume.",
+    "Bring two printed copies of your references.",
+    "When they ask about a weakness, pick a real one and explain how you are working on it.",
+    "Keep each answer under two minutes.",
+    "Never speak badly about your old boss.",
+    "Have at least three questions ready to ask them.",
+    "Send a thank you email within twenty four hours."
+  ],
+  "takes": [
+    {"line": 1, "whole": true, "signed": "I will share three tips that can help you get the job.", "rest": 1.4},
+    {"line": 2, "whole": false, "signed": "Before you go", "rest": 0.8},
+    {"line": 2, "whole": true, "signed": "Learn about the business before you go to your interview.", "rest": 1.6},
+    {"line": 3, "whole": true, "signed": "Get there ten minutes early, so you have time to relax and breathe.", "rest": 1.1},
+    {"line": 0, "whole": false, "signed": "Wait, is my resume in the picture? Let me move the company folder.", "rest": 2.0},
+    {"line": 4, "whole": true, "signed": "Take two paper copies of your resume with you.", "rest": 0.9},
+    {"line": 5, "whole": true, "signed": "Also take two paper copies of your list of references.", "rest": 1.3},
+    {"line": 6, "whole": false, "signed": "If they ask", "rest": 0.7},
+    {"line": 6, "whole": true, "signed": "If they ask what your weakness is, choose a true one and tell them what you do to improve it.", "rest": 1.8},
+    {"line": 7, "whole": true, "signed": "Don't talk longer than two minutes for any question.", "rest": 1.0},
+    {"line": 8, "whole": true, "signed": "Do not complain about your previous manager.", "rest": 1.5},
+    {"line": 8, "whole": false, "signed": "Never say bad things about your", "rest": 1.2},
+    {"line": 9, "whole": true, "signed": "Prepare three or more questions that you want to ask the interviewer.", "rest": 1.7},
+    {"line": 10, "whole": false, "signed": "Send a thank", "rest": 0.8},
+    {"line": 10, "whole": true, "signed": "Within one day, write to them and say you appreciate their time.", "rest": 1.4},
+    {"line": 3, "whole": true, "signed": "Plan to show up early, about ten minutes, and use that time to settle your nerves.", "rest": 1.9},
+    {"line": 3, "whole": false, "signed": "Arrive ten minutes early so you have time to", "rest": 1.0}
+  ]
+}

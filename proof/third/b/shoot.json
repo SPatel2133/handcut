@@ -1,0 +1,33 @@
+{
+  "avatar": "default-female",
+  "script": [
+    "Welcome everyone to tonight's meeting about the proposed Route 42 bus.",
+    "City planner David Cho will review our neighbourhood feedback on September 8.",
+    "The weekday bus leaves Cedar Park at seven fifteen every morning.",
+    "Elderly neighbours asked for covered benches to wait out of the rain.",
+    "A single adult ticket will cost $2.50, while seniors and local students ride free with a pass.",
+    "The weekend bus leaves Cedar Park at nine fifteen every morning.",
+    "Drivers must slow down near the playground corner during busy morning hours.",
+    "We want one extra stop outside Brookside Clinic on Maple Street.",
+    "The city expects around 400 daily riders once winter service begins.",
+    "Please sign the clipboard by the back door before eight thirty."
+  ],
+  "takes": [
+    {"line": 1, "whole": false, "signed": "Welcome everyone", "rest": 0.8},
+    {"line": 1, "whole": true, "signed": "Thanks for coming to this evening's discussion on the planned Route 42 bus line.", "rest": 1.4},
+    {"line": 2, "whole": true, "signed": "David Cho from city planning is going to look over our neighbourhood comments on September eighth.", "rest": 1.2},
+    {"line": 2, "whole": false, "signed": "City planner David Cho is going to review all of our local feedback", "rest": 1.6},
+    {"line": 3, "whole": true, "signed": "Monday through Friday, the bus departs Cedar Park at seven fifteen each morning.", "rest": 1.3},
+    {"line": 4, "whole": true, "signed": "Older local residents requested sheltered seating so riders stay dry during wet weather.", "rest": 1.5},
+    {"line": 5, "whole": true, "signed": "One regular adult fare runs two dollars and fifty cents, though older adults and area students travel at no charge using a transit pass.", "rest": 1.9},
+    {"line": 6, "whole": true, "signed": "On Saturdays and Sundays, the bus pulls out of Cedar Park at nine fifteen in the morning.", "rest": 1.1},
+    {"line": 0, "whole": false, "signed": "Hold on, did I mix up the Cedar Park morning times or forget to mention Brookside Clinic? Let me glance back at the meeting notes.", "rest": 1.7},
+    {"line": 7, "whole": true, "signed": "Operators have to cut their speed beside the kids' park intersection whenever early rush traffic builds up.", "rest": 1.3},
+    {"line": 8, "whole": true, "signed": "We are asking for an additional bus stop right outside Brookside Clinic along Maple Street.", "rest": 1.0},
+    {"line": 8, "whole": false, "signed": "We hope to add one extra stop right in front of Brookside Clinic", "rest": 1.8},
+    {"line": 9, "whole": true, "signed": "The city expects roughly four hundred riders each day when winter service starts.", "rest": 1.2},
+    {"line": 3, "whole": true, "signed": "On workdays, service rolls out from Cedar Park at quarter past seven each morning.", "rest": 1.5},
+    {"line": 10, "whole": false, "signed": "Please put your name down", "rest": 0.7},
+    {"line": 10, "whole": true, "signed": "Be sure to write your name on the sign-in board near the rear exit ahead of eight thirty.", "rest": 2.0}
+  ]
+}

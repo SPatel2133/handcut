@@ -37,45 +37,44 @@ clean ASL, and an hour to line up the captions.
   again and it drops into place.
 - **Captions are yours.** They come from your script, timed by the same step that finds the clips, and by default sit below the picture, off the
   hands. The machine's reading is shown apart, in grey, as a guess. It never becomes a caption unless you accept it.
-- **No script?** Then the lines come from what was read, with repeats folded together, and wait for you to correct them. This is rougher: on four
-  recordings it found 9, 12, 12 and 13 lines where there were 9, 11, 12 and 12 (side remarks counted as lines).
+- **No script?** Then the lines come from what was read, with repeats folded together, and wait for you to correct them. It finds the
+  right number of lines on five of our six easy recordings. On the four hard ones it finds 10 to 15 where there are 11 (side remarks count as lines).
 - **Export** an MP4, SRT or VTT. Cutting happens on your own computer, exact to one frame.
 
 ## Does it work?
 
-On recordings of an AI avatar, yes. We had one session write five messy recordings that the builder had not seen (52 lines, 86 takes), set
-the pass marks first, and ran it once.
+On recordings of AI avatars, mostly. We tested it three times, each time on recordings the builder had not seen, with the pass marks set first and one try each.
+In every test, "right" means that the last complete take of a line was kept.
 
-| | Needed | Got |
-|---|---|---|
-| The last complete take is kept | 45 of 52 lines | **52 of 52** |
-| The same, with the footage read a second time | | 51 of 52 |
-| The same, if you only look at pauses | | 29 of 52 |
-| The same, [by eye](proof/by-eye/HOW.md) from still pictures, on three of the five | | 28 of 30 |
-| Cuts that fall while the hands are down | 91 of 101 | **101 of 101** |
+| Test | Right take kept | Needed | Counting shared words | Pauses only |
+|---|---|---|---|---|
+| 1. Easy: wordings close to the script | **52 of 52** | 45 | 48 | 29 |
+| 2. Hard: written by another AI to trip it up | **23 of 40, failed** | 34 | 19 | 9 |
+| 3. Hard again: new recordings, after a rewrite | **43 of 50** | 43 | 28 | 11 |
 
-**Readings vary.** The second time, one line got an earlier take, and Handcut marked that line as worth checking.
+**The first test was too easy, and the second showed it.** Handcut compared words. But nobody signs a script word for word, and ASL isn't English: "Building
+rent and electricity take up almost half of our yearly income" was signed as "Nearly fifty percent of all money coming in each season pays for our lease and
+power bills". So we rewrote the matching. It now compares meaning, reads numbers in any form and follows the order of the script.
 
-Going through the footage by eye is the honest rival, and it works. It took another AI session almost as long as the footage itself, without making a
-single cut or caption. Handcut takes that work away: while we filmed the demo, 1 minute 48 of new footage
-was cut and captioned 73 seconds after it was dropped in, most of that waiting for the reading. It doesn't claim to see more than a person who signs.
+**The third test passed on takes and failed on warnings.** Handcut should mark the lines it may have got wrong. It marked 3 of the 7 wrong ones (we had asked
+for 5), and 11 of the 43 right ones (we had allowed 10). So look through the takes yourself. They are all there, one click away.
 
-**Don't read too much into 52 of 52.** The footage is clean. Simply counting shared words gets 57 of 60 lines on it (these five recordings and
-the one it was built with), where Handcut gets 60. A session whose only job was to break the matching added reading mistakes on purpose: with
-about 46% of the words read wrong, Handcut still gets 81% of the lines, and it goes down from there. It then marks about three quarters of its wrong picks as worth checking. Before that
-session it marked almost none. The price: it also marks about one right line in ten when the reading is that poor. And with a poor reader it is only a
-few points better than counting shared words. All of it is in [proof/stress/STRESS.md](proof/stress/STRESS.md).
+In the first test, 101 of 101 cuts fell while the hands were down. Going through the footage by eye is the honest rival, and it works:
+[an AI session](proof/by-eye/HOW.md) got 28 of 30 lines right that way, in almost the time the footage takes to play, without making a cut or a
+caption. Handcut takes that work away: while we filmed the demo, 1 minute 48 of new footage was cut and captioned 73 seconds after it was dropped in, most of
+that waiting for the reading. It doesn't claim to see more than a person who signs.
 
-The reading was often wrong here too. "Hand in your story on Friday before the lunch bell" was read as "Thank you for your story about your cousin
-before he was deaf". That is still closer to its own line than to any other, and Handcut needs no more. **The AI finds footage. It never
-speaks for the signer.**
+The reading can be badly wrong and still do its job. "Hand in your story on Friday before the lunch bell" was read as "Thank you for your story about your cousin
+before he was deaf", and that is still closer to its own line than to any other. **The AI finds footage. It never speaks for the signer.**
 
-Check it yourself, it takes seconds: `npm run proof` (needs [ffmpeg](https://ffmpeg.org)), and `npm run proof:again` for the second reading (needs nothing). The recordings are also in the page, raw footage included. The rules, the result and its limits are
-in [proof/PROOF.md](proof/PROOF.md).
+Check it yourself: `npm run proof` scores all of it again in seconds and needs only Node. The recordings of all three tests but the second are samples in the page, raw
+footage and mistakes included. The rules, results and misses: [first](proof/PROOF.md), [second](proof/second/TEST.md), [third](proof/third/TEST.md). A session whose
+only job was to break the matching wrote [STRESS.md](proof/stress/STRESS.md).
 
 ## Limits: what we don't know, and what it gets wrong
 
 - **No deaf person has tried Handcut yet.** This matters more than any number above.
+- **It doesn't always know when it is wrong.** See the third test above.
 - **It has only read avatars.** They sign clearly and drop their hands between lines, and the avatar and the reader come from the same company. People
   will be read less well. In an earlier test of ours, with longer and freer sentences, only
   [14 of 60 readings](proof/LONG-SENTENCES.md) were good enough to act on.
@@ -105,12 +104,13 @@ stays in the server and never reaches the page.
 
 1. **Read.** Sign-Speak's `iris.5.gaze` turns the footage into short pieces of English with times.
 2. **Cut.** Each boundary moves to the moment nearby when the hands are quietest ([src/cuts.js](src/cuts.js)).
-3. **Match.** Each piece is compared with every script line. Rare words count more, and the share of a line that was signed tells a false start from a
-   whole take ([src/takes.js](src/takes.js)).
+3. **Match.** Each piece is compared with every script line, by meaning, spelling and numbers ([src/words.js](src/words.js)). Then all pieces are placed at
+   once, along the path through the script that fits best as a whole: people repeat a line, go on, and sometimes go back ([src/takes.js](src/takes.js)).
 4. **Keep** the last complete take of each line. People stop when they are happy with it. Whether a take is *good* is for the signer to judge.
 5. **Export** in the browser with WebCodecs ([src/export.js](src/export.js)).
 
-Plain JavaScript, no framework, no build step. The one library is [mediabunny](https://mediabunny.dev) (MPL-2.0), which reads and writes MP4.
+Plain JavaScript, no framework, no build step. It uses one library, [mediabunny](https://mediabunny.dev) (MPL-2.0), which reads and writes MP4, and one table of word
+meanings, [potion-base-8M](https://huggingface.co/minishlab/potion-base-8M) (MIT), shrunk from 30 MB to 4 MB. Matching happens in the page. Nothing but the footage goes to Sign-Speak.
 
 `npm test` runs the tests. They need Chrome and ffmpeg.
 

@@ -8,6 +8,7 @@ const src = process.env.SRC ? pathToFileURL(resolve(process.env.SRC) + "/") : ne
 export const { findClips } = await import(new URL("cuts.js", src));
 export const { createProject, problems } = await import(new URL("project.js", src));
 const { rests } = await import(new URL("motion.js", src));
+const { meaning } = await import("../../test/table.mjs");
 const { stretches } = await import(new URL("takes.js", src));
 
 const json = (path) => JSON.parse(readFileSync(new URL(path, here)));
@@ -110,7 +111,7 @@ const clean = (spans, clip, a) => owner(spans, clip) === a && Math.min(spans[a][
 /** The app's own path. One row per script line. */
 export function app(r, { segments = r.segments, motion = r.motion, script = r.script } = {}) {
   const clips = findClips({ motion, seconds: r.seconds, segments });
-  const project = createProject({ name: r.name, script, sourceId: "s", seconds: r.seconds, clips });
+  const project = createProject({ name: r.name, script, sourceId: "s", seconds: r.seconds, clips, meaning });
   const flags = problems(project);
   return project.lines.map((line, i) => {
     const take = project.takes.find((t) => t.id === line.takeId), answer = lastWhole(r.takes, i + 1);

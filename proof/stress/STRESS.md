@@ -1,7 +1,9 @@
 # Stress test of the matching, Dec 25, 2026
 
 `node proof/stress/run.mjs` prints all the tables, about 40 s, no API. `SRC=folder` runs them on another copy of `src/`.
-The tables are from that session. Small changes since then move single values by a few points; the script prints today's.
+**The tables below are from that session, about the matching as it was then.** It was rewritten the same night, after the second test
+failed. With today's code (the script prints it all): 97% right as read, 92% at 37% word errors, 86% at 46%, 76% at 62%. Of the wrong clips shown,
+about 80% to 90% are marked here. On new recordings it was only 3 of 7 (../third/TEST.md), so don't trust the higher number.
 Six recordings (`dev`, `test-1` to `test-5`, 60 lines), 20 fixed seeds per level, the app's own path (`findClips`, `createProject`, `problems`).
 
 ## In short
