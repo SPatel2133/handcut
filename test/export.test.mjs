@@ -23,7 +23,16 @@ if (!existsSync(rotated)) {
   ff("-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=25:duration=10", "-c:v", "libx264", "-pix_fmt", "yuv420p", land);
   ff("-display_rotation", "90", "-i", land, "-c", "copy", rotated);
 }
-const inputs = { footage, phone, rotated, land };
+// A small mono recording at another sample rate, and one whose AC-3 sound Chrome can't decode.
+const small = join(work, "small.mp4"), ac3 = join(work, "ac3.mp4");
+if (!existsSync(small)) ff("-f", "lavfi", "-i", "testsrc2=size=640x480:rate=15:duration=6", "-f", "lavfi", "-i", "sine=frequency=880:sample_rate=44100:duration=6", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", small);
+if (!existsSync(ac3)) ff("-f", "lavfi", "-i", "testsrc2=size=640x480:rate=30:duration=4", "-f", "lavfi", "-i", "sine=duration=4", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "ac3", "-shortest", ac3);
+const stereo = join(work, "stereo.mp4");
+if (!existsSync(stereo)) ff("-f", "lavfi", "-i", "testsrc2=size=640x480:rate=30:duration=2", "-f", "lavfi", "-i", "sine=duration=2", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ac", "2", "-shortest", stereo);
+// A size nothing else here encodes, because the browser remembers its answer for a size.
+const unseen = join(work, "unseen.mp4");
+if (!existsSync(unseen)) ff("-f", "lavfi", "-i", "testsrc2=size=400x300:rate=30:duration=2", "-c:v", "libx264", "-pix_fmt", "yuv420p", unseen);
+const inputs = { footage, phone, rotated, land, small, ac3, stereo, unseen };
 
 // ---- a tiny server for the page, the sources and the saved results (stopped when the test ends)
 const server = createServer(async (req, res) => {
@@ -146,6 +155,63 @@ try {
   assert.deepEqual([ri.width, ri.height], [720, 1280], "rotation applied");
   results.rotated = { size: `${ri.width}x${ri.height}`, duration: durationOk(join(work, "rotated-out.mp4"), rc, "rotated"), frames: checkFrames(rotated, join(work, "rotated-out.mp4"), rc, "rotated") };
 
+  // Before the errors: the browser remembers that a size could not be encoded.
+  // Several recordings of different shapes, rates and sounds, joined into the first one's picture.
+  const joined = [{ sourceId: "b", start: 2, end: 4, caption: "Tall" }, { sourceId: "a", start: 1, end: 2, caption: "Wide" }, { sourceId: "c", start: 1, end: 3, caption: "Small" }, { sourceId: "b", start: 6, end: 7, caption: "" }];
+  const many = await run(`const files = new Map([["a", await load("land")], ["b", await load("phone")], ["c", await load("small")], ["unused", await load("footage")]]);
+    const dropped = [];
+    for (const captions of ["none", "below"]) await save(await X.exportVideo(files, ${JSON.stringify(joined)}, { captions, onSoundDropped: (m) => dropped.push(m) }), "joined-" + captions + ".mp4");
+    return dropped;`);
+  assert.deepEqual(many, [], "every sound could be kept");
+  const j = join(work, "joined-none.mp4"), ji = info(j);
+  assert.deepEqual([ji.video.width, ji.video.height, fpsOf(ji.video)], [1280, 720, 25]);
+  assert.ok(info(join(work, "joined-below.mp4")).video.height > 720);
+  assert.equal(probe(j, "stream=codec_type,sample_rate").streams.find((s) => s.codec_type === "audio").sample_rate, "48000");
+  assert.ok(Math.abs(Number(ji.audio.duration) - ji.duration) < 0.15, `sound ${ji.audio.duration} s, picture ${ji.duration} s`);
+  durationOk(j, joined, "joined");
+  // Loudness of a stretch of the sound: the wide clip had none.
+  const loud = (from, seconds) => {
+    const raw = execFileSync("ffmpeg", ["-v", "error", "-i", j, "-af", `atrim=${from}:${from + seconds},aresample=8000`, "-ac", "1", "-f", "s16le", "-"]);
+    let sum = 0;
+    for (let i = 0; i + 1 < raw.length; i += 2) sum += Math.abs(raw.readInt16LE(i));
+    return sum / (raw.length / 2);
+  };
+  const levels = [loud(0.2, 1.5), loud(2.2, 0.6), loud(3.2, 1.5), loud(5.2, 0.6)];
+  assert.ok(levels[0] > 500 && levels[1] < 50 && levels[2] > 500 && levels[3] > 500, `levels ${levels}`);
+  // The tall clip has black bars at the sides, the small one too (4:3 in 16:9), and its picture fills the height.
+  const gray = (t, x, y) => execFileSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", j, "-frames:v", "1", "-vf", `crop=16:16:${x}:${y},scale=1:1,format=gray`, "-f", "rawvideo", "-"])[0];
+  for (const [t, inside, outside] of [[1, 640, 200], [4, 200, 80]]) {
+    assert.ok(gray(t, outside, 352) < 8, `bar at ${t} s is not black: ${gray(t, outside, 352)}`);
+    assert.ok([0, 176, 352, 528, 704].some((y) => gray(t, inside, y) > 30), `no picture at ${t} s`);
+  }
+  assert.ok([100, 300, 640, 900, 1160].some((x) => gray(2.5, x, 352) > 30));
+  grab("joined-below.mp4", 1, "look-joined-tall.png"); grab("joined-below.mp4", 4, "look-joined-small.png");
+
+  // Sound that can't be kept is said, not silently lost.
+  const dropped = await run(`const said = [], out = [];
+    const bad = new Map([["a", await load("ac3")], ["b", await load("phone")]]);
+    await save(await X.exportVideo(bad, [{ sourceId: "a", start: 0, end: 1 }, { sourceId: "b", start: 0, end: 1 }], { onSoundDropped: (m) => said.push(m) }), "part-silent.mp4");
+    out.push(said.splice(0));
+    await save(await X.exportVideo(await load("ac3"), [{ sourceId: "any", start: 0, end: 1 }], { onSoundDropped: (m) => said.push(m) }), "all-silent.mp4");
+    out.push(said.splice(0));
+    const real = AudioEncoder.isConfigSupported;
+    AudioEncoder.isConfigSupported = async () => ({ supported: false });
+    try { await save(await X.exportVideo(await load("stereo"), [{ start: 0, end: 1 }], { onSoundDropped: (m) => said.push(m) }), "no-encoder.mp4"); }
+    finally { AudioEncoder.isConfigSupported = real; }
+    out.push(said.splice(0));
+    await X.exportVideo(await load("land"), [{ start: 0, end: 1 }], { onSoundDropped: (m) => said.push(m) });
+    out.push(said.splice(0));
+    return out;`);
+  assert.equal(dropped[0].length, 1); assert.match(dropped[0][0], /that part is silent/);
+  assert.equal(dropped[1].length, 1); assert.match(dropped[1][0], /video is silent/);
+  assert.equal(dropped[2].length, 1); assert.match(dropped[2][0], /video is silent/);
+  assert.deepEqual(dropped[3], []);
+  assert.ok(info(join(work, "part-silent.mp4")).audio);
+  assert.ok(!info(join(work, "all-silent.mp4")).audio && !info(join(work, "no-encoder.mp4")).audio);
+
+  const missing = await run(`try { await X.exportVideo(new Map([["a", await load("land")]]), [{ sourceId: "gone", start: 0, end: 1 }], {}); return "no error"; } catch (e) { return e.message; }`);
+  assert.match(missing, /clip 1 comes from is missing/);
+
   // Errors and cancelling.
   const expectError = (code) => run(`try { ${code}; return "no error"; } catch (e) { return e.name + ": " + e.message; }`);
   const errors = {
@@ -153,7 +219,7 @@ try {
     pastEnd: await expectError(`await X.exportVideo(await load("rotated"), [{ start: 8, end: 12 }], {})`),
     backwards: await expectError(`await X.exportVideo(await load("rotated"), [{ start: 3, end: 2 }], {})`),
     notVideo: await expectError(`await X.exportVideo(new Blob(["hello"]), [{ start: 0, end: 1 }], {})`),
-    noH264: await expectError(`const Real = window.VideoEncoder; window.VideoEncoder = class { static isConfigSupported = async () => ({ supported: false }); constructor() { throw new Error("no"); } }; try { await X.exportVideo(await load("land"), [{ start: 0, end: 1 }], {}); } finally { window.VideoEncoder = Real; }`),
+    noH264: await expectError(`const Real = window.VideoEncoder; window.VideoEncoder = class { static isConfigSupported = async () => ({ supported: false }); constructor() { throw new Error("no"); } }; try { await X.exportVideo(await load("unseen"), [{ start: 0, end: 1 }], {}); } finally { window.VideoEncoder = Real; }`),
     noWebCodecs: await expectError(`const Real = window.VideoEncoder; delete window.VideoEncoder; try { await X.exportVideo(await load("land"), [{ start: 0, end: 1 }], {}); } finally { window.VideoEncoder = Real; }`),
     cancel: await expectError(`const a = new AbortController(); await X.exportVideo(await load("footage"), [{ start: 0, end: 30 }], { signal: a.signal, onProgress: (p) => { if (p > 0.1) a.abort(); } })`),
   };

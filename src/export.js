@@ -1,4 +1,4 @@
-// Cuts and joins clips of a video in the browser and saves an H.264 MP4, with captions if wanted.
+// Cuts and joins clips of one or more videos in the browser and saves an H.264 MP4, with captions if wanted.
 // Every output frame is decoded and re-encoded (nothing snaps to a keyframe), so a cut is exact to one frame.
 import { Input, Output, BlobSource, BufferTarget, Mp4OutputFormat, CanvasSink, CanvasSource, AudioBufferSink, AudioBufferSource, ALL_FORMATS, QUALITY_HIGH, canEncodeVideo, canEncodeAudio } from "./vendor/mediabunny.mjs";
 
@@ -62,26 +62,61 @@ function drawCaption(ctx, text, w, h, barTop, mode) {
 // The caption bar under the picture is as tall as two lines of type, and fixed so every frame has the same size.
 const barHeight = (w) => even(w * 0.05 * 1.25 * 2 + w * 0.05 * 0.7 + w * 0.02);
 
-export async function exportVideo(file, clips, { captions = "burned", onProgress, signal } = {}) {
+// The sound of every source is brought to one rate, so takes from different recordings can be joined.
+const RATE = 48000;
+
+async function open(file) {
+  const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  try {
+    const track = await input.getPrimaryVideoTrack();
+    if (!track) throw new Error("This file has no video track.");
+    if (!(await track.canDecode())) throw new Error("This browser can't decode this video's format, so it can't be edited here.");
+    const sound = await input.getPrimaryAudioTrack();
+    return {
+      input, track, sound,
+      audible: Boolean(sound) && (await sound.canDecode()),
+      first: await track.getFirstTimestamp(),
+      duration: await track.computeDuration(),
+    };
+  } catch (e) {
+    input.dispose();
+    throw e;
+  }
+}
+
+/**
+ * `files` is one File, or a Map of sourceId to File. The picture takes the size and frame rate of the first;
+ * other shapes get black bars. onSoundDropped(message) is called when a source has sound the result won't have.
+ */
+export async function exportVideo(files, clips, { captions = "burned", onProgress, onSoundDropped, signal } = {}) {
   if (!Array.isArray(clips) || clips.length === 0) throw new Error("There are no clips to export. Add at least one clip.");
   if (!["burned", "below", "none"].includes(captions)) throw new Error(`captions must be "burned", "below" or "none", not "${captions}".`);
   if (typeof VideoEncoder === "undefined") throw new Error("This browser can't export video: it has no WebCodecs VideoEncoder. Use a current Chrome, Edge or Safari.");
   signal?.throwIfAborted();
 
-  const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  const map = files instanceof Map ? files : null;
+  const fileOf = (clip, i) => {
+    const file = map ? map.get(clip.sourceId) : files;
+    if (!file) throw new Error(`The video that clip ${i + 1} comes from is missing. Add it again.`);
+    return file;
+  };
+  const opened = new Map();
   let output;
   try {
-    const track = await input.getPrimaryVideoTrack();
-    if (!track) throw new Error("This file has no video track.");
-    if (!(await track.canDecode())) throw new Error("This browser can't decode this video's format, so it can't be edited here.");
-    const duration = await track.computeDuration();
-    const fps = (await track.computePacketStats(300)).averagePacketRate || 30;
-    clips.forEach((c, i) => {
+    for (const file of [map ? map.values().next().value : files, ...clips.map(fileOf)]) {
+      if (file && !opened.has(file)) opened.set(file, await open(file));
+    }
+    const sources = [...opened.values()], first = sources[0];
+    // A webcam file's average rate can be very low, a phone's slow motion very high.
+    const fps = Math.min(60, Math.max(24, (await first.track.computePacketStats(300)).averagePacketRate || 30));
+    const parts = clips.map((c, i) => {
+      const source = opened.get(fileOf(c, i));
       if (!(c.start >= 0) || !(c.end > c.start)) throw new RangeError(`Clip ${i + 1} is not valid: it must start at 0 or later and end after it starts.`);
-      if (c.end > duration + 0.5 / fps) throw new RangeError(`Clip ${i + 1} ends at ${c.end.toFixed(2)} s, but the video is only ${duration.toFixed(2)} s long.`);
+      if (c.end > source.duration + 0.5 / fps) throw new RangeError(`Clip ${i + 1} ends at ${c.end.toFixed(2)} s, but the video is only ${source.duration.toFixed(2)} s long.`);
+      return { clip: c, source, frames: Math.max(1, Math.round((c.end - c.start) * fps)) };
     });
 
-    const width = even(await track.getDisplayWidth()), picH = even(await track.getDisplayHeight());
+    const width = even(await first.track.getDisplayWidth()), picH = even(await first.track.getDisplayHeight());
     const withBar = captions === "below" && clips.some((c) => c.caption?.trim());
     const bar = withBar ? barHeight(width) : 0, height = picH + bar;
     if (!(await canEncodeVideo("avc", { width, height }))) {
@@ -93,35 +128,39 @@ export async function exportVideo(file, clips, { captions = "burned", onProgress
     const video = new CanvasSource(canvas, { codec: "avc", bitrate: QUALITY_HIGH });
     output.addVideoTrack(video, { frameRate: fps });
 
-    // Sound is kept when there is some and the browser can decode and encode it; otherwise the export is silent.
-    const audioTrack = await input.getPrimaryAudioTrack();
-    const keepAudio = audioTrack && (await audioTrack.canDecode()) && (await canEncodeAudio("aac"));
+    // Sound is kept when there is some and the browser can decode and encode it.
+    const used = [...new Set(parts.map((p) => p.source))];
+    const audible = used.filter((s) => s.audible);
+    const channels = audible.length ? Math.min(2, Math.max(...(await Promise.all(audible.map((s) => s.sound.getNumberOfChannels()))))) : 0;
+    const keepAudio = channels > 0 && (await canEncodeAudio("aac", { numberOfChannels: channels, sampleRate: RATE, bitrate: 128000 }));
+    if (used.some((s) => s.sound && !(keepAudio && s.audible))) {
+      onSoundDropped?.(keepAudio ? "This browser can't read the sound of one of the videos, so that part is silent." : "This browser can't keep the sound, so the exported video is silent.");
+    }
     const audio = keepAudio ? new AudioBufferSource({ codec: "aac", bitrate: 128000 }) : null;
     if (audio) output.addAudioTrack(audio);
     await output.start();
 
-    const sink = new CanvasSink(track, { width, height: picH, fit: "fill", poolSize: 3 });
-    const audioSink = keepAudio ? new AudioBufferSink(audioTrack) : null;
-    const counts = clips.map((c) => Math.max(1, Math.round((c.end - c.start) * fps)));
-    const total = counts.reduce((a, b) => a + b, 0);
+    for (const source of used) {
+      source.pictures = new CanvasSink(source.track, { width, height: picH, fit: "contain", poolSize: 3 });
+      if (keepAudio && source.audible) source.samples = new AudioBufferSink(source.sound);
+    }
+    const total = parts.reduce((sum, p) => sum + p.frames, 0);
     let done = 0;
 
-    for (const [ci, clip] of clips.entries()) {
-      const n = counts[ci];
-      const first = done;
+    for (const { clip, source, frames } of parts) {
+      const from = done;
       // Half a frame in, so rounding in the times can't pick the frame before.
-      const times = Array.from({ length: n }, (_, i) => clip.start + (i + 0.5) / fps);
-      let i = 0;
-      for await (const frame of sink.canvasesAtTimestamps(times)) {
+      const times = Array.from({ length: frames }, (_, i) => Math.max(source.first, clip.start + (i + 0.5) / fps));
+      for await (const frame of source.pictures.canvasesAtTimestamps(times)) {
         signal?.throwIfAborted();
         ctx.fillStyle = "#000"; ctx.fillRect(0, 0, width, height);
         if (frame) ctx.drawImage(frame.canvas, 0, 0);
         if (clip.caption?.trim() && captions !== "none") drawCaption(ctx, clip.caption.trim(), width, height, captions === "below" ? picH : picH * 0.92, captions);
-        await video.add((first + i) / fps, 1 / fps);
-        i++; done++;
+        await video.add(done / fps, 1 / fps);
+        done++;
         onProgress?.(done / total);
       }
-      if (audio) await audio.add(await clipAudio(audioSink, audioTrack, clip.start, n / fps));
+      if (audio) await audio.add(await clipAudio(source, clip.start, (done - from) / fps, channels));
     }
 
     signal?.throwIfAborted();
@@ -131,20 +170,30 @@ export async function exportVideo(file, clips, { captions = "burned", onProgress
     if (output && output.state !== "finalized" && output.state !== "canceled") await output.cancel().catch(() => {});
     throw e;
   } finally {
-    input.dispose?.();
+    for (const { input } of opened.values()) input.dispose();
   }
 }
 
 // One AudioBuffer of exactly `seconds`, with the source sound from `start` laid in and silence where there is none.
-async function clipAudio(sink, track, start, seconds) {
+async function clipAudio({ samples }, start, seconds, channels) {
+  const silence = () => new AudioBuffer({ length: Math.round(seconds * RATE), numberOfChannels: channels, sampleRate: RATE });
   let out;
-  for await (const { buffer, timestamp } of sink.buffers(start, start + seconds)) {
-    out ??= new AudioBuffer({ length: Math.round(seconds * buffer.sampleRate), numberOfChannels: buffer.numberOfChannels, sampleRate: buffer.sampleRate });
-    const at = Math.round((timestamp - start) * buffer.sampleRate);
-    for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
-      const from = Math.max(0, -at), data = buffer.getChannelData(ch).subarray(from, from + out.length - Math.max(at, 0));
-      if (data.length > 0) out.getChannelData(ch).set(data, Math.max(at, 0));
+  if (samples) {
+    for await (const { buffer, timestamp } of samples.buffers(start, start + seconds)) {
+      out ??= new AudioBuffer({ length: Math.round(seconds * buffer.sampleRate), numberOfChannels: buffer.numberOfChannels, sampleRate: buffer.sampleRate });
+      const at = Math.round((timestamp - start) * buffer.sampleRate);
+      for (let ch = 0; ch < out.numberOfChannels; ch++) {
+        const skip = Math.max(0, -at), data = buffer.getChannelData(ch).subarray(skip, skip + out.length - Math.max(at, 0));
+        if (data.length > 0) out.getChannelData(ch).set(data, Math.max(at, 0));
+      }
     }
   }
-  return out ?? new AudioBuffer({ length: Math.round(seconds * track.sampleRate), numberOfChannels: track.numberOfChannels, sampleRate: track.sampleRate });
+  if (!out) return silence();
+  if (out.sampleRate === RATE && out.numberOfChannels === channels) return out;
+  const mix = new OfflineAudioContext(channels, silence().length, RATE);
+  const play = mix.createBufferSource();
+  play.buffer = out;
+  play.connect(mix.destination);
+  play.start();
+  return mix.startRendering();
 }
