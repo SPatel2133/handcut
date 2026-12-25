@@ -66,7 +66,8 @@ export function createPage({ urlOf, on }) {
     text.addEventListener("input", () => {
       mirror.textContent = text.value || "\u200b";
       clearTimeout(waiting);
-      waiting = setTimeout(commit, 600);
+      // A guess becomes a caption only when the author leaves the field with a change in it, never by a stray key.
+      if (project.lines.find((l) => l.id === lineId)?.accepted) waiting = setTimeout(commit, 600);
     });
     text.addEventListener("change", () => commit("Caption saved"));
     text.addEventListener("keydown", (e) => {

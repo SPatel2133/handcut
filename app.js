@@ -71,6 +71,7 @@ const tabs = new BroadcastChannel("handcut");
 let behind = false;
 function fallBehind() {
   behind = true;
+  showSaved("Not saved: changed in another tab", true);
   $("problem").replaceChildren("This video was changed in another tab. Nothing you do here is saved. ",
     h("button", { type: "button", class: "plain", onclick: () => location.reload() }, "Reload to go on"));
 }
@@ -255,6 +256,8 @@ async function open(next, fresh) {
       }
     }
   }
+  // There is no video of your own: show the first sample as it was saved, not a fresh one over it.
+  if (!project && !trouble && next === "mine") return open(samples[0].slot);
   const sample = samples.find((s) => s.slot === next);
   const first = !project && !trouble;
   if (!project) project = await sampleProject(sample ?? samples[0]);

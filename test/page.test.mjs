@@ -336,6 +336,21 @@ test("words typed are kept when the row moves or the page reloads", async () => 
   assert.equal((await captions())[2], "Typed, then left.");
 });
 
+test("a stray key does not turn the machine's guess into a caption", async () => {
+  await startAgain();
+  await run(`document.querySelector("#left-out .put-back, #left-out button.plain").click();`);
+  await sleep(300);
+  assert.equal(await run(`return document.querySelectorAll(".say.unchecked").length`), 1);
+  await run(`const t = document.querySelector(".say.unchecked .text"); t.focus(); t.setSelectionRange(t.value.length, t.value.length);`);
+  await page.send("Input.insertText", { text: "x" });
+  await sleep(900);
+  await press("Backspace", 8);
+  await sleep(900);
+  await run(`document.activeElement.blur();`);
+  await sleep(300);
+  assert.equal(await run(`return document.querySelectorAll(".say.unchecked").length`), 1);
+});
+
 test("watching a take does not change the video", async () => {
   await startAgain();
   const before = await tally();
