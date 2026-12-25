@@ -5,10 +5,8 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { browser } from "./chrome.mjs";
 
-const footage = fileURLToPath(new URL("../sample/footage.mp4", import.meta.url));
 const downloads = mkdtempSync(join(tmpdir(), "handcut-page-"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let page;
@@ -36,7 +34,11 @@ const open = async () => {
   await wait(`document.documentElement.dataset.ready === "1"`);
 };
 
+// A short moving picture: enough to be read, and quick to work with.
+const clipFile = join(downloads, "short.mp4");
+
 before(async () => {
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=320x240:rate=30:duration=3", "-pix_fmt", "yuv420p", clipFile]);
   page = await browser(["--window-size=1440,900"]);
   await page.send("Page.enable");
   await page.send("Page.addScriptToEvaluateOnNewDocument", { source: `window.failures = []; addEventListener("error", (e) => failures.push(e.message)); addEventListener("unhandledrejection", (e) => failures.push(String(e.reason)));` });
@@ -63,7 +65,8 @@ test("the cut plays through every line to the end", async () => {
     const player = document.querySelector(".player");
     new MutationObserver(() => { if (seen.at(-1) !== player.dataset.index) seen.push(player.dataset.index); }).observe(player, { attributes: true });
     const speed = player.querySelector("select");
-    speed.value = "1.5";
+    speed.append(new Option("4×", "4"));
+    speed.value = "4";
     speed.dispatchEvent(new Event("change"));
     player.querySelector(".play").click();`);
   await wait(`document.querySelector(".player").dataset.ended`, 60_000);
@@ -184,7 +187,7 @@ async function choose(selector, path) {
 
 test("a line can be signed again", async () => {
   await click(`.row:nth-child(2) [aria-label="Sign line 2 again"]`);
-  await choose("#footage-file", footage);
+  await choose("#footage-file", clipFile);
   await wait(`!document.querySelector("dialog")`, 120_000);
   assert.equal(await run(`return document.querySelectorAll(".bar").length`), 2);
   await click("#undo");
@@ -194,7 +197,7 @@ test("a new video replaces the project, and the sample can be brought back", asy
   await click("#new");
   await wait(`document.querySelector("#new-script")`);
   await run(`document.querySelector("#new-script").value = "Hello.\\nGoodbye."`);
-  await choose("#footage-file", footage);
+  await choose("#footage-file", clipFile);
   await wait(`!document.querySelector("dialog")`, 120_000);
   assert.deepEqual(await captions(), ["Hello.", "Goodbye."]);
   assert.equal(await run(`return document.querySelector(".badge").hidden`), true);
@@ -234,6 +237,49 @@ test("the raw footage and the cut can each be played", async () => {
   await wait(`document.querySelector(".player").dataset.index === "raw" && document.querySelector(".player").dataset.playing === "true"`);
   await click(".cut-button");
   await wait(`document.querySelector(".player").dataset.index !== "raw"`);
+});
+
+const typeInto = async (selector, text) => {
+  await run(`const t = document.querySelector(${JSON.stringify(selector)}); t.focus(); t.select();`);
+  await page.send("Input.insertText", { text });
+  await press("Enter", 13);
+};
+const saved = () => wait(`document.getElementById("saved").textContent === "Saved in this browser"`);
+const startAgain = async () => {
+  await click("#reset");
+  await click("dialog .primary");
+  await wait(`document.documentElement.dataset.ready === "1" && !document.querySelector("dialog") && document.querySelectorAll(".row").length === 8`);
+  await saved();
+};
+const newVideo = async () => {
+  await click("#new");
+  await wait(`document.querySelector("#new-script")`);
+  await run(`document.querySelector("#new-script").value = "Hello."`);
+  await choose("#footage-file", clipFile);
+  await wait(`!document.querySelector("dialog") && document.documentElement.dataset.ready === "1" && document.querySelectorAll(".row").length === 1`);
+  await saved();
+};
+const openSample = async (name) => {
+  await click("#samples");
+  await wait(`document.querySelector("dialog .sample")`);
+  await run(`[...document.querySelectorAll("dialog .sample")].find((b) => b.querySelector("strong").textContent === ${JSON.stringify(name)}).click()`);
+  await wait(`!document.querySelector("dialog") && document.documentElement.dataset.ready === "1" && document.getElementById("name").value === ${JSON.stringify(name)}`);
+};
+
+test("a new video never takes away footage that a sample still needs", async () => {
+  await startAgain();
+  await typeInto(".row .text", "Kept through New.");
+  await click(`.row:nth-child(1) [aria-label="Sign line 1 again"]`);
+  await choose("#footage-file", clipFile);
+  await wait(`!document.querySelector("dialog")`);
+  await saved();
+  await newVideo();
+  // A reload, so that nothing is still held in memory.
+  await open();
+  await openSample("My grandmother's bread");
+  assert.equal(await run(`return document.getElementById("problem").textContent`), "");
+  assert.equal((await captions())[0], "Kept through New.");
+  assert.equal(await run(`return document.querySelectorAll(".bar").length`), 2);
 });
 
 test("it fits a phone, controls are large enough, and nothing broke", async () => {

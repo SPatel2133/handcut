@@ -230,8 +230,15 @@ async function open(next, fresh) {
 // A new video of your own takes the place of the last one.
 async function replaceMine(project) {
   await writing;
+  // Only the old video's own footage goes: a sample may hold a take that was signed again.
+  let old = [];
+  try {
+    old = load(await store.get("project:mine")).sources;
+  } catch {
+    // Nothing saved, or nothing readable: then nothing is removed.
+  }
   for (const key of ["project:mine", "mine-name"]) await store.remove(key);
-  for (const id of [...stored]) {
+  for (const { id } of old) {
     if (!id.startsWith("sample") && !project.sources.some((s) => s.id === id)) {
       await store.remove(`footage:${id}`);
       stored.delete(id);
