@@ -1,0 +1,114 @@
+{
+ "text": "Hello, today I'll teach you how to use the washing machine. First, put your clothes in. Start by putting your whites, darks, and colors in separate piles. Check every pocket, since even one tissue can ruin the whole wash. Open the door and put it in. Open the door and put the clothes in, but don't pack them in too tightly. Pour the soap into the little tray at the top. Thanks. Maybe I should start again with this part. Too much soap makes too many bubbles, which is wasteful. Don't use too much soap, because it makes too many bubbles. Turn the dial to 40. For normal clothing, set it to 40 degrees. Close the door and press the button. It takes about an hour, so go and relax. Put the soap in a small bowl at the top. When it's finished, take out the wet clothes and hang them up. When did he stop taking?",
+ "confidence": 0.9737089237028236,
+ "segments": [
+  {
+   "end": 4.467,
+   "id": "seg_6e11936e5f6d4754bba8defde78a57a9",
+   "start": 0.633,
+   "text": "Hello, today I'll teach you how to use the washing machine."
+  },
+  {
+   "end": 11.133,
+   "id": "seg_6889e68e538244dd9da56285501fd490",
+   "start": 8.767,
+   "text": "First, put your clothes in."
+  },
+  {
+   "end": 16.8,
+   "id": "seg_27f80872bf034a2bbdf8ae9296f6d327",
+   "start": 12.567,
+   "text": "Start by putting your whites, darks, and colors in separate piles."
+  },
+  {
+   "end": 24.133,
+   "id": "seg_2ebcce910f3c449aba209567b75135b3",
+   "start": 19.633,
+   "text": "Check every pocket, since even one tissue can ruin the whole wash."
+  },
+  {
+   "end": 29.333,
+   "id": "seg_fbab0becb5714b02becdfcd33cd711e8",
+   "start": 27.233,
+   "text": "Open the door and put it in."
+  },
+  {
+   "end": 36.233,
+   "id": "seg_ae16b2e05516449cafb54800919400d0",
+   "start": 31.733,
+   "text": "Open the door and put the clothes in, but don't pack them in too tightly."
+  },
+  {
+   "end": 43.333,
+   "id": "seg_cce0985de7164551b5a232ae89449009",
+   "start": 40.167,
+   "text": "Pour the soap into the little tray at the top."
+  },
+  {
+   "end": 47.067,
+   "id": "seg_a61d6d57ec5f46e58e9e11a4c82adb43",
+   "start": 46.433,
+   "text": "Thanks."
+  },
+  {
+   "end": 49.467,
+   "id": "seg_de7243385bac4449b943640b005399d5",
+   "start": 47.233,
+   "text": "Maybe I should start again with this part."
+  },
+  {
+   "end": 58.1,
+   "id": "seg_63b688e2235246cda11ef83fe51d08ce",
+   "start": 53.867,
+   "text": "Too much soap makes too many bubbles, which is wasteful."
+  },
+  {
+   "end": 65.733,
+   "id": "seg_77d471ed336943fcb55f230d11d9e8a0",
+   "start": 61.367,
+   "text": "Don't use too much soap, because it makes too many bubbles."
+  },
+  {
+   "end": 70.833,
+   "id": "seg_7a350f1310834a9ab0540da103c99e54",
+   "start": 69,
+   "text": "Turn the dial to 40."
+  },
+  {
+   "end": 75.5,
+   "id": "seg_31de76e8e8964fdea077e8701e692310",
+   "start": 73.267,
+   "text": "For normal clothing, set it to 40 degrees."
+  },
+  {
+   "end": 81.933,
+   "id": "seg_9f5b425cfb6f4acfa9decd210ed2594f",
+   "start": 79.3,
+   "text": "Close the door and press the button."
+  },
+  {
+   "end": 87.633,
+   "id": "seg_8b1e5a19103c4faa87612f530557878d",
+   "start": 84.333,
+   "text": "It takes about an hour, so go and relax."
+  },
+  {
+   "end": 93.467,
+   "id": "seg_138836c266cd421cbf81833b5debbfd7",
+   "start": 90.567,
+   "text": "Put the soap in a small bowl at the top."
+  },
+  {
+   "end": 102,
+   "id": "seg_18501b573ed640569a3cfabb7e8865d1",
+   "start": 97.767,
+   "text": "When it's finished, take out the wet clothes and hang them up."
+  },
+  {
+   "end": 107.433,
+   "id": "seg_77e56fc8b5c84441b23b5287786ed316",
+   "start": 105.867,
+   "text": "When did he stop taking?"
+  }
+ ]
+}

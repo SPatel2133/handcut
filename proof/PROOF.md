@@ -24,3 +24,31 @@ Run once. Also reported, without a bar: cutting at the reader's own times, and t
 
 **What it can't show.** Avatars drop their hands fully between lines and sign clearly. People don't always. A pass means the
 method works on clean footage, not that it works for every signer. Nobody deaf has tried it.
+
+
+---
+
+# Result: passed. Dec 25, 2026, scored with the frozen version (commit 4e35b3d)
+
+| Bar, set before | Needed | Got |
+|---|---|---|
+| 1. The right take is kept | 85% | **52 of 52** (100%) |
+| 2. Better than an editor that only sees pauses | +25 points | **+44 points** (it gets 29 of 52) |
+| 3. Cuts with the hands down | 90% | **101 of 101** |
+| 4. Lines that end up with an unfinished take or side talk | 5 at most | **0** |
+
+Without a bar: cutting at the reader's own times instead would put only 38 of 103 cuts where the hands are down. With grain and sway added to the
+picture: 52 of 52 lines, 99 of 99 cuts.
+
+**The reading was often wrong, and it did not matter.** "Thank you for your story about your cousin before he was deaf" was still the
+closest thing to its own line of the script. "We all went to the concert" was the coast. A phone number and several names came out wrong.
+
+## How far to trust this
+- **Avatars, not people.** The signer and the reader come from the same company, so the reader may find this signer easy. Hands drop
+  fully between takes. Expect less with people. On seven public videos of real signers, checked by eye and without sending them anywhere,
+  only 66% of the rests were found. The app therefore no longer needs rests (`src/cuts.js`), but that has not been tested on people either.
+- **Two signers, not four.** `v2-subject-1` is a newer version of `default-male`, and `v2-subject-2` of `default-female`. We found that
+  in Sign-Speak's documentation after writing the plan above.
+- **Two recordings came late.** Their files were 363 and 501 MB and the download stalled, so three were scored first. Nothing was changed in
+  between: all five numbers here come from the frozen commit.
+- 86 takes, all written by one AI session. Nobody deaf has tried it.

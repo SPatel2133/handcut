@@ -1,0 +1,212 @@
+{
+ "id": "slggen_c78b1381b56c4aff81ba18351632ec99",
+ "asked": [
+  {
+   "end": 2.5,
+   "id": "seg_1f54ddc65a1e4ea28613ada42629b7ac",
+   "start": 0.5,
+   "text": "Good morning class, today"
+  },
+  {
+   "end": 10,
+   "id": "seg_8fe98c892a30405f87cc2f7ecbfb589e",
+   "start": 4,
+   "text": "Hi class, this morning I will tell you about this week's homework."
+  },
+  {
+   "end": 13.8,
+   "id": "seg_6881f8a026b343ef81d5120942d332dc",
+   "start": 11.3,
+   "text": "Your homework is to write"
+  },
+  {
+   "end": 21.6,
+   "id": "seg_70ba6b2966094357b3dc6b153050a1b3",
+   "start": 15.6,
+   "text": "You need to write a short story about your family for homework."
+  },
+  {
+   "end": 28.3,
+   "id": "seg_c29c1a47cc7646ae9e913a7963c1c396",
+   "start": 22.8,
+   "text": "Your story needs a clear title and at least one page."
+  },
+  {
+   "end": 34.7,
+   "id": "seg_5ade0c4831674cf48cffe931bbd34aa0",
+   "start": 29.7,
+   "text": "Write about three family members, and tell what they do."
+  },
+  {
+   "end": 37.8,
+   "id": "seg_3a67c78429344115868d7df2f250ee6d",
+   "start": 35.8,
+   "text": "Please use a pen"
+  },
+  {
+   "end": 45.9,
+   "id": "seg_ceab1cf2de9a42ecb7030e3259791c0f",
+   "start": 39.4,
+   "text": "Use a pen and not a pencil, and write on clean paper, please."
+  },
+  {
+   "end": 50.7,
+   "id": "seg_85494eae17174348a05d9b74ea4e1445",
+   "start": 47.2,
+   "text": "Um, can someone close the door? Thanks."
+  },
+  {
+   "end": 57.7,
+   "id": "seg_3e7f86eec2be4d8885babed6ad4f729c",
+   "start": 52.7,
+   "text": "Hand in your story on Friday before the lunch bell."
+  },
+  {
+   "end": 63.7,
+   "id": "seg_c93b4c5549204179855a618d6aba89b9",
+   "start": 58.7,
+   "text": "You lose five points if you hand it in late."
+  },
+  {
+   "end": 68.9,
+   "id": "seg_b1f71fd82fda4459a6861ed82afbc97b",
+   "start": 64.9,
+   "text": "If it is late, you lose five points."
+  },
+  {
+   "end": 72.3,
+   "id": "seg_d16c40a4a65945f38bcb82dcef033a0a",
+   "start": 69.8,
+   "text": "If you have a question"
+  },
+  {
+   "end": 81,
+   "id": "seg_40d9fb3636f44534b8b7bb78d684dfa4",
+   "start": 74,
+   "text": "Ask me after class or send me an email if you have a question."
+  },
+  {
+   "end": 88.4,
+   "id": "seg_9db3f275af8e42a2b674c2107bbe4563",
+   "start": 82.4,
+   "text": "I want your own words, so do not copy from the internet."
+  },
+  {
+   "end": 95.7,
+   "id": "seg_6ce866f134a04d00b24c1e1185f59ffe",
+   "start": 89.7,
+   "text": "Pick three people in your family and write what each one does."
+  },
+  {
+   "end": 103.1,
+   "id": "seg_9faf3fb62306490fae4e4058fc61a620",
+   "start": 97.6,
+   "text": "Do your best, because I cannot wait to read your stories."
+  }
+ ],
+ "given": [
+  {
+   "end": 2.5,
+   "id": "seg_1f54ddc65a1e4ea28613ada42629b7ac",
+   "start": 0.5,
+   "text": "Good morning class, today"
+  },
+  {
+   "end": 10,
+   "id": "seg_8fe98c892a30405f87cc2f7ecbfb589e",
+   "start": 4,
+   "text": "Hi class, this morning I will tell you about this week's homework."
+  },
+  {
+   "end": 13.8,
+   "id": "seg_6881f8a026b343ef81d5120942d332dc",
+   "start": 11.3,
+   "text": "Your homework is to write"
+  },
+  {
+   "end": 21.6,
+   "id": "seg_70ba6b2966094357b3dc6b153050a1b3",
+   "start": 15.6,
+   "text": "You need to write a short story about your family for homework."
+  },
+  {
+   "end": 28.3,
+   "id": "seg_c29c1a47cc7646ae9e913a7963c1c396",
+   "start": 22.8,
+   "text": "Your story needs a clear title and at least one page."
+  },
+  {
+   "end": 34.7,
+   "id": "seg_5ade0c4831674cf48cffe931bbd34aa0",
+   "start": 29.7,
+   "text": "Write about three family members, and tell what they do."
+  },
+  {
+   "end": 37.8,
+   "id": "seg_3a67c78429344115868d7df2f250ee6d",
+   "start": 35.8,
+   "text": "Please use a pen"
+  },
+  {
+   "end": 45.9,
+   "id": "seg_ceab1cf2de9a42ecb7030e3259791c0f",
+   "start": 39.4,
+   "text": "Use a pen and not a pencil, and write on clean paper, please."
+  },
+  {
+   "end": 50.7,
+   "id": "seg_85494eae17174348a05d9b74ea4e1445",
+   "start": 47.2,
+   "text": "Um, can someone close the door? Thanks."
+  },
+  {
+   "end": 57.7,
+   "id": "seg_3e7f86eec2be4d8885babed6ad4f729c",
+   "start": 52.7,
+   "text": "Hand in your story on Friday before the lunch bell."
+  },
+  {
+   "end": 63.7,
+   "id": "seg_c93b4c5549204179855a618d6aba89b9",
+   "start": 58.7,
+   "text": "You lose five points if you hand it in late."
+  },
+  {
+   "end": 68.9,
+   "id": "seg_b1f71fd82fda4459a6861ed82afbc97b",
+   "start": 64.9,
+   "text": "If it is late, you lose five points."
+  },
+  {
+   "end": 72.3,
+   "id": "seg_d16c40a4a65945f38bcb82dcef033a0a",
+   "start": 69.8,
+   "text": "If you have a question"
+  },
+  {
+   "end": 81,
+   "id": "seg_40d9fb3636f44534b8b7bb78d684dfa4",
+   "start": 74,
+   "text": "Ask me after class or send me an email if you have a question."
+  },
+  {
+   "end": 88.4,
+   "id": "seg_9db3f275af8e42a2b674c2107bbe4563",
+   "start": 82.4,
+   "text": "I want your own words, so do not copy from the internet."
+  },
+  {
+   "end": 95.7,
+   "id": "seg_6ce866f134a04d00b24c1e1185f59ffe",
+   "start": 89.7,
+   "text": "Pick three people in your family and write what each one does."
+  },
+  {
+   "end": 103.1,
+   "id": "seg_9faf3fb62306490fae4e4058fc61a620",
+   "start": 97.6,
+   "text": "Do your best, because I cannot wait to read your stories."
+  }
+ ],
+ "seconds": 105.7
+}

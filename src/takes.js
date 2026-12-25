@@ -72,11 +72,74 @@ export function stretches(rests, seconds, segments) {
   return out;
 }
 
+const content = (text) => new Set(words(text).filter((w) => !LITTLE.has(w)));
+
+// The same words twice is a retake or a false start, never the second half of a sentence.
+function repeats(a, b) {
+  const x = content(a), y = content(b), [few, many] = x.size <= y.size ? [x, y] : [y, x];
+  return few.size > 0 && [...few].filter((w) => many.has(w)).length / few.size >= 0.5;
+}
+
+// The reader sometimes splits one take in two. With no rest between them (`joins`), two pieces are one take
+// when together they say clearly more of a line than either does, and neither belongs to another line.
+function rejoin(script, clips, weigh, least) {
+  const out = [];
+  for (const clip of clips) {
+    const last = out.at(-1);
+    if (last && clip.joins && !repeats(last.text, clip.text)) {
+      const text = `${last.text} ${clip.text}`;
+      const whole = script.some((line, i) => {
+        const parts = [last.text, clip.text].map((t) => compare(line, t, weigh));
+        const elsewhere = [last.text, clip.text].some((t, k) => script.some((other, j) => j !== i && compare(other, t, weigh).score >= Math.max(least, parts[k].score + 0.15)));
+        return !elsewhere && compare(line, text, weigh).cover >= Math.max(parts[0].cover, parts[1].cover) + 0.15;
+      });
+      if (whole) {
+        out[out.length - 1] = { ...last, end: clip.end, text, sure: last.sure !== false && clip.sure !== false };
+        continue;
+      }
+    }
+    out.push(clip);
+  }
+  return out;
+}
+
+/** No script: one line per thing that was signed, retakes and false starts folded into the fullest reading. */
+export function guessScript(clips) {
+  const phrases = [];
+  let open = false;
+  for (const clip of clips) {
+    if (!words(clip.text).length) {
+      open = false;
+      continue;
+    }
+    if (open && clip.joins && !repeats(phrases.at(-1), clip.text)) phrases[phrases.length - 1] += ` ${clip.text}`;
+    else phrases.push(clip.text);
+    open = true;
+  }
+  const weigh = weights(phrases), lines = [], size = (text) => new Set(words(text)).size;
+  for (const text of phrases) {
+    let best, most = 0;
+    for (const line of lines) {
+      for (const other of line) {
+        const { cover, score } = compare(other, text, weigh);
+        // A false start: the thing signed just before, shorter, and partly said again now.
+        const restart = line === lines.at(-1) && other === line.at(-1) && size(other) <= size(text) * 0.8 && cover >= 0.2;
+        const like = Math.max(score >= 0.4 ? score : 0, restart ? cover : 0);
+        if (like > most) [best, most] = [line, like];
+      }
+    }
+    if (best) best.push(text);
+    else lines.push([text]);
+  }
+  const worth = (text) => [...new Set(words(text))].reduce((sum, w) => sum + weigh(w), 0);
+  return lines.map((line) => line.reduce((a, b) => (worth(b) >= worth(a) ? b : a)));
+}
+
 /** Marks every stretch with its script line (or none) and picks one take per line. */
 export function arrange(script, clips, { least = 0.3, whole = 0.8 } = {}) {
   const weigh = weights(script);
   let last = -1;
-  const takes = clips.map((clip) => {
+  const takes = rejoin(script, clips, weigh, least).map((clip) => {
     const all = script.map((line, i) => ({ i, ...compare(line, clip.text, weigh) }));
     // A false start fits its line well but covers little of it, so fit counts more than cover.
     // Being near the line signed last settles close calls.
