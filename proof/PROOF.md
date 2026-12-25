@@ -51,4 +51,7 @@ closest thing to its own line of the script. "We all went to the concert" was th
   in Sign-Speak's documentation after writing the plan above.
 - **Two recordings came late.** Their files were 363 and 501 MB and the download stalled, so three were scored first. Nothing was changed in
   between: all five numbers here come from the frozen commit.
+- **Doing it by eye works too.** Afterwards, a separate AI session that was not told the answers looked at still pictures of three of the recordings and
+  picked the right take for 28 of 30 lines, in 279 seconds for 321 seconds of footage. Pauses alone are a weak rival, and a person who signs
+  would do well. What Handcut saves is the going through, the cutting and the captions.
 - 86 takes, all written by one AI session. Nobody deaf has tried it.

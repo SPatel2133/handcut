@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Handcut: edit signed video by its words</title>
+<meta name="description" content="An editor for signed video. Your footage becomes a page you can reorder, trim and caption.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111113'/%3E%3Cpath d='M7 10h7v12H7zM18 10h7v12h-7z' fill='%23ffe45c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to your script</a>
+<header class="top">
+  <p class="brand"><span aria-hidden="true" class="logo"></span>Handcut</p>
+  <input id="name" class="name" aria-label="Video name" autocomplete="off">
+  <button type="button" id="samples" class="plain">Samples</button>
+  <p id="saved" class="saved" role="status"></p>
+  <nav aria-label="Video actions">
+    <button type="button" id="undo" class="square" aria-label="Undo"></button>
+    <button type="button" id="redo" class="square" aria-label="Redo"></button>
+    <button type="button" id="new" class="plain">New</button>
+    <button type="button" id="export" class="primary">Export</button>
+  </nav>
+</header>
+<main id="main">
+  <p id="problem" class="error" role="alert"></p>
+  <p id="loading" class="loading">Opening your video.</p>
+</main>
+<footer class="foot">
+  <p>Handcut finds your takes. It never writes a caption you did not accept.</p>
+  <button type="button" id="reset" class="quiet">Reset to the sample</button>
+</footer>
+<p id="live" class="visually-hidden" aria-live="polite"></p>
+<noscript><p class="error">Handcut needs JavaScript.</p></noscript>
+</body>
+</html>
