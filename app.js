@@ -59,13 +59,24 @@ async function setAside(where) {
   unread = null;
 }
 
+// Two tabs on one video would undo each other's work, so the one that falls behind stops.
+const tabs = new BroadcastChannel("handcut");
+let behind = false;
+function fallBehind() {
+  behind = true;
+  $("problem").replaceChildren("This video was changed in another tab. Nothing you do here is saved. ",
+    h("button", { type: "button", class: "plain", onclick: () => location.reload() }, "Reload to go on"));
+}
+tabs.onmessage = ({ data }) => { if (data === slot || data === "all") fallBehind(); };
+
 let writing = Promise.resolve();
 const stored = new Set();
-function keep() {
+function keep({ tell = true } = {}) {
   const project = now();
   const where = slot;
   $("saved").textContent = "Saving";
   writing = writing.then(async () => {
+    if (behind) return;
     await setAside(where);
     for (const source of project.sources) {
       if (stored.has(source.id)) continue;
@@ -75,6 +86,7 @@ function keep() {
     await store.set(`project:${where}`, save(project));
     await store.set("last", where);
     if (where === "mine") await store.set("mine-name", project.name);
+    if (tell) tabs.postMessage(where);
     $("saved").textContent = "Saved in this browser";
   }).catch(() => { $("saved").textContent = "Not saved: this browser refused to store it"; });
   return writing;
@@ -186,6 +198,7 @@ function render() {
 }
 
 function apply(action, said) {
+  if (behind) return fallBehind();
   $("problem").textContent = "";
   try {
     history.do(action);
@@ -199,6 +212,7 @@ function apply(action, said) {
 }
 
 function step(way, said) {
+  if (behind) return fallBehind();
   if (way === "undo" ? !history.canUndo() : !history.canRedo()) return;
   history[way]();
   render();
@@ -214,6 +228,7 @@ async function open(next, fresh) {
   let project = fresh ?? null;
   let trouble = "";
   unread = null;
+  behind = false;
   $("problem").textContent = "";
   if (!project) {
     try {
@@ -239,8 +254,13 @@ async function open(next, fresh) {
   $("problem").textContent = trouble;
   document.documentElement.dataset.ready = "1";
   if (first) strip.intro();
-  // Nothing is written over a save that could not be read, until something is changed.
-  if (!trouble) keep();
+  // Nothing is written over a save that could not be read, until something is changed. A save
+  // just read is not written back either: that would count as a change in every other tab.
+  if (first || fresh) keep({ tell: Boolean(fresh) });
+  else if (!trouble) {
+    $("saved").textContent = "Saved in this browser";
+    store.set("last", slot).catch(() => {});
+  }
   const address = new URL(location.href);
   if (slot === "sample" || slot === "mine") address.searchParams.delete("sample");
   else address.searchParams.set("sample", slot);
@@ -277,6 +297,7 @@ async function choice() {
 async function reset() {
   await writing;
   await store.wipe();
+  tabs.postMessage("all");
   stored.clear();
   for (const url of urls.values()) URL.revokeObjectURL(url);
   urls.clear();

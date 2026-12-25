@@ -306,6 +306,21 @@ test("a save that cannot be opened is kept, not written over", async () => {
   assert.equal(await inStore(`return store.get("broken:sample")`), "{damaged");
 });
 
+test("a second tab cannot undo the first one's work", async () => {
+  await startAgain();
+  // A second window on the same page, which scripts of this one may look into.
+  await page.send("Runtime.evaluate", { expression: "window.other = window.open(location.href)", userGesture: true });
+  await wait(`other.document.documentElement?.dataset.ready === "1"`);
+  await typeInto(".row .text", "Changed in the first tab.");
+  await wait(`/another tab/.test(other.document.getElementById("problem").textContent)`, 10_000);
+  await run(`other.document.querySelectorAll(".row")[1].querySelector('[aria-label="Remove line 2"]').click();`);
+  await sleep(500);
+  await run(`other.close()`);
+  await open();
+  assert.equal((await captions()).length, 8);
+  assert.equal((await captions())[0], "Changed in the first tab.");
+});
+
 test("it fits a phone, controls are large enough, and nothing broke", async () => {
   await page.send("Emulation.setDeviceMetricsOverride", { width: 360, height: 740, deviceScaleFactor: 1, mobile: true });
   await sleep(500);

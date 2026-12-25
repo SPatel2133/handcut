@@ -82,7 +82,8 @@ main {
   max-width: 1520px; margin: 0 auto; padding: 0 40px;
 }
 #problem, .loading { grid-column: 1 / -1; }
-#problem:not(:empty) { margin-top: 16px; }
+#problem:not(:empty) { position: sticky; top: 0; z-index: 20; padding: 12px 0; background: var(--bg); }
+#problem button { margin-left: 8px; }
 .loading { padding: 80px 0; font-size: 1.25rem; color: var(--soft); }
 .error { font-weight: 650; }
 .intro { grid-area: intro; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
