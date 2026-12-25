@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { arrange, guessScript } from "../src/takes.js";
+import { near } from "./table.mjs";
 
 const clips = (...texts) => texts.map((text, i) => ({ start: i * 3, end: i * 3 + 2, text, sure: true }));
 const on = (list, ...at) => list.map((c, i) => (at.includes(i) ? { ...c, joins: true } : c));
@@ -33,30 +34,42 @@ test("nothing to guess from", () => {
   assert.deepEqual(arrange([], clips("hello")).kept, []);
 });
 
-test("side talk that shares a word with a line is not called a try at that line", () => {
-  const script = ["Cover the bowl with a towel and wait two hours.", "Bake the bread for forty minutes."];
-  const clips = ["Cover the bowl.", "Sorry, I forgot to wait.", "Cover the bowl with a towel and wait two hours.", "Bake the bread for 40 minutes."]
-    .map((text, i) => ({ start: i * 3, end: i * 3 + 2, text, sure: true }));
-  const { takes, kept } = arrange(script, clips);
-  assert.deepEqual(takes.map((t) => t.line), [0, -1, 0, 1]);
-  assert.deepEqual(kept, [2, 3]);
-});
-
 // Seconds are 0.4 a word, so that a longer sentence is also a longer take.
 const signed = (...texts) => {
   let t = 0;
-  return texts.map((text) => ({ start: (t += 1.5), end: (t += text.split(" ").length * 0.4), text, sure: true }));
+  return texts.map((text) => ({ start: (t += 1.5), end: (t += Math.max(1, text.split(" ").length) * 0.4), text, sure: true }));
 };
 const doubts = (script, ...texts) => {
-  const { takes, kept } = arrange(script, signed(...texts));
+  const { takes, kept } = arrange(script, signed(...texts), { near });
   return kept.map((k) => takes[k]?.doubt ?? null);
 };
+const lines = (script, ...texts) => arrange(script, signed(...texts), { near }).takes.map((t) => t.line + 1);
+
+test("side talk that shares a word with a line is not called a try at that line", () => {
+  const script = ["Cover the bowl with a towel and wait two hours.", "Bake the bread for forty minutes."];
+  assert.deepEqual(lines(script, "Cover the bowl.", "Sorry, I forgot to wait.", "Cover the bowl with a towel and wait two hours.", "Bake the bread for 40 minutes."), [1, 0, 1, 2]);
+});
+
+test("a line signed in other words is found by its meaning", () => {
+  const script = ["Building rent and electricity take up almost half of our yearly income.", "Please send any funding requests to Helen before October first."];
+  assert.deepEqual(lines(script, "If you want money for a project, email Helen ahead of October 1st.", "Nearly 50% of all money coming in pays for our lease and power bills."), [2, 1]);
+});
+
+test("a take that was read badly is placed by the lines around it", () => {
+  const script = ["The speakers sound tinny when it is loud.", "Its smooth glass back slips out of wet hands.", "Overall, I give the phone an eight out of ten."];
+  assert.deepEqual(lines(script, "The speaker is a little tinny when you turn it up.", "The polished rear panel glistened away.", "All in all, my score for the phone is 8 out of 10."), [1, 2, 3]);
+});
+
+test("the last complete take is kept, not one that was given up", () => {
+  const script = ["The meeting moved to Tuesday afternoon.", "Lunch will be served in the main hall at noon.", "Bring your laptop and a charger."];
+  const { kept } = arrange(script, signed(script[0], script[1], "Lunch will be served in the", script[2]), { near });
+  assert.deepEqual(kept, [0, 1, 3]);
+});
 
 test("it says so when the kept take may be the wrong one", () => {
   const lunch = ["The meeting moved to Tuesday afternoon.", "Lunch will be served in the main hall.", "Bring your laptop and a charger."];
-  assert.deepEqual(doubts(lunch, ...lunch, "Lunch will be served in the main"), [null, "fuller take", null], "given up near the end");
-  const cake = ["Add one cup of sugar.", "Add one cup of salt.", "Mix it all together."];
-  assert.deepEqual(doubts(cake, ...cake), ["twin line", "twin line", null], "lines that differ in one word");
+  assert.deepEqual(doubts(lunch, ...lunch, "Lunch will be served in the"), [null, "later take", null], "signed again after it");
+  assert.deepEqual(doubts(lunch, lunch[0], "Lunch will be", lunch[2]), [null, "short take", null], "only a false start");
   const shop = ["Bring your own bag.", "We close at six.", "Parking is behind the building."];
   assert.deepEqual(doubts(shop, "Bring your own bag. We close at six.", shop[2]), ["two lines", null, null], "two lines in one breath");
 });

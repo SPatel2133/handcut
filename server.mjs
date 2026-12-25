@@ -18,9 +18,9 @@ const POLL = fake ? 30 : 1500;
 const LIMIT = Math.min(Number(process.env.HANDCUT_MAX_UPLOAD) || Infinity, 500 * 1024 * 1024);
 const JOB_LIMIT = 30 * 60_000, AT_ONCE = 4;
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".mp4": "video/mp4", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".ico": "image/x-icon" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".mp4": "video/mp4", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".bin": "application/octet-stream", ".txt": "text/plain; charset=utf-8", ".ico": "image/x-icon" };
 // Only these can be asked for. No part of a path may start with a dot.
-const PAGE = /^\/(index\.html|style\.css|app\.js|favicon\.(svg|ico)|src(\/\w[\w.-]*)*\/\w[\w.-]*\.(js|mjs|css|svg|png|woff2)|sample(\/\w[\w.-]*)*\/\w[\w.-]*\.(json|mp4))$/;
+const PAGE = /^\/(index\.html|style\.css|app\.js|favicon\.(svg|ico)|src(\/\w[\w.-]*)*\/\w[\w.-]*\.(js|mjs|css|svg|png|woff2|bin|txt)|sample(\/\w[\w.-]*)*\/\w[\w.-]*\.(json|mp4))$/;
 
 class Refused extends Error {
   constructor(message, status = 502) { super(message); this.status = status; }

@@ -1,5 +1,6 @@
 // Holds the project, draws it, and keeps it in this browser.
 import { findClips } from "./src/cuts.js";
+import { loadMeaning } from "./src/meaning.js";
 import { createProject, setText, chooseTake, moveLine, removeLine, addLine, putBack, trim, addTakes, leftOut, lengths, toClips, problems, createHistory, save, load } from "./src/project.js";
 import { h, icon, announce, count } from "./src/ui/dom.js";
 import * as store from "./src/ui/store.js";
@@ -31,10 +32,10 @@ async function fetched(path) {
 }
 
 async function sampleProject({ slot, path }) {
-  const [data, video] = await Promise.all([fetched(`${path}/sample.json`), fetched(`${path}/footage.mp4`)]);
+  const [data, video, meaning] = await Promise.all([fetched(`${path}/sample.json`), fetched(`${path}/footage.mp4`), loadMeaning()]);
   const sourceId = slot === "sample" ? "sample" : `sample-${slot}`;
   footage.set(sourceId, video);
-  return createProject({ name: data.name, script: data.script, sourceId, seconds: data.seconds, clips: findClips(data) });
+  return createProject({ name: data.name, script: data.script, sourceId, seconds: data.seconds, clips: findClips(data), meaning });
 }
 
 async function saved(slot) {
@@ -179,7 +180,8 @@ const on = {
       add: async (file, { seconds, clips }) => {
         const id = `again-${Date.now().toString(36)}`;
         footage.set(id, file);
-        apply((p) => addTakes(p, lineId, id, seconds, clips), "The new take is in your video");
+        const meaning = await loadMeaning();
+        apply((p) => addTakes(p, lineId, id, seconds, clips, meaning), "The new take is in your video");
       },
     });
   },
@@ -361,7 +363,7 @@ function wire() {
         const id = `mine-${Date.now().toString(36)}`;
         const name = file.name.replace(/\.\w+$/, "");
         footage.set(id, file);
-        await replaceMine(createProject({ name, script, sourceId: id, seconds, clips }));
+        await replaceMine(createProject({ name, script, sourceId: id, seconds, clips, meaning: await loadMeaning() }));
         if (silent) $("problem").textContent = "Sign-Speak read no words. Your footage is under Left out.";
       },
     });

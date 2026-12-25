@@ -4,7 +4,6 @@
 import { arrange, guessScript } from "./takes.js";
 
 const LEAST = 0.1; // seconds: nothing shorter can be trimmed or split off
-const WHOLE = 0.8; // as much of the line as the fullest take says, as in arrange
 
 const fail = (message) => { throw new Error(message); };
 const number = (x, name) => (typeof x === "number" && Number.isFinite(x) ? x : fail(`${name} must be a number`));
@@ -20,12 +19,12 @@ function change(p, edit) {
 }
 
 // Adds the clips as takes. `lines` are the lines they may belong to, `texts` what those lines say.
-function addClips(p, sourceId, clips, lines, texts) {
+function addClips(p, sourceId, clips, lines, texts, meaning) {
   const good = clips.filter((c) => c.end > c.start);
-  const { takes, kept } = arrange(texts, good);
+  const { takes, kept } = arrange(texts, good, { near: meaning?.near });
   const added = takes.map((t) => ({
     id: newId(p, "t"), sourceId, start: t.start, end: t.end, read: t.text, lineId: lines[t.line]?.id ?? null,
-    complete: t.line < 0 || t.cover >= WHOLE * Math.max(...takes.filter((o) => o.line === t.line).map((o) => o.cover)),
+    complete: t.line < 0 || t.complete,
     sure: t.sure !== false,
     ...(t.doubt && { doubt: t.doubt }),
   }));
@@ -33,13 +32,13 @@ function addClips(p, sourceId, clips, lines, texts) {
   return { added, takes, kept };
 }
 
-export function createProject({ name, script, sourceId, seconds, clips }) {
+export function createProject({ name, script, sourceId, seconds, clips, meaning }) {
   const given = (script ?? []).map(words).filter(Boolean);
   const scripted = given.length > 0;
-  const texts = scripted ? given : guessScript(clips);
+  const texts = scripted ? given : guessScript(clips, meaning?.near);
   const p = { version: 1, name: String(name ?? "Untitled"), scripted, sources: [{ id: sourceId, name: String(name ?? sourceId), seconds: number(seconds, "The length of the footage") }], takes: [], lines: [], nextId: 1 };
   p.lines = texts.map((text) => ({ id: newId(p, "l"), text, takeId: null, accepted: scripted }));
-  const { added, kept } = addClips(p, sourceId, clips, p.lines, texts);
+  const { added, kept } = addClips(p, sourceId, clips, p.lines, texts, meaning);
   p.lines.forEach((line, i) => (line.takeId = added[kept[i]]?.id ?? null));
   return p;
 }
@@ -105,12 +104,12 @@ export const splitTake = (p, takeId, atSeconds) => change(p, (n) => {
   take.end = at;
 });
 
-export const addTakes = (p, lineId, sourceId, seconds, clips) => change(p, (n) => {
+export const addTakes = (p, lineId, sourceId, seconds, clips, meaning) => change(p, (n) => {
   const line = find(n.lines, lineId, "line");
   const known = n.sources.find((s) => s.id === sourceId);
   if (known && known.seconds !== seconds) fail(`There is already other footage called "${sourceId}"`);
   if (!known) n.sources.push({ id: sourceId, name: String(sourceId), seconds: number(seconds, "The length of the footage") });
-  const { added, takes, kept } = addClips(n, sourceId, clips, [line], [line.text]);
+  const { added, takes, kept } = addClips(n, sourceId, clips, [line], [line.text], meaning);
   if (!added.length) fail("No signing was found in the new footage");
   // Signed for this line on purpose: if the reading matches nothing, the longest stretch is it.
   let best = added[kept[0]];
