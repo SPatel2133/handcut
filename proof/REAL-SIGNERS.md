@@ -1,6 +1,7 @@
 # Does the rest finder work on real signers? Dec 25, 2026
 
-Everything ran on this machine. No video or frame was sent anywhere. The only downloads were the videos themselves, the MediaPipe
+The measuring ran on this machine, and no video was uploaded to Sign-Speak. To mark the rests, an AI session (Claude) was shown still pictures from the
+videos, so those pictures did go to Anthropic. The only downloads were the videos themselves, the MediaPipe
 package (npm) and its hand model. Videos are in `a temporary folder`, outside the project, not committed.
 Nobody was identified beyond the credited name.
 

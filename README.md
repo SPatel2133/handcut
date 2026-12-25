@@ -35,8 +35,8 @@ clean ASL, and an hour to line up the captions.
   the reason, one click from coming back.
 - **Edit like a page.** Each line of the script is a row with its own clip. Move a row and the video follows. Pick another take. Sign one line
   again and it drops into place.
-- **Captions are yours.** They come from your script, timed by the same step that finds the clips, and sit below the picture so they never cover
-  the hands. The machine's reading is shown apart, in grey, as a guess. It never becomes a caption unless you accept it.
+- **Captions are yours.** They come from your script, timed by the same step that finds the clips, and by default sit below the picture, off the
+  hands. The machine's reading is shown apart, in grey, as a guess. It never becomes a caption unless you accept it.
 - **No script?** Then the lines come from what was read, with repeats folded together, and wait for you to correct them. This is rougher: on four
   recordings it found 9, 12, 12 and 13 lines where there were 9, 11, 12 and 12 (side remarks counted as lines).
 - **Export** an MP4, SRT or VTT. Cutting happens on your own computer, exact to one frame.
@@ -48,7 +48,7 @@ the pass marks first, and ran it once.
 
 | | Needed | Got |
 |---|---|---|
-| The last complete take is kept | 44 of 52 lines | **52 of 52** |
+| The last complete take is kept | 45 of 52 lines | **52 of 52** |
 | The same, with the footage read a second time | | 51 of 52 |
 | The same, if you only look at pauses | | 29 of 52 |
 | The same, [by eye](proof/by-eye/HOW.md) from still pictures, on three of the five | | 28 of 30 |
@@ -63,7 +63,8 @@ was cut and captioned 73 seconds after it was dropped in, most of that waiting f
 **Don't read too much into 52 of 52.** The footage is clean. Simply counting shared words gets 57 of 60 lines on it (these five recordings and
 the one it was built with), where Handcut gets 60. A session whose only job was to break the matching added reading mistakes on purpose: with
 about 46% of the words read wrong, Handcut still gets 81% of the lines, and it goes down from there. It then marks about three quarters of its wrong picks as worth checking. Before that
-session it marked almost none. All of it is in [proof/stress/STRESS.md](proof/stress/STRESS.md).
+session it marked almost none. The price: it also marks about one right line in ten when the reading is that poor. And with a poor reader it is only a
+few points better than counting shared words. All of it is in [proof/stress/STRESS.md](proof/stress/STRESS.md).
 
 The reading was often wrong here too. "Hand in your story on Friday before the lunch bell" was read as "Thank you for your story about your cousin
 before he was deaf". That is still closer to its own line than to any other, and Handcut needs no more. **The AI finds footage. It never
@@ -79,7 +80,8 @@ in [proof/PROOF.md](proof/PROOF.md).
   will be read less well. In an earlier test of ours, with longer and freer sentences, only
   [14 of 60 readings](proof/LONG-SENTENCES.md) were good enough to act on.
 - **Real hands rest less clearly.** In [seven public videos of real signers](proof/REAL-SIGNERS.md) (six in ASL, one in Dutch Sign Language), an AI session marked
-  32 rests by eye, and only 21 of them were found. Those videos never left our computer. So
+  32 rests by eye, and only 21 of them were found. (It was shown still pictures. The videos
+  were not sent to Sign-Speak.) So
   Handcut looks for the quietest moment near the reader's boundary, and marks the cuts it isn't sure of.
 - **People name captions first.** Those we found complain about captions and hand work. Nobody we found said that picking takes is their main problem.
 - **A cut can be clean and still wrong.** Facial expression, eye gaze and flow across a cut need a signer's eye. Handcut does the first pass, and you decide.
