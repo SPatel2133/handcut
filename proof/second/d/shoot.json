@@ -1,0 +1,32 @@
+{
+  "avatar": "default-female",
+  "script": [
+    "We cannot wait to celebrate Maya and Devon on June fourteenth.",
+    "Drive north on Route Nine until you see the white wooden church.",
+    "Shuttle buses leave the Harbor Hotel at two fifteen sharp.",
+    "Parking behind the barn costs ten dollars cash.",
+    "Please wear flat shoes because the ceremony sits on damp grass.",
+    "Evening temperatures drop quickly near the lake, so bring a warm jacket.",
+    "Shuttle buses leave the Maple Hotel at two thirty sharp.",
+    "If you plan to swim Sunday morning, pack a swimsuit, sunglasses, and a clean towel for the dock.",
+    "Instead of boxed gifts, the couple prefers handwritten notes.",
+    "Call Aunt Carla at five five five zero one nine two if lost."
+  ],
+  "takes": [
+    {"line": 1, "whole": false, "signed": "We are so excited", "rest": 0.8},
+    {"line": 1, "whole": true, "signed": "Everyone is thrilled to celebrate Maya and Devon together on June fourteenth.", "rest": 1.4},
+    {"line": 2, "whole": true, "signed": "Head north up Route Nine till you spot the white wood church.", "rest": 1.6},
+    {"line": 3, "whole": true, "signed": "The first guest shuttle departs Harbor Hotel right at two fifteen.", "rest": 1.3},
+    {"line": 4, "whole": true, "signed": "Leaving your car in the lot behind the barn is ten dollars in cash.", "rest": 1.5},
+    {"line": 5, "whole": true, "signed": "Wear flat shoes since our outdoor ceremony takes place on wet lawn.", "rest": 1.2},
+    {"line": 5, "whole": false, "signed": "Please wear flat shoes because our outdoor wedding sits on", "rest": 0.9},
+    {"line": 6, "whole": true, "signed": "Once sunset hits beside the water, the air turns chilly and you will want a sweater or coat.", "rest": 1.8},
+    {"line": 0, "whole": false, "signed": "Wait, did I already tell them about the Maple Hotel shuttle or the barn parking?", "rest": 1.0},
+    {"line": 7, "whole": true, "signed": "The other shuttle bus pulls out from Maple Hotel promptly at two thirty.", "rest": 1.7},
+    {"line": 8, "whole": false, "signed": "If you hope to swim", "rest": 0.7},
+    {"line": 8, "whole": true, "signed": "Anyone planning a Sunday morning swim should bring a bathing suit, shades, and a fresh towel down to the dock.", "rest": 2.0},
+    {"line": 9, "whole": true, "signed": "Skip buying wrapped presents and simply write them a personal card.", "rest": 1.4},
+    {"line": 2, "whole": true, "signed": "Follow Route Nine going north until the white timber church appears ahead.", "rest": 1.9},
+    {"line": 10, "whole": true, "signed": "If you take a wrong turn, dial Aunt Carla at five five five zero one nine two.", "rest": 1.5}
+  ]
+}

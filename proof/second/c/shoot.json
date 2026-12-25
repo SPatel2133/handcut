@@ -1,0 +1,35 @@
+{
+  "avatar": "v2-subject-3",
+  "script": [
+    "Today I review the Nova Nine after two weeks.",
+    "The unlocked model launched on March fourth for eight hundred ninety nine dollars.",
+    "The bright display stays clear outdoors even in direct sunlight.",
+    "Even when I stream video and navigate all afternoon, the battery easily lasts eighteen hours without needing a charger.",
+    "Charging from empty takes very little time with the included cable.",
+    "The fifty megapixel camera takes sharp photos in dim restaurants.",
+    "Storage starts at two hundred fifty six gigabytes, giving buyers plenty of room for apps and videos.",
+    "Unfortunately, the speakers sound tinny whenever you raise the volume high.",
+    "Its smooth glass back slips out of wet hands.",
+    "Overall, I give the Nova Nine an eight out of ten."
+  ],
+  "takes": [
+    {"line": 1, "whole": false, "signed": "Today I am reviewing", "rest": 0.8},
+    {"line": 1, "whole": true, "signed": "Hey everyone, here are my thoughts on the Nova Nine after fourteen days.", "rest": 1.3},
+    {"line": 2, "whole": true, "signed": "You can buy the unlocked phone starting March fourth at eight hundred ninety nine dollars.", "rest": 1.5},
+    {"line": 3, "whole": true, "signed": "You can easily read the bright screen outside even under strong sun.", "rest": 1.2},
+    {"line": 3, "whole": false, "signed": "Its bright screen stays easy to read outside in direct", "rest": 0.9},
+    {"line": 4, "whole": false, "signed": "Even when I watch videos", "rest": 0.7},
+    {"line": 4, "whole": true, "signed": "With heavy video streaming and GPS maps all afternoon, one full battery charge still runs eighteen hours straight.", "rest": 1.9},
+    {"line": 5, "whole": true, "signed": "Powering up a dead device finishes super fast using the cord from the box.", "rest": 1.4},
+    {"line": 6, "whole": true, "signed": "Low light shots in dark cafes look really crisp on the fifty megapixel camera.", "rest": 1.6},
+    {"line": 0, "whole": false, "signed": "Hold on, my own phone battery is flashing red while I talk about this charger.", "rest": 1.1},
+    {"line": 7, "whole": true, "signed": "You get two hundred fifty six gigabytes of starter storage, which holds tons of apps and video clips.", "rest": 2.0},
+    {"line": 8, "whole": true, "signed": "One downside is that audio from the speakers turns tinny once you crank up the volume.", "rest": 1.3},
+    {"line": 8, "whole": false, "signed": "Sadly, the speakers start sounding tinny whenever you raise the", "rest": 0.8},
+    {"line": 9, "whole": true, "signed": "That polished rear panel slides right away when your fingers are damp.", "rest": 1.7},
+    {"line": 2, "whole": true, "signed": "Released on March fourth, the unlocked edition costs eight hundred ninety nine dollars.", "rest": 1.4},
+    {"line": 10, "whole": false, "signed": "All in all", "rest": 0.7},
+    {"line": 10, "whole": true, "signed": "In the end, my final score for the Nova Nine is eight out of ten.", "rest": 1.8},
+    {"line": 6, "whole": true, "signed": "Even inside dimly lit restaurants, the fifty megapixel lens captures clear detailed pictures.", "rest": 1.5}
+  ]
+}

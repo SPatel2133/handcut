@@ -1,0 +1,33 @@
+{
+  "avatar": "v2-subject-3",
+  "script": [
+    "Hi everyone, I am Marcus Chen, treasurer for the Oakridge Deaf Club.",
+    "This year our total operating budget is eighteen thousand four hundred dollars.",
+    "We set aside three thousand dollars for interpreters at monthly meetings.",
+    "Annual membership dues stay at forty five dollars through December.",
+    "Our spring raffle on April twelfth raised two thousand one hundred dollars.",
+    "Building rent and electricity take up almost half of our yearly income.",
+    "We set aside three thousand dollars for interpreters at summer camps.",
+    "Please send any funding requests to Helen Park before October first.",
+    "Because our heating system broke last winter, the board approved an extra two thousand dollars for urgent repairs.",
+    "Read our full financial report on the website tonight."
+  ],
+  "takes": [
+    {"line": 1, "whole": false, "signed": "Hi everybody, I am", "rest": 0.8},
+    {"line": 1, "whole": true, "signed": "Hello all, my name is Marcus Chen and I manage the budget for Oakridge Deaf Club.", "rest": 1.4},
+    {"line": 2, "whole": true, "signed": "Our operating budget for this year comes to eighteen thousand four hundred dollars in total.", "rest": 1.6},
+    {"line": 3, "whole": true, "signed": "Three thousand dollars is reserved to book interpreters for our monthly club meetings.", "rest": 1.3},
+    {"line": 4, "whole": true, "signed": "Yearly membership fees remain forty five dollars until the end of December.", "rest": 1.1},
+    {"line": 4, "whole": false, "signed": "Annual membership fees are staying at forty five", "rest": 0.9},
+    {"line": 5, "whole": true, "signed": "Back on April twelfth our spring raffle brought in two thousand one hundred dollars.", "rest": 1.5},
+    {"line": 0, "whole": false, "signed": "Sorry, let me glance at the financial report again before I mention rent and interpreters.", "rest": 1.0},
+    {"line": 6, "whole": true, "signed": "Nearly fifty percent of all money coming in each season pays for our lease and power bills.", "rest": 1.8},
+    {"line": 7, "whole": true, "signed": "Three thousand dollars is also reserved to hire interpreters during our summer camps.", "rest": 1.2},
+    {"line": 8, "whole": true, "signed": "If you want project funding, email Helen Park ahead of October first.", "rest": 1.7},
+    {"line": 2, "whole": true, "signed": "Altogether, the club has eighteen thousand four hundred dollars to spend this year.", "rest": 1.9},
+    {"line": 9, "whole": false, "signed": "Since our heater broke", "rest": 0.7},
+    {"line": 9, "whole": true, "signed": "Since the furnace failed last winter, our board voted to add two thousand dollars for emergency fix work.", "rest": 2.0},
+    {"line": 10, "whole": true, "signed": "Members can browse the complete budget summary online this evening.", "rest": 1.3},
+    {"line": 5, "whole": true, "signed": "Our April twelfth spring fundraiser earned two thousand one hundred dollars for the club.", "rest": 1.5}
+  ]
+}
