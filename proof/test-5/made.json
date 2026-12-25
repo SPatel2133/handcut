@@ -1,0 +1,195 @@
+{
+ "id": "slggen_b2edfa4fcf2e4be4bfb9449f2bbb3ba5",
+ "asked": [
+  {
+   "start": 0.5,
+   "end": 7.5,
+   "text": "Last summer we all went to the beach, and we took our dog Biscuit."
+  },
+  {
+   "start": 8.9,
+   "end": 11.9,
+   "text": "Biscuit had never seen the sea."
+  },
+  {
+   "start": 12.9,
+   "end": 14.9,
+   "text": "At first he was"
+  },
+  {
+   "start": 16.4,
+   "end": 19.4,
+   "text": "At first the waves scared him."
+  },
+  {
+   "start": 20.6,
+   "end": 26.1,
+   "text": "On Sunday he ran into the water and began to swim."
+  },
+  {
+   "start": 27.2,
+   "end": 29.7,
+   "text": "Then a big wave knocked"
+  },
+  {
+   "start": 31.4,
+   "end": 39.4,
+   "text": "A big wave hit him and knocked him over, and he came out wet and angry."
+  },
+  {
+   "start": 40.9,
+   "end": 44.9,
+   "text": "Wait, my dog is barking. Sorry, one second."
+  },
+  {
+   "start": 46.9,
+   "end": 51.9,
+   "text": "We laughed so hard that my mum dropped her sandwich."
+  },
+  {
+   "start": 53.1,
+   "end": 57.1,
+   "text": "A seagull came down and took the sandwich."
+  },
+  {
+   "start": 58,
+   "end": 62.5,
+   "text": "Biscuit ran after the seagull along the whole beach."
+  },
+  {
+   "start": 63.8,
+   "end": 65.8,
+   "text": "He did not catch"
+  },
+  {
+   "start": 67.4,
+   "end": 72.4,
+   "text": "He could not catch it, but he felt very proud."
+  },
+  {
+   "start": 73.5,
+   "end": 78.5,
+   "text": "My mother dropped her sandwich because we laughed so much."
+  },
+  {
+   "start": 80.3,
+   "end": 85.8,
+   "text": "That night he slept in the car all the way home."
+  },
+  {
+   "start": 86.8,
+   "end": 90.3,
+   "text": "Our family never had a better trip."
+  },
+  {
+   "start": 91.6,
+   "end": 96.6,
+   "text": "It was the best trip our family has ever had."
+  }
+ ],
+ "given": [
+  {
+   "end": 7.5,
+   "id": "seg_7bcddf287dc5482b805c6909508c001b",
+   "start": 0.5,
+   "text": "Last summer we all went to the beach, and we took our dog Biscuit."
+  },
+  {
+   "end": 11.9,
+   "id": "seg_e0e82c1f7b624deaa8088e566335cb29",
+   "start": 8.9,
+   "text": "Biscuit had never seen the sea."
+  },
+  {
+   "end": 14.9,
+   "id": "seg_9301e0d3138e4f078b15e1964944e8af",
+   "start": 12.9,
+   "text": "At first he was"
+  },
+  {
+   "end": 19.4,
+   "id": "seg_8f5d8dd3b51341c6b586bca466a02a3e",
+   "start": 16.4,
+   "text": "At first the waves scared him."
+  },
+  {
+   "end": 26.1,
+   "id": "seg_3b4eeec4871c4098ac84a3d2e084c91e",
+   "start": 20.6,
+   "text": "On Sunday he ran into the water and began to swim."
+  },
+  {
+   "end": 29.7,
+   "id": "seg_09f94d230b11495abf8c87cdd368dc4d",
+   "start": 27.2,
+   "text": "Then a big wave knocked"
+  },
+  {
+   "end": 39.4,
+   "id": "seg_dc063fefbb8e40199f6c477a90163386",
+   "start": 31.4,
+   "text": "A big wave hit him and knocked him over, and he came out wet and angry."
+  },
+  {
+   "end": 44.9,
+   "id": "seg_3e5bb87489854c27a5b30a55287d32ee",
+   "start": 40.9,
+   "text": "Wait, my dog is barking. Sorry, one second."
+  },
+  {
+   "end": 51.9,
+   "id": "seg_be04951d594a4fae96afed69e4eb1d69",
+   "start": 46.9,
+   "text": "We laughed so hard that my mum dropped her sandwich."
+  },
+  {
+   "end": 57.1,
+   "id": "seg_9aa186166507476180d711e14e22a1f0",
+   "start": 53.1,
+   "text": "A seagull came down and took the sandwich."
+  },
+  {
+   "end": 62.5,
+   "id": "seg_4920691a8a794bfea782dcf6bbc17030",
+   "start": 58,
+   "text": "Biscuit ran after the seagull along the whole beach."
+  },
+  {
+   "end": 65.8,
+   "id": "seg_3dc2021591ef452c91c098a77e565883",
+   "start": 63.8,
+   "text": "He did not catch"
+  },
+  {
+   "end": 72.4,
+   "id": "seg_36089b1794814b71b2699a989b5b4fb2",
+   "start": 67.4,
+   "text": "He could not catch it, but he felt very proud."
+  },
+  {
+   "end": 78.5,
+   "id": "seg_26474fe7ae4b4495a8f064355aea9338",
+   "start": 73.5,
+   "text": "My mother dropped her sandwich because we laughed so much."
+  },
+  {
+   "end": 85.8,
+   "id": "seg_82a445268c17456eb6fad600f6db097e",
+   "start": 80.3,
+   "text": "That night he slept in the car all the way home."
+  },
+  {
+   "end": 90.3,
+   "id": "seg_eda81100f9c8452e989ab29850ba9b3d",
+   "start": 86.8,
+   "text": "Our family never had a better trip."
+  },
+  {
+   "end": 96.6,
+   "id": "seg_0005f7482be54f598f45d12517dee474",
+   "start": 91.6,
+   "text": "It was the best trip our family has ever had."
+  }
+ ],
+ "seconds": 99.475
+}

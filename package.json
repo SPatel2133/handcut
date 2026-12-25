@@ -1,0 +1,9 @@
+{
+  "name": "handcut",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Edit signed video like a page of text",
+  "license": "MIT",
+  "scripts": { "start": "node server.mjs", "test": "node --test test/" }
+}

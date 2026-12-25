@@ -1,0 +1,126 @@
+{
+ "text": "Hello, neighbors! The Riverside Community Center has some big news. On Saturday, May 18th. We're having a family fun day on Saturday, May 20th. Fun Day starts at 10 o'clock. It starts at 10:00 a.m. and ends at 4:00 p.m. There will be games. All children get games, music, and free food. Our chef, Tony, will teach a cooking class for adults. Sorry, hold on. The microphone is too loud. It's free, but you have to sign up at the front desk. Please come early, because there is only room for 80 people. If you can help us. We need volunteers to help set up the venue, if you can. Volunteers should come at 8:00 and ask for Linda. Call the center at 550142 if you have questions. It's free, but you must sign up at the front desk first. We hope to see you all on Saturday. We hope to see you all on Saturday.",
+ "confidence": 0.9085704858739776,
+ "segments": [
+  {
+   "end": 1.767,
+   "id": "seg_9cdf99e6905a40719fb61688315da8e0",
+   "start": 0.6,
+   "text": "Hello, neighbors!"
+  },
+  {
+   "end": 4.433,
+   "id": "seg_394ecfc6d1454581bbab2d07d542f032",
+   "start": 2.067,
+   "text": "The Riverside Community Center has some big news."
+  },
+  {
+   "end": 8.5,
+   "id": "seg_714f7435c397458e898332a01327fec6",
+   "start": 7.067,
+   "text": "On Saturday, May 18th."
+  },
+  {
+   "end": 16.2,
+   "id": "seg_09b9ba5089834464939d84361ceda07d",
+   "start": 12.1,
+   "text": "We're having a family fun day on Saturday, May 20th."
+  },
+  {
+   "end": 21.9,
+   "id": "seg_cc900e06310d463ab20a440be8327d28",
+   "start": 19.933,
+   "text": "Fun Day starts at 10 o'clock."
+  },
+  {
+   "end": 27.567,
+   "id": "seg_ba21e27721dd49b3bb136354952e3a55",
+   "start": 24.267,
+   "text": "It starts at 10:00 a.m. and ends at 4:00 p.m."
+  },
+  {
+   "end": 32.833,
+   "id": "seg_3c3ac7ed16404fb096b939bc3611e285",
+   "start": 31.533,
+   "text": "There will be games."
+  },
+  {
+   "end": 38.867,
+   "id": "seg_c390b623d56c494ab4c058c770328e92",
+   "start": 35.3,
+   "text": "All children get games, music, and free food."
+  },
+  {
+   "end": 45,
+   "id": "seg_283fec0acb8144a0b0b72ac0965b7967",
+   "start": 40.767,
+   "text": "Our chef, Tony, will teach a cooking class for adults."
+  },
+  {
+   "end": 49.067,
+   "id": "seg_d81b3aef1f424cff8ce9834593376bc3",
+   "start": 47.367,
+   "text": "Sorry, hold on."
+  },
+  {
+   "end": 50.533,
+   "id": "seg_9df76123d4b6442eb4786dd8fafc6130",
+   "start": 49.233,
+   "text": "The microphone is too loud."
+  },
+  {
+   "end": 58.233,
+   "id": "seg_10a5b66de1794928adac3d31deed2f3a",
+   "start": 53.867,
+   "text": "It's free, but you have to sign up at the front desk."
+  },
+  {
+   "end": 65.6,
+   "id": "seg_68fe532689614c3d83c4264d25d424dd",
+   "start": 61.767,
+   "text": "Please come early, because there is only room for 80 people."
+  },
+  {
+   "end": 71.233,
+   "id": "seg_fd2dc520b712475d90fb545d0c37cdaf",
+   "start": 69.533,
+   "text": "If you can help us."
+  },
+  {
+   "end": 78.2,
+   "id": "seg_b7642fedd1d34903bfb708cdd34dc138",
+   "start": 73.967,
+   "text": "We need volunteers to help set up the venue, if you can."
+  },
+  {
+   "end": 85.2,
+   "id": "seg_5415362a8b984d51a92d5ac1404ad027",
+   "start": 82.033,
+   "text": "Volunteers should come at 8:00 and ask for Linda."
+  },
+  {
+   "end": 91.433,
+   "id": "seg_2f967a0c665745e6978f2efa906f4c9e",
+   "start": 87.733,
+   "text": "Call the center at 550142 if you have questions."
+  },
+  {
+   "end": 99.3,
+   "id": "seg_7573021453ec46da9ff1a03872501ea7",
+   "start": 95.067,
+   "text": "It's free, but you must sign up at the front desk first."
+  },
+  {
+   "end": 106.833,
+   "id": "seg_8e732195609641319400f622c85142c2",
+   "start": 104.467,
+   "text": "We hope to see you all on Saturday."
+  },
+  {
+   "end": 111.467,
+   "id": "seg_78006ff8b62641ea865e37a237ca1e2c",
+   "start": 109.767,
+   "text": "We hope to see you all on Saturday."
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "id": "slggen_87b047db3c0446d6bad20fe59607d5a7",
+ "asked": [
+  {
+   "start": 0.5,
+   "end": 7,
+   "text": "Hello all, welcome back to my channel. I have finally moved to Chicago."
+  },
+  {
+   "start": 8.4,
+   "end": 10.9,
+   "text": "The movers came on Monday"
+  },
+  {
+   "start": 12.6,
+   "end": 18.1,
+   "text": "On Monday the movers arrived, but the truck was really late."
+  },
+  {
+   "start": 19.3,
+   "end": 24.8,
+   "text": "My new apartment is small, but there is a big window."
+  },
+  {
+   "start": 26.3,
+   "end": 28.8,
+   "text": "On Tuesday I went to"
+  },
+  {
+   "start": 30.7,
+   "end": 37.2,
+   "text": "On Tuesday I walked to the market and bought food for the week."
+  },
+  {
+   "start": 38.5,
+   "end": 44.5,
+   "text": "The market is close to my apartment, so I can walk there."
+  },
+  {
+   "start": 45.4,
+   "end": 49.4,
+   "text": "Wait, my dog is barking. Okay, quiet now."
+  },
+  {
+   "start": 51.5,
+   "end": 57.5,
+   "text": "I don't know many people here, so I feel a bit lonely."
+  },
+  {
+   "start": 58.6,
+   "end": 63.6,
+   "text": "Here I know few people, so sometimes I feel alone."
+  },
+  {
+   "start": 65,
+   "end": 67,
+   "text": "On Wednesday I met"
+  },
+  {
+   "start": 68.6,
+   "end": 74.6,
+   "text": "On Wednesday my neighbour Maria and I met. She was very kind."
+  },
+  {
+   "start": 75.8,
+   "end": 81.3,
+   "text": "She took me to the best coffee shop in the city."
+  },
+  {
+   "start": 82.3,
+   "end": 87.8,
+   "text": "My new apartment is small, but it has one big window."
+  },
+  {
+   "start": 89.6,
+   "end": 94.6,
+   "text": "Every week I will go back to that coffee shop."
+  },
+  {
+   "start": 95.4,
+   "end": 99.9,
+   "text": "Thanks for watching, see you in the next video."
+  },
+  {
+   "start": 101.2,
+   "end": 103.2,
+   "text": "See you in the"
+  }
+ ],
+ "given": [
+  {
+   "end": 7,
+   "id": "seg_a75273ef508746699a2cb23d1b9c5109",
+   "start": 0.5,
+   "text": "Hello all, welcome back to my channel. I have finally moved to Chicago."
+  },
+  {
+   "end": 10.9,
+   "id": "seg_eb57b21766b84badb9246ad244292c79",
+   "start": 8.4,
+   "text": "The movers came on Monday"
+  },
+  {
+   "end": 18.1,
+   "id": "seg_ba0a04a9d05a44229126354c74aed451",
+   "start": 12.6,
+   "text": "On Monday the movers arrived, but the truck was really late."
+  },
+  {
+   "end": 24.8,
+   "id": "seg_7080ad9a14a04a238526c700e4b28830",
+   "start": 19.3,
+   "text": "My new apartment is small, but there is a big window."
+  },
+  {
+   "end": 28.8,
+   "id": "seg_5b2e473fe8224c41a237d829777e61bd",
+   "start": 26.3,
+   "text": "On Tuesday I went to"
+  },
+  {
+   "end": 37.2,
+   "id": "seg_c351597d78294138b64f7a3fbb8c9337",
+   "start": 30.7,
+   "text": "On Tuesday I walked to the market and bought food for the week."
+  },
+  {
+   "end": 44.5,
+   "id": "seg_d99ed0670c25480f9f3c4378b5dcaccc",
+   "start": 38.5,
+   "text": "The market is close to my apartment, so I can walk there."
+  },
+  {
+   "end": 49.4,
+   "id": "seg_c77f384460344f3fb9062d9397ddcf43",
+   "start": 45.4,
+   "text": "Wait, my dog is barking. Okay, quiet now."
+  },
+  {
+   "end": 57.5,
+   "id": "seg_de4d21b6ff6d4b9e9b43818504b64284",
+   "start": 51.5,
+   "text": "I don't know many people here, so I feel a bit lonely."
+  },
+  {
+   "end": 63.6,
+   "id": "seg_5ab86c53454a4c49a2bb5b495a3c99bf",
+   "start": 58.6,
+   "text": "Here I know few people, so sometimes I feel alone."
+  },
+  {
+   "end": 67,
+   "id": "seg_77d375873ec642d8849416d55253cce3",
+   "start": 65,
+   "text": "On Wednesday I met"
+  },
+  {
+   "end": 74.6,
+   "id": "seg_c8f399df8d88401486a1252888c57726",
+   "start": 68.6,
+   "text": "On Wednesday my neighbour Maria and I met. She was very kind."
+  },
+  {
+   "end": 81.3,
+   "id": "seg_c4d77ba1879c4b9ea2b8eee3d7fd3081",
+   "start": 75.8,
+   "text": "She took me to the best coffee shop in the city."
+  },
+  {
+   "end": 87.8,
+   "id": "seg_9e5e1b25d8ab485bbabdc40277fdd6c0",
+   "start": 82.3,
+   "text": "My new apartment is small, but it has one big window."
+  },
+  {
+   "end": 94.6,
+   "id": "seg_f041d56a0e1245f18fca20824bee46c9",
+   "start": 89.6,
+   "text": "Every week I will go back to that coffee shop."
+  },
+  {
+   "end": 99.9,
+   "id": "seg_fbf6f918f90c440ab07b23550197d0aa",
+   "start": 95.4,
+   "text": "Thanks for watching, see you in the next video."
+  },
+  {
+   "end": 103.2,
+   "id": "seg_66380d09e7bb46c98e16e107d9132576",
+   "start": 101.2,
+   "text": "See you in the"
+  }
+ ],
+ "seconds": 107.45
+}

@@ -1,0 +1,114 @@
+{
+ "text": "Last summer we all went to the concert, and we took our dog. He has never seen the sea. At first he was. The first wave frightened her. He ran into the water and started swimming. Then a big wave knocked him over. A big wave hit him and knocked him down, and he came out wet and angry. Sorry, my dog barked. Just a second. I laughed so hard that my mother dropped her sweets. Then a seagull came down and took her sandwich. The dog ran after the seagull all along the beach. She didn't catch it. He couldn't catch her, but he felt very proud. My mother can be sweet because we laugh so much. That night, he slept in the car all the way home. Our family has never had a better trip. He is the best traveler in our family.",
+ "confidence": 0.9679310674788346,
+ "segments": [
+  {
+   "end": 5.833,
+   "id": "seg_4106aff69d03460d86e2415a8f731042",
+   "start": 0.667,
+   "text": "Last summer we all went to the concert, and we took our dog."
+  },
+  {
+   "end": 11.633,
+   "id": "seg_cb05058d121f4b08a7cfad36ff4b48d8",
+   "start": 9.267,
+   "text": "He has never seen the sea."
+  },
+  {
+   "end": 14.9,
+   "id": "seg_b9b0f87142254b359f5a76364b0395d6",
+   "start": 13.467,
+   "text": "At first he was."
+  },
+  {
+   "end": 19.367,
+   "id": "seg_e100e819a7094635a841fb801ae4b741",
+   "start": 17.133,
+   "text": "The first wave frightened her."
+  },
+  {
+   "end": 24.733,
+   "id": "seg_357dfd6569d3425eadf117a29082a612",
+   "start": 21.567,
+   "text": "He ran into the water and started swimming."
+  },
+  {
+   "end": 31.267,
+   "id": "seg_007925c08a894c28a4ccb1a67cd2e8b2",
+   "start": 28.5,
+   "text": "Then a big wave knocked him over."
+  },
+  {
+   "end": 38.067,
+   "id": "seg_ffea856f6d254a938b102708dc917e3c",
+   "start": 32.9,
+   "text": "A big wave hit him and knocked him down, and he came out wet and angry."
+  },
+  {
+   "end": 44.767,
+   "id": "seg_7cdd9a05513f4c76b236bcd1afb4ae49",
+   "start": 42.933,
+   "text": "Sorry, my dog barked."
+  },
+  {
+   "end": 45.7,
+   "id": "seg_41b4a9713d244dde895e9ad9eabf3f2f",
+   "start": 44.933,
+   "text": "Just a second."
+  },
+  {
+   "end": 52.2,
+   "id": "seg_a92ee36ef7ab46b5ac55847269a3fc20",
+   "start": 49.167,
+   "text": "I laughed so hard that my mother dropped her sweets."
+  },
+  {
+   "end": 58.967,
+   "id": "seg_b7331e0b30a0457daded9235a82c0552",
+   "start": 55.667,
+   "text": "Then a seagull came down and took her sandwich."
+  },
+  {
+   "end": 64.833,
+   "id": "seg_fd4db4fa13bf44bdb2fb869673ad08cc",
+   "start": 60.867,
+   "text": "The dog ran after the seagull all along the beach."
+  },
+  {
+   "end": 68.2,
+   "id": "seg_f8f9aadafbdc4c90b2ca4fdd9d6d3498",
+   "start": 66.9,
+   "text": "She didn't catch it."
+  },
+  {
+   "end": 73.967,
+   "id": "seg_ed46f611e8cf4d26822365ed73a7b36b",
+   "start": 70.667,
+   "text": "He couldn't catch her, but he felt very proud."
+  },
+  {
+   "end": 80.567,
+   "id": "seg_1d4f941d992c43ef9dda0b65ba81490a",
+   "start": 77.133,
+   "text": "My mother can be sweet because we laugh so much."
+  },
+  {
+   "end": 87.667,
+   "id": "seg_6007489cf86e427bb922338a3c68a1e4",
+   "start": 84.233,
+   "text": "That night, he slept in the car all the way home."
+  },
+  {
+   "end": 93.3,
+   "id": "seg_8a898ab93838413cbdd24331e44b257a",
+   "start": 91.067,
+   "text": "Our family has never had a better trip."
+  },
+  {
+   "end": 98.233,
+   "id": "seg_35e699d591f844a1922aff5c40456b41",
+   "start": 96.133,
+   "text": "He is the best traveler in our family."
+  }
+ ]
+}

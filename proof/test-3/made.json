@@ -1,0 +1,206 @@
+{
+ "id": "slggen_5ff24c6883884853a4e3759b1af014d6",
+ "asked": [
+  {
+   "start": 0.5,
+   "end": 5.5,
+   "text": "Hi neighbours, the Riverside Community Centre has some big news."
+  },
+  {
+   "start": 6.8,
+   "end": 9.8,
+   "text": "On Saturday, the twelfth of May"
+  },
+  {
+   "start": 11.6,
+   "end": 17.6,
+   "text": "We are having a family fun day on Saturday, May the twelfth."
+  },
+  {
+   "start": 19,
+   "end": 22,
+   "text": "The fun day starts at ten"
+  },
+  {
+   "start": 23.5,
+   "end": 29,
+   "text": "It begins at ten in the morning and finishes at four."
+  },
+  {
+   "start": 30.1,
+   "end": 32.1,
+   "text": "There will be games"
+  },
+  {
+   "start": 33.7,
+   "end": 37.7,
+   "text": "All children get games, music and free food."
+  },
+  {
+   "start": 38.9,
+   "end": 43.9,
+   "text": "Our chef Tony will teach a cooking class for adults."
+  },
+  {
+   "start": 45.2,
+   "end": 49.2,
+   "text": "Sorry, hold on, the microphone is too loud."
+  },
+  {
+   "start": 51.4,
+   "end": 57.9,
+   "text": "It costs nothing, but you have to sign up at the front desk."
+  },
+  {
+   "start": 58.9,
+   "end": 64.9,
+   "text": "Please sign up early, because there is only room for eighty people."
+  },
+  {
+   "start": 66.3,
+   "end": 68.8,
+   "text": "If you can help, we"
+  },
+  {
+   "start": 70.5,
+   "end": 77,
+   "text": "We need ten volunteers to help set up the hall, if you can."
+  },
+  {
+   "start": 78.2,
+   "end": 82.7,
+   "text": "Volunteers should come at eight and ask for Linda."
+  },
+  {
+   "start": 83.6,
+   "end": 89.1,
+   "text": "Call the centre on 555 0142 if you have a question."
+  },
+  {
+   "start": 90.6,
+   "end": 97.6,
+   "text": "You do not pay, but you must sign up at the front desk first."
+  },
+  {
+   "start": 99.5,
+   "end": 103.5,
+   "text": "We hope to see you all on Saturday!"
+  },
+  {
+   "start": 104.6,
+   "end": 108.1,
+   "text": "See you all on Saturday, we hope!"
+  }
+ ],
+ "given": [
+  {
+   "end": 5.5,
+   "id": "seg_cf022c3531ef40b29bae592e645c977a",
+   "start": 0.5,
+   "text": "Hi neighbours, the Riverside Community Centre has some big news."
+  },
+  {
+   "end": 9.8,
+   "id": "seg_ab5bae5fffb548f58b19676e32494eef",
+   "start": 6.8,
+   "text": "On Saturday, the twelfth of May"
+  },
+  {
+   "end": 17.6,
+   "id": "seg_bda4b3cd95a943e096d6461eb6f02fc8",
+   "start": 11.6,
+   "text": "We are having a family fun day on Saturday, May the twelfth."
+  },
+  {
+   "end": 22,
+   "id": "seg_fee09680293245bf8c3760f634ac15a2",
+   "start": 19,
+   "text": "The fun day starts at ten"
+  },
+  {
+   "end": 29,
+   "id": "seg_12b3edc079374b4a87a1ce2d663f9f07",
+   "start": 23.5,
+   "text": "It begins at ten in the morning and finishes at four."
+  },
+  {
+   "end": 32.1,
+   "id": "seg_6ce34d7f1d3e4c31a2f1c1a5b58ca2d1",
+   "start": 30.1,
+   "text": "There will be games"
+  },
+  {
+   "end": 37.7,
+   "id": "seg_e2b2393c640e431ebc2316c14a98f396",
+   "start": 33.7,
+   "text": "All children get games, music and free food."
+  },
+  {
+   "end": 43.9,
+   "id": "seg_fa0e10ebf10c4739acc2884901fa6795",
+   "start": 38.9,
+   "text": "Our chef Tony will teach a cooking class for adults."
+  },
+  {
+   "end": 49.2,
+   "id": "seg_1b247018528647018fb8ef0d73d429b6",
+   "start": 45.2,
+   "text": "Sorry, hold on, the microphone is too loud."
+  },
+  {
+   "end": 57.9,
+   "id": "seg_254c0fd9ec33415b90a88208bd92d8f8",
+   "start": 51.4,
+   "text": "It costs nothing, but you have to sign up at the front desk."
+  },
+  {
+   "end": 64.9,
+   "id": "seg_04247cc201304e31b8b6edf66d712899",
+   "start": 58.9,
+   "text": "Please sign up early, because there is only room for eighty people."
+  },
+  {
+   "end": 68.8,
+   "id": "seg_a69855f209594f4faa9c500c96585e11",
+   "start": 66.3,
+   "text": "If you can help, we"
+  },
+  {
+   "end": 77,
+   "id": "seg_c379cf7d7e164ca48093484bab2ed25b",
+   "start": 70.5,
+   "text": "We need ten volunteers to help set up the hall, if you can."
+  },
+  {
+   "end": 82.7,
+   "id": "seg_4ac54dcc2ac54245b782a6af4ae8dd5e",
+   "start": 78.2,
+   "text": "Volunteers should come at eight and ask for Linda."
+  },
+  {
+   "end": 89.1,
+   "id": "seg_974d6f2f085349009d3bc82f9778e515",
+   "start": 83.6,
+   "text": "Call the centre on 555 0142 if you have a question."
+  },
+  {
+   "end": 97.6,
+   "id": "seg_3e0e396b2b8a47a895726bf502f21343",
+   "start": 90.6,
+   "text": "You do not pay, but you must sign up at the front desk first."
+  },
+  {
+   "end": 103.5,
+   "id": "seg_8844fe1e35744a50a937fc27741c9e82",
+   "start": 99.5,
+   "text": "We hope to see you all on Saturday!"
+  },
+  {
+   "end": 108.1,
+   "id": "seg_04555bc9b75b47e09c621e7511b072d0",
+   "start": 104.6,
+   "text": "See you all on Saturday, we hope!"
+  }
+ ],
+ "seconds": 112.05
+}
